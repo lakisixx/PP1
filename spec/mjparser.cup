@@ -1,0 +1,315 @@
+package rs.ac.bg.etf.pp1;
+import java_cup.runtime.*;
+import org.apache.log4j.*;
+import rs.ac.bg.etf.pp1.ast.*;
+
+
+parser code {:
+	Logger log = Logger.getLogger(getClass());
+	public void report_fatal_error(String message, Object info) throws java.lang.Exception{
+		done_parsing();
+		report_error(message,info);
+	}
+	
+	public void syntax_error(Symbol cur_token){
+		report_error("\nSintaksna greska", cur_token);
+	}
+	public void unrecovered_syntax_error(Symbol cur_token) throws java.lang.Exception{
+		report_fatal_error("Fatalna greska, parsiranje se ne moze nastaviti", cur_token);
+	}
+	public void report_error(String message, Object info) {
+		StringBuilder msg = new StringBuilder(message);
+		if(info instanceof Symbol) msg.append(" na linij ").append(((Symbol)info).left);
+		log.error(msg.toString());
+	}
+
+:}
+
+
+scan with {:
+	Symbol s = this.getScanner().next_token();
+	if(s != null && s.value != null) log.info(s.toString() + " "+s.value.toString());
+	return s;
+:}
+
+terminal PROG,CONST,ENUM,CLASS, ABSTRACT, EXTENDS, PRINT, VOID, IF,ELSE,RETURN,BREAK,CONTINUE,READ,SWITCH,CASE,FOR,NEW;
+terminal LENGTH, PLUS, MINUS, EQUAL, SEMI, COMMA, LPAREN, RPAREN, LBRACE, RBRACE, LBRACK, RBRACK, INC, DEC;
+terminal OR, AND, QMARK, COLON, POINT, IS_EQUAL, NOT_EQUAL, BIGGER_EQUAL, LESS_EQUAL, BIGGER, LESS, MUL, DIV, MOD;
+terminal Integer NUMBER;
+terminal String IDENT;
+terminal Character CHARACTER;
+terminal Integer BOOLCONST;
+
+
+nonterminal IdentDeclList, MethodDeclList, IdentDecl, VarDecl, ConstDecl, EnumDecl, ConstDefinition;
+nonterminal ClassDecl, AbstractClassDecl, ConstType, ConstDeclList, EnumDeclList, EnumItem;
+nonterminal ClassExtension, VarList, MethodDecl, MethodType, ClassMethod, AbstractClassMethodList;
+nonterminal AbstractClassMethodItem, AbstractMethodDeclList, AbstractMethodDecl, FormParsList, FormArg;
+nonterminal StatementList, Statement, DesignatorStatement, Matched, Unmatched, Condition, Designator;
+nonterminal DesignatorType, Expr, ActPars, ActParItem, PrintNum, DesList, DesItem, Term;
+nonterminal VarDeclList, VarItem, ConditionList, CondTerm, CondTermList, CondFact, CondFactRel;
+nonterminal TermList, CaseList, MatchedList, CaseListItem, ActPar, FactorTerm, TermSign, AsbtractClassMethodDecl;
+nonterminal Assignop, Relop, Addop, Mulop, RelExpr, SimpleExpr, ClassName, EnumName;
+nonterminal ProgName, Program, MethodName, FormArgItem, AbstractMethodName, AbstractClassName;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Type;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Factor;
+
+precedence left ELSE;
+precedence left IF;
+
+
+Program ::= (Program) PROG ProgName IdentDeclList LBRACE MethodDeclList RBRACE;
+ProgName ::= (ProgName) IDENT;
+
+IdentDeclList ::= (IdentDecList) IdentDeclList IdentDecl
+		|
+		(NoIdentDecl) /*epsilon */
+		;
+
+IdentDecl ::= (ConstIdentDecl) ConstDeclList
+			|
+			(EnumIdentDecl) EnumDeclList
+			|
+			(VarIdentDecl) VarDeclList
+			|
+			(ClassIdentDecl) ClassDecl
+			|
+			(AbstractClassIdentDecl) AbstractClassDecl
+			;
+
+ConstDeclList ::= (ConstDeclList) CONST Type ConstDefinition ConstDecl SEMI;
+ConstDecl ::= (ConstItem) ConstDecl COMMA ConstDefinition
+			|
+			(NoConstDecl) /* epsilon */
+			;
+ConstType ::= (BoolConstType) BOOLCONST
+			| 
+			(NumConstType) NUMBER
+			|
+			(CharConstType) CHARACTER
+			;
+ConstDefinition ::= (ConstDefine) IDENT EQUAL ConstType;
+EnumDeclList ::= (EnumDeclList) ENUM EnumName LBRACE EnumItem EnumDecl RBRACE;
+EnumName ::= (EnumName) IDENT;
+EnumDecl ::= (EnumItemDecl) EnumDecl COMMA EnumItem
+			|
+			(NoEnumDecl) /* epsilon */
+			;
+EnumItem ::= (EnumNonAssignedItem) IDENT
+			|
+			(EnumAssignedItem) IDENT EQUAL NUMBER
+			;
+VarList ::= (VarDeclarations) VarList VarDeclList
+			|
+			(NoClassVar) /*epsilon*/
+			;			
+VarDeclList ::= (VarDecList) Type:varType VarItem VarDecl SEMI;
+VarDecl ::= (VarItemDecl) VarDecl COMMA VarItem
+			|
+			(NoVarDecl) /* epsilon */
+			;
+VarItem ::= (ArrayDecl) IDENT:varName LBRACK RBRACK
+			|
+			(VariableDecl) IDENT:varName
+			;
+ClassDecl ::= (ClassItemDecl) CLASS ClassName ClassExtension LBRACE VarList ClassMethod RBRACE;
+ClassName ::= (ClassName) IDENT;
+ClassMethod ::= (ClassWithMethod) LBRACE MethodDeclList RBRACE
+				|
+				(NoClassMethod) /* epsilon */
+				;
+ClassExtension ::= (Extends) EXTENDS Type
+				|
+				(NoExtend) /* epsilon */
+				;
+AbstractClassDecl ::= (AbstractItemDecl) ABSTRACT CLASS AbstractClassName ClassExtension LBRACE VarList AsbtractClassMethodDecl RBRACE;
+AbstractClassName ::= (AbstractClassName) IDENT;
+AsbtractClassMethodDecl ::= (AbsClassWithMethods) LBRACE AbstractClassMethodList RBRACE
+							|
+							(NoAbsClassMethods) /* epsilon */
+							;
+AbstractClassMethodList ::= (AbsClassMethodItem) AbstractClassMethodList AbstractClassMethodItem
+							|
+							(NoAbsClassMethod) /* epsilon */
+							;
+AbstractClassMethodItem ::= (AbstractClassMethod) MethodDecl
+							|
+							(AbstractClassAbstractMethod) AbstractMethodDecl
+							;
+
+MethodDeclList ::= (MethodDeclarations) MethodDeclList MethodDecl
+				|
+				(NoMethodDecl) /* epsilon */
+				;
+MethodDecl ::= (MethodDec) MethodType:retType MethodName LPAREN FormParsList RPAREN VarList LBRACE StatementList RBRACE;
+MethodType ::= (TypeMethod) Type:typeName
+				|
+				(VoidMethod) VOID:voidMethod
+				;
+MethodName ::= (MethodName) IDENT;
+AbstractMethodDeclList ::= (AbstractMethodDeclarations) AbstractMethodDeclList AbstractMethodDecl
+						|
+						(NoAbstractMethodDecl) /* epsilon */
+						;
+AbstractMethodDecl ::= (AbsMethodDec) ABSTRACT MethodType MethodName LPAREN FormParsList RPAREN SEMI;
+FormParsList ::= (FormParItem) FormArgItem FormArg
+				|
+				(NoFormPars) /* epsilon */
+				;
+FormArg ::= (AddArg) FormArg COMMA FormArgItem
+			|
+			(NoArg) /* epsilon */
+			;
+FormArgItem ::= (FormArgItemVar) Type IDENT
+			|
+			(FormArgItemArray) Type IDENT LBRACK RBRACK
+			;
+StatementList ::= (StatementListItem) StatementList Statement
+				|
+				(NoStatement) /* epsilon */
+				;
+Statement ::=(DesignatorStmt) DesignatorStatement SEMI
+			|
+			(IfElseStmt) IF LPAREN Condition RPAREN Statement ELSE Statement
+			|
+			(IfStmt) IF LPAREN Condition RPAREN Statement
+			|
+			(BreakStmt)	BREAK SEMI
+			|
+			(ContinueStmt) CONTINUE SEMI
+			|
+			(RetVoidStmt) RETURN SEMI
+			|
+			(RetStmt) RETURN Expr SEMI
+			|
+			(ReadStmt) READ LPAREN Designator RPAREN SEMI
+			|
+			(PrintStmt) PRINT LPAREN Expr PrintNum RPAREN SEMI
+			|
+			(SwitchStmt) SWITCH LPAREN Expr RPAREN LBRACE CaseList RBRACE
+			|
+			(ForStmt) FOR LPAREN DesignatorStatement SEMI Condition SEMI DesignatorStatement RPAREN Statement
+			|
+			(BraceStmt) LBRACE StatementList RBRACE
+			;		
+CaseList ::= (CaseItem) CaseList CaseListItem
+			|
+			(NoCaseItem) /* epsilon */
+			;
+CaseListItem ::= (CaseStmt) CASE NUMBER COLON StatementList;
+
+PrintNum ::= (PrintNumConst) COMMA NUMBER
+			|
+			(NoNumPrint) /* epsilon */
+			;
+DesignatorStatement ::= (DesignatorItem) Designator DesignatorType
+					|
+					(EmptyDesStmt) /* epsilon */
+					;
+DesignatorType ::= (DesignatorAssignment) Assignop Expr
+			|
+			(Action) LPAREN ActPars RPAREN
+			|
+			(Increment) INC
+			|
+			(Decrement) DEC
+			;
+Factor ::= (DesignatorFactor) Designator ActPar
+			|
+			(NumFactor) NUMBER
+			|
+			(CharFactor) CHARACTER
+			|
+			(BoolFactor) BOOLCONST
+			|
+			(NewFactorArray) NEW Type LBRACK Expr RBRACK
+			|
+			(NewFactor) NEW Type
+			|
+			(ExprFactor) LPAREN Expr RPAREN
+			;
+ActPar ::= (ActionParameter)LPAREN ActPars RPAREN
+			|
+			(NoActPar) /* epsilon */
+			;	 	
+
+ActPars ::= (ActionParameters) Expr ActParItem
+			|
+			(NoActionPar) /* epsilon */
+			;
+ActParItem ::= (AddActionPar) ActParItem COMMA Expr
+			|
+			(NoAddedActionPar) /* epsilon */
+			;
+Condition ::= (CondTermsList) Condition OR CondTerm
+			|
+			(ConditionTerm) CondTerm
+			;
+CondTerm ::= (CondFactList) CondTerm AND CondFact
+			|
+			(ConditionFact) CondFact
+			;
+CondFact ::= (ReloExpr) RelExpr;
+RelExpr ::= (SimpleExprRelop)SimpleExpr Relop SimpleExpr
+			|
+			(SimpleExpression) SimpleExpr
+			;
+SimpleExpr ::= (TermExpr) Term TermList
+			|
+			(NegativeTermExpr) MINUS Term TermList
+			;
+
+Expr ::= (ExpressionSimple) Condition
+		|
+		(RelExpCondition) Condition QMARK Expr COLON Expr;
+
+TermList ::= (TermListItem) TermList Addop Term
+			|
+			(NoTermItem) /* epsilon */
+			;
+			
+Designator ::= IDENT DesList;
+DesList ::= (DeItem) DesList DesItem
+			|
+			(NoDesListItem) /* epsilon */
+			;
+DesItem ::= (DesIdentItem) POINT IDENT
+			|
+			(DesLengthItem) POINT LENGTH
+			|
+			(DesExprItem) LBRACK Expr RBRACK
+			;
+Term ::= (Terms) Factor FactorTerm;
+FactorTerm ::= (AddFactorTerm) FactorTerm Mulop Factor
+			|
+			(NoFactorTerm) /* epsilon */
+			;
+
+Type ::= (Type) IDENT:typeName;
+
+
+Assignop ::= (Assign) EQUAL;
+Relop ::= (Equals) IS_EQUAL
+		|
+		(NotEqual) NOT_EQUAL
+		|
+		(Bigger) BIGGER
+		|
+		(Less) LESS
+		|
+		(BiggerOrEqual) BIGGER_EQUAL
+		|
+		(LessOrEqual) LESS_EQUAL
+		;
+Addop ::= (Plus) PLUS
+		|
+		(Minus) MINUS
+		;
+Mulop ::= (Mul) MUL
+		|
+		(Div) DIV
+		|
+		(Mod) MOD
+		;
+
+		
