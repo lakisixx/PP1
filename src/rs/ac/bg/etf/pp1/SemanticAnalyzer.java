@@ -384,5 +384,93 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	//Context
 	
 	//Factor
-	
+	@Override
+	public void visit(CharFactor charFactor) {
+		charFactor.struct = Tab.charType;
+	}
+	@Override
+	public void visit(NumFactor numFactor) {
+		numFactor.struct = Tab.intType;
+	}
+	@Override
+	public void visit(BoolFactor numFactor) {
+		numFactor.struct =	boolType;
+	}
+	/*@Override
+	public void visit(SimpleExpr simpleExpr) {
+		if(simpleExpr.getUnary() instanceof UnaryMinus) {
+			if(simpleExpr.getTerm().struct != Tab.intType) {
+				report_error("Unarni minus je dozvoljen iskljucivo za tip int!", simpleExpr);
+			}
+			simpleExpr.struct = simpleExpr.getTerm().struct;
+		}
+	}*/
+	@Override
+	public void visit(AddFactorTerm term) {
+		if(term.getFactorTerm().struct == term.getFactor().struct) {
+			term.struct = term.getFactorTerm().struct;
+		}
+		else{
+			term.struct = Tab.noType;
+			report_error("Greska! Tipovi se ne podudaraju!", term);
+		}
+	}
+	@Override
+	public void visit(FactorTermItem term) {
+		term.struct = term.getFactor().struct;
+	}
+	@Override
+	public void visit(Terms term) {
+		term.struct = term.getFactorTerm().struct;
+	}
+	@Override
+	public void visit(TermListItem term) {
+		if(term.getTermList().struct == term.getTerm().struct) {
+			term.struct = term.getTerm().struct;
+		}
+		else{
+			term.struct = Tab.noType;
+			report_error("Greska! Tipovi se ne podudaraju!", term);
+		}
+	}
+	@Override
+	public void visit(TermItem termItem) {
+		termItem.struct = termItem.getTerm().struct;
+	}
+	@Override
+	public void visit(SimpleExpression simpleE) {
+		simpleE.struct = simpleE.getSimpleExpr().struct;
+	}
+	@Override
+	public void visit(SimpleExprRelop e) {
+		e.struct = boolType;
+	}
+	@Override
+	public void visit(CondFactList c) {
+		if(c.getCondTerm().struct == c.getRelExpr().struct) {
+			c.struct = c.getRelExpr().struct;
+		}
+		else {
+			c.struct = Tab.noType;
+			report_error("Greska! Tipovi se ne podudaraju!", c);
+		}
+	}
+	@Override
+	public void visit(ConditionFact c) {
+		c.struct = c.getRelExpr().struct;
+	}
+	@Override
+	public void visit(CondTermsList c) {
+		if(c.getCondTerm().struct == c.getCondition().struct) {
+			c.struct = c.getCondTerm().struct;
+		}
+		else {
+			c.struct = Tab.noType;
+			report_error("Greska! Tipovi se ne podudaraju!", c);
+		}
+	}
+	@Override
+	public void visit(ConditionTerm c) {
+		c.struct = c.getCondTerm().struct;
+	}
 }

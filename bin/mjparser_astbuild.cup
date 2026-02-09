@@ -70,47 +70,39 @@ nonterminal Statement Statement;
 nonterminal DesignatorStatement DesignatorStatement;
 nonterminal Matched Matched;
 nonterminal Unmatched Unmatched;
-nonterminal Condition Condition;
 nonterminal Designator Designator;
 nonterminal DesignatorType DesignatorType;
-nonterminal Expr Expr;
 nonterminal ActPars ActPars;
 nonterminal ActParItem ActParItem;
 nonterminal PrintNum PrintNum;
 nonterminal DesList DesList;
 nonterminal DesItem DesItem;
-nonterminal Term Term;
-nonterminal Factor Factor;
 nonterminal VarDeclList VarDeclList;
 nonterminal VarItem VarItem;
 nonterminal ConditionList ConditionList;
-nonterminal CondTerm CondTerm;
 nonterminal CondTermList CondTermList;
-nonterminal CondFact CondFact;
 nonterminal CondFactRel CondFactRel;
-nonterminal TermList TermList;
 nonterminal CaseList CaseList;
 nonterminal MatchedList MatchedList;
 nonterminal CaseListItem CaseListItem;
 nonterminal ActPar ActPar;
-nonterminal FactorTerm FactorTerm;
 nonterminal TermSign TermSign;
 nonterminal AsbtractClassMethodDecl AsbtractClassMethodDecl;
 nonterminal Assignop Assignop;
 nonterminal Relop Relop;
 nonterminal Addop Addop;
 nonterminal Mulop Mulop;
-nonterminal RelExpr RelExpr;
-nonterminal SimpleExpr SimpleExpr;
 nonterminal ClassName ClassName;
 nonterminal EnumName EnumName;
+nonterminal Unary Unary;
 nonterminal ProgName ProgName;
 nonterminal Program Program;
 nonterminal MethodName MethodName;
 nonterminal FormArgItem FormArgItem;
 nonterminal AbstractMethodName AbstractMethodName;
 nonterminal AbstractClassName AbstractClassName;
-nonterminal rs.etf.pp1.symboltable.concepts.Struct Type;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Type,Factor,SimpleExpr, Term, TermList, FactorTerm, RelExpr, Condition, CondTerm;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr;
 
 precedence left ELSE;
 precedence left IF;
@@ -303,19 +295,19 @@ Condition ::= (CondTermsList) Condition:C1 OR CondTerm:C2 {: RESULT=new CondTerm
 			|
 			(ConditionTerm) CondTerm:C1 {: RESULT=new ConditionTerm(C1); RESULT.setLine(C1left); :}
 			;
-CondTerm ::= (CondFactList) CondTerm:C1 AND CondFact:C2 {: RESULT=new CondFactList(C1, C2); RESULT.setLine(C1left); :}
+CondTerm ::= (CondFactList) CondTerm:C1 AND RelExpr:R2 {: RESULT=new CondFactList(C1, R2); RESULT.setLine(C1left); :}
 			|
-			(ConditionFact) CondFact:C1 {: RESULT=new ConditionFact(C1); RESULT.setLine(C1left); :}
+			(ConditionFact) RelExpr:R1 {: RESULT=new ConditionFact(R1); RESULT.setLine(R1left); :}
 			;
-CondFact ::= (ReloExpr) RelExpr:R1 {: RESULT=new ReloExpr(R1); RESULT.setLine(R1left); :};
 RelExpr ::= (SimpleExprRelop)SimpleExpr:S1 Relop:R2 SimpleExpr:S3 {: RESULT=new SimpleExprRelop(S1, R2, S3); RESULT.setLine(S1left); :}
 			|
 			(SimpleExpression) SimpleExpr:S1 {: RESULT=new SimpleExpression(S1); RESULT.setLine(S1left); :}
 			;
-SimpleExpr ::= (TermExpr) Term:T1 TermList:T2 {: RESULT=new TermExpr(T1, T2); RESULT.setLine(T1left); :}
-			|
-			(NegativeTermExpr) MINUS Term:T1 TermList:T2 {: RESULT=new NegativeTermExpr(T1, T2); RESULT.setLine(T1left); :}
-			;
+SimpleExpr ::= (SimpleExpr) Unary:U1 TermList:T2 {: RESULT=new SimpleExpr(U1, T2); RESULT.setLine(U1left); :};
+Unary ::= (UnaryMinus) MINUS {: RESULT=new UnaryMinus(); :}
+		|
+		(UnaryNo) {: RESULT=new UnaryNo(); :} /*epsilon */
+		;
 
 Expr ::= (ExpressionSimple) Condition:C1 {: RESULT=new ExpressionSimple(C1); RESULT.setLine(C1left); :}
 		|
@@ -323,7 +315,7 @@ Expr ::= (ExpressionSimple) Condition:C1 {: RESULT=new ExpressionSimple(C1); RES
 
 TermList ::= (TermListItem) TermList:T1 Addop:A2 Term:T3 {: RESULT=new TermListItem(T1, A2, T3); RESULT.setLine(T1left); :}
 			|
-			(NoTermItem) {: RESULT=new NoTermItem(); :} /* epsilon */
+			(TermItem) Term:T1 {: RESULT=new TermItem(T1); RESULT.setLine(T1left); :}
 			;
 			
 Designator ::= IDENT:I1 DesList:D2 {: RESULT=new DesignatorDerived1(I1, D2); RESULT.setLine(I1left); :};
@@ -337,10 +329,10 @@ DesItem ::= (DesIdentItem) POINT IDENT:I1 {: RESULT=new DesIdentItem(I1); RESULT
 			|
 			(DesExprItem) LBRACK Expr:E1 RBRACK {: RESULT=new DesExprItem(E1); RESULT.setLine(E1left); :}
 			;
-Term ::= (Terms) Factor:F1 FactorTerm:F2 {: RESULT=new Terms(F1, F2); RESULT.setLine(F1left); :};
+Term ::= (Terms) FactorTerm:F1 {: RESULT=new Terms(F1); RESULT.setLine(F1left); :};
 FactorTerm ::= (AddFactorTerm) FactorTerm:F1 Mulop:M2 Factor:F3 {: RESULT=new AddFactorTerm(F1, M2, F3); RESULT.setLine(F1left); :}
 			|
-			(NoFactorTerm) {: RESULT=new NoFactorTerm(); :} /* epsilon */
+			(FactorTermItem) Factor:F1 {: RESULT=new FactorTermItem(F1); RESULT.setLine(F1left); :}
 			;
 
 Type ::= (Type) IDENT:typeName {: RESULT=new Type(typeName); RESULT.setLine(typeNameleft); :};

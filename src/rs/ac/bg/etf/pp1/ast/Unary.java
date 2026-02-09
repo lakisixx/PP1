@@ -1,11 +1,11 @@
 // generated with ast extension for cup
 // version 0.8
-// 8/1/2026 15:24:20
+// 9/1/2026 14:51:38
 
 
 package rs.ac.bg.etf.pp1.ast;
 
-public abstract class CondFact implements SyntaxNode {
+public abstract class Unary implements SyntaxNode {
 
     private SyntaxNode parent;
 

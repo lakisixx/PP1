@@ -1,13 +1,13 @@
 // generated with ast extension for cup
 // version 0.8
-// 8/1/2026 15:24:20
+// 9/1/2026 14:51:38
 
 
 package rs.ac.bg.etf.pp1.ast;
 
-public class NoFactorTerm extends FactorTerm {
+public class UnaryMinus extends Unary {
 
-    public NoFactorTerm () {
+    public UnaryMinus () {
     }
 
     public void accept(Visitor visitor) {
@@ -28,10 +28,10 @@ public class NoFactorTerm extends FactorTerm {
     public String toString(String tab) {
         StringBuffer buffer=new StringBuffer();
         buffer.append(tab);
-        buffer.append("NoFactorTerm(\n");
+        buffer.append("UnaryMinus(\n");
 
         buffer.append(tab);
-        buffer.append(") [NoFactorTerm]");
+        buffer.append(") [UnaryMinus]");
         return buffer.toString();
     }
 }

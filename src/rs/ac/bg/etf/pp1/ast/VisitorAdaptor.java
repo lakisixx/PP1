@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 8/1/2026 15:24:20
+// 9/1/2026 14:51:38
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -14,18 +14,19 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(Matched Matched) { }
     public void visit(Relop Relop) { }
     public void visit(DesList DesList) { }
-    public void visit(Assignop Assignop) { }
     public void visit(TermList TermList) { }
+    public void visit(Assignop Assignop) { }
     public void visit(ConditionList ConditionList) { }
     public void visit(MethodType MethodType) { }
     public void visit(CondTermList CondTermList) { }
     public void visit(CondFactRel CondFactRel) { }
+    public void visit(Unary Unary) { }
     public void visit(ConstDefinition ConstDefinition) { }
     public void visit(FormArg FormArg) { }
     public void visit(MatchedList MatchedList) { }
     public void visit(DesItem DesItem) { }
-    public void visit(ActParItem ActParItem) { }
     public void visit(StatementList StatementList) { }
+    public void visit(ActParItem ActParItem) { }
     public void visit(Addop Addop) { }
     public void visit(DesignatorType DesignatorType) { }
     public void visit(Factor Factor) { }
@@ -36,12 +37,11 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(Designator Designator) { }
     public void visit(Term Term) { }
     public void visit(FormParsList FormParsList) { }
-    public void visit(RelExpr RelExpr) { }
     public void visit(Condition Condition) { }
+    public void visit(RelExpr RelExpr) { }
     public void visit(VarItem VarItem) { }
     public void visit(CaseList CaseList) { }
     public void visit(AbstractClassMethodList AbstractClassMethodList) { }
-    public void visit(SimpleExpr SimpleExpr) { }
     public void visit(CaseListItem CaseListItem) { }
     public void visit(AbstractClassMethodItem AbstractClassMethodItem) { }
     public void visit(VarDeclList VarDeclList) { }
@@ -60,7 +60,6 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(VarDecl VarDecl) { }
     public void visit(ClassDecl ClassDecl) { }
     public void visit(ConstDecl ConstDecl) { }
-    public void visit(CondFact CondFact) { }
     public void visit(PrintNum PrintNum) { }
     public void visit(MethodDeclList MethodDeclList) { }
     public void visit(ActPar ActPar) { }
@@ -81,7 +80,7 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(Equals Equals) { visit(); }
     public void visit(Assign Assign) { visit(); }
     public void visit(Type Type) { visit(); }
-    public void visit(NoFactorTerm NoFactorTerm) { visit(); }
+    public void visit(FactorTermItem FactorTermItem) { visit(); }
     public void visit(AddFactorTerm AddFactorTerm) { visit(); }
     public void visit(Terms Terms) { visit(); }
     public void visit(DesExprItem DesExprItem) { visit(); }
@@ -90,15 +89,15 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(NoDesListItem NoDesListItem) { visit(); }
     public void visit(DeItem DeItem) { visit(); }
     public void visit(DesignatorDerived1 DesignatorDerived1) { visit(); }
-    public void visit(NoTermItem NoTermItem) { visit(); }
+    public void visit(TermItem TermItem) { visit(); }
     public void visit(TermListItem TermListItem) { visit(); }
     public void visit(RelExpCondition RelExpCondition) { visit(); }
     public void visit(ExpressionSimple ExpressionSimple) { visit(); }
-    public void visit(NegativeTermExpr NegativeTermExpr) { visit(); }
-    public void visit(TermExpr TermExpr) { visit(); }
+    public void visit(UnaryNo UnaryNo) { visit(); }
+    public void visit(UnaryMinus UnaryMinus) { visit(); }
+    public void visit(SimpleExpr SimpleExpr) { visit(); }
     public void visit(SimpleExpression SimpleExpression) { visit(); }
     public void visit(SimpleExprRelop SimpleExprRelop) { visit(); }
-    public void visit(ReloExpr ReloExpr) { visit(); }
     public void visit(ConditionFact ConditionFact) { visit(); }
     public void visit(CondFactList CondFactList) { visit(); }
     public void visit(ConditionTerm ConditionTerm) { visit(); }

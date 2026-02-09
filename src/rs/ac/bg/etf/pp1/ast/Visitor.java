@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 8/1/2026 15:24:20
+// 9/1/2026 14:51:38
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -14,18 +14,19 @@ public interface Visitor {
     public void visit(Matched Matched);
     public void visit(Relop Relop);
     public void visit(DesList DesList);
-    public void visit(Assignop Assignop);
     public void visit(TermList TermList);
+    public void visit(Assignop Assignop);
     public void visit(ConditionList ConditionList);
     public void visit(MethodType MethodType);
     public void visit(CondTermList CondTermList);
     public void visit(CondFactRel CondFactRel);
+    public void visit(Unary Unary);
     public void visit(ConstDefinition ConstDefinition);
     public void visit(FormArg FormArg);
     public void visit(MatchedList MatchedList);
     public void visit(DesItem DesItem);
-    public void visit(ActParItem ActParItem);
     public void visit(StatementList StatementList);
+    public void visit(ActParItem ActParItem);
     public void visit(Addop Addop);
     public void visit(DesignatorType DesignatorType);
     public void visit(Factor Factor);
@@ -36,12 +37,11 @@ public interface Visitor {
     public void visit(Designator Designator);
     public void visit(Term Term);
     public void visit(FormParsList FormParsList);
-    public void visit(RelExpr RelExpr);
     public void visit(Condition Condition);
+    public void visit(RelExpr RelExpr);
     public void visit(VarItem VarItem);
     public void visit(CaseList CaseList);
     public void visit(AbstractClassMethodList AbstractClassMethodList);
-    public void visit(SimpleExpr SimpleExpr);
     public void visit(CaseListItem CaseListItem);
     public void visit(AbstractClassMethodItem AbstractClassMethodItem);
     public void visit(VarDeclList VarDeclList);
@@ -60,7 +60,6 @@ public interface Visitor {
     public void visit(VarDecl VarDecl);
     public void visit(ClassDecl ClassDecl);
     public void visit(ConstDecl ConstDecl);
-    public void visit(CondFact CondFact);
     public void visit(PrintNum PrintNum);
     public void visit(MethodDeclList MethodDeclList);
     public void visit(ActPar ActPar);
@@ -81,7 +80,7 @@ public interface Visitor {
     public void visit(Equals Equals);
     public void visit(Assign Assign);
     public void visit(Type Type);
-    public void visit(NoFactorTerm NoFactorTerm);
+    public void visit(FactorTermItem FactorTermItem);
     public void visit(AddFactorTerm AddFactorTerm);
     public void visit(Terms Terms);
     public void visit(DesExprItem DesExprItem);
@@ -90,15 +89,15 @@ public interface Visitor {
     public void visit(NoDesListItem NoDesListItem);
     public void visit(DeItem DeItem);
     public void visit(DesignatorDerived1 DesignatorDerived1);
-    public void visit(NoTermItem NoTermItem);
+    public void visit(TermItem TermItem);
     public void visit(TermListItem TermListItem);
     public void visit(RelExpCondition RelExpCondition);
     public void visit(ExpressionSimple ExpressionSimple);
-    public void visit(NegativeTermExpr NegativeTermExpr);
-    public void visit(TermExpr TermExpr);
+    public void visit(UnaryNo UnaryNo);
+    public void visit(UnaryMinus UnaryMinus);
+    public void visit(SimpleExpr SimpleExpr);
     public void visit(SimpleExpression SimpleExpression);
     public void visit(SimpleExprRelop SimpleExprRelop);
-    public void visit(ReloExpr ReloExpr);
     public void visit(ConditionFact ConditionFact);
     public void visit(CondFactList CondFactList);
     public void visit(ConditionTerm ConditionTerm);

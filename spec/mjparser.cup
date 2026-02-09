@@ -45,14 +45,14 @@ nonterminal IdentDeclList, MethodDeclList, IdentDecl, VarDecl, ConstDecl, EnumDe
 nonterminal ClassDecl, AbstractClassDecl, ConstType, ConstDeclList, EnumDeclList, EnumItem;
 nonterminal ClassExtension, VarList, MethodDecl, MethodType, ClassMethod, AbstractClassMethodList;
 nonterminal AbstractClassMethodItem, AbstractMethodDeclList, AbstractMethodDecl, FormParsList, FormArg;
-nonterminal StatementList, Statement, DesignatorStatement, Matched, Unmatched, Condition, Designator;
-nonterminal DesignatorType, Expr, ActPars, ActParItem, PrintNum, DesList, DesItem, Term;
-nonterminal VarDeclList, VarItem, ConditionList, CondTerm, CondTermList, CondFact, CondFactRel;
-nonterminal TermList, CaseList, MatchedList, CaseListItem, ActPar, FactorTerm, TermSign, AsbtractClassMethodDecl;
-nonterminal Assignop, Relop, Addop, Mulop, RelExpr, SimpleExpr, ClassName, EnumName;
+nonterminal StatementList, Statement, DesignatorStatement, Matched, Unmatched, Designator;
+nonterminal DesignatorType, ActPars, ActParItem, PrintNum, DesList, DesItem;
+nonterminal VarDeclList, VarItem, ConditionList, CondTermList, CondFactRel;
+nonterminal CaseList, MatchedList, CaseListItem, ActPar, TermSign, AsbtractClassMethodDecl;
+nonterminal Assignop, Relop, Addop, Mulop, ClassName, EnumName, Unary;
 nonterminal ProgName, Program, MethodName, FormArgItem, AbstractMethodName, AbstractClassName;
-nonterminal rs.etf.pp1.symboltable.concepts.Struct Type;
-nonterminal rs.etf.pp1.symboltable.concepts.Struct Factor;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Type,Factor,SimpleExpr, Term, TermList, FactorTerm, RelExpr, Condition, CondTerm;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr;
 
 precedence left ELSE;
 precedence left IF;
@@ -245,19 +245,19 @@ Condition ::= (CondTermsList) Condition OR CondTerm
 			|
 			(ConditionTerm) CondTerm
 			;
-CondTerm ::= (CondFactList) CondTerm AND CondFact
+CondTerm ::= (CondFactList) CondTerm AND RelExpr
 			|
-			(ConditionFact) CondFact
+			(ConditionFact) RelExpr
 			;
-CondFact ::= (ReloExpr) RelExpr;
 RelExpr ::= (SimpleExprRelop)SimpleExpr Relop SimpleExpr
 			|
 			(SimpleExpression) SimpleExpr
 			;
-SimpleExpr ::= (TermExpr) Term TermList
-			|
-			(NegativeTermExpr) MINUS Term TermList
-			;
+SimpleExpr ::= (SimpleExpr) Unary TermList;
+Unary ::= (UnaryMinus) MINUS
+		|
+		(UnaryNo) /*epsilon */
+		;
 
 Expr ::= (ExpressionSimple) Condition
 		|
@@ -265,7 +265,7 @@ Expr ::= (ExpressionSimple) Condition
 
 TermList ::= (TermListItem) TermList Addop Term
 			|
-			(NoTermItem) /* epsilon */
+			(TermItem) Term
 			;
 			
 Designator ::= IDENT DesList;
@@ -279,10 +279,10 @@ DesItem ::= (DesIdentItem) POINT IDENT
 			|
 			(DesExprItem) LBRACK Expr RBRACK
 			;
-Term ::= (Terms) Factor FactorTerm;
+Term ::= (Terms) FactorTerm;
 FactorTerm ::= (AddFactorTerm) FactorTerm Mulop Factor
 			|
-			(NoFactorTerm) /* epsilon */
+			(FactorTermItem) Factor
 			;
 
 Type ::= (Type) IDENT:typeName;

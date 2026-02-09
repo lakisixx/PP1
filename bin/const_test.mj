@@ -13,6 +13,8 @@ class B {
 }
 {
 	void main() int x, i; A obj; int arr[];{
+		print(-3*2*0+1/2-3*4/6*3-1);
+		print(true+false*true);
 		print(a == b && b > 0 ? y?3:2 : x?x+1:m/3);
 		return a > 0 && b < 3;
 	}

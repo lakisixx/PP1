@@ -10,9 +10,9 @@ Warning: Non terminal "MatchedList" was declared but never used
 Warning: Non terminal "AbstractMethodName" was declared but never used
 Warning: Non terminal "TermSign" was declared but never used
 ------- ast extension v0.8 summary -------
-  Generated 61 base classes
-  Generated 122 derived classes
-  Generated 9 record classes
+  Generated 60 base classes
+  Generated 121 derived classes
+  Generated 10 record classes
   Generated interface SyntaxNode
   Generated interface Visitor
   Generated adapter class VisitorAdaptor
@@ -38,7 +38,7 @@ transition on Program to state [1]
 lalr_state [1]: {
   [$START ::= Program (*) EOF , {EOF }]
 }
-transition on EOF to state [238]
+transition on EOF to state [236]
 
 -------------------
 lalr_state [2]: {
@@ -101,8 +101,8 @@ lalr_state [7]: {
   [EnumName ::= (*) IDENT , {LBRACE }]
   [EnumDeclList ::= ENUM (*) EnumName LBRACE EnumItem EnumDecl RBRACE , {CONST ENUM CLASS ABSTRACT LBRACE IDENT }]
 }
-transition on IDENT to state [228]
-transition on EnumName to state [227]
+transition on IDENT to state [226]
+transition on EnumName to state [225]
 
 -------------------
 lalr_state [8]: {
@@ -115,8 +115,8 @@ lalr_state [9]: {
   [VarItem ::= (*) IDENT LBRACK RBRACK , {SEMI COMMA }]
   [VarDeclList ::= Type (*) VarItem VarDecl SEMI , {CONST ENUM CLASS ABSTRACT LBRACE RBRACE IDENT }]
 }
-transition on VarItem to state [220]
-transition on IDENT to state [219]
+transition on VarItem to state [218]
+transition on IDENT to state [217]
 
 -------------------
 lalr_state [10]: {
@@ -124,7 +124,7 @@ lalr_state [10]: {
   [Program ::= PROG ProgName IdentDeclList LBRACE (*) MethodDeclList RBRACE , {EOF }]
   [MethodDeclList ::= (*) MethodDeclList MethodDecl , {VOID RBRACE IDENT }]
 }
-transition on MethodDeclList to state [217]
+transition on MethodDeclList to state [215]
 
 -------------------
 lalr_state [11]: {
@@ -135,7 +135,7 @@ lalr_state [11]: {
 lalr_state [12]: {
   [AbstractClassDecl ::= ABSTRACT (*) CLASS AbstractClassName ClassExtension LBRACE VarList AsbtractClassMethodDecl RBRACE , {CONST ENUM CLASS ABSTRACT LBRACE IDENT }]
 }
-transition on CLASS to state [196]
+transition on CLASS to state [194]
 
 -------------------
 lalr_state [13]: {
@@ -273,7 +273,7 @@ lalr_state [33]: {
   [Type ::= (*) IDENT , {LBRACE }]
 }
 transition on IDENT to state [11]
-transition on Type to state [195]
+transition on Type to state [193]
 
 -------------------
 lalr_state [34]: {
@@ -402,7 +402,7 @@ lalr_state [50]: {
   [FormArgItem ::= Type (*) IDENT , {COMMA RPAREN }]
   [FormArgItem ::= Type (*) IDENT LBRACK RBRACK , {COMMA RPAREN }]
 }
-transition on IDENT to state [192]
+transition on IDENT to state [190]
 
 -------------------
 lalr_state [51]: {
@@ -508,7 +508,7 @@ transition on READ to state [60]
 lalr_state [60]: {
   [Statement ::= READ (*) LPAREN Designator RPAREN SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
-transition on LPAREN to state [188]
+transition on LPAREN to state [186]
 
 -------------------
 lalr_state [61]: {
@@ -516,7 +516,7 @@ lalr_state [61]: {
   [StatementList ::= (*) StatementList Statement , {PRINT IF RETURN BREAK CONTINUE READ SWITCH FOR SEMI LBRACE RBRACE IDENT }]
   [Statement ::= LBRACE (*) StatementList RBRACE , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
-transition on StatementList to state [186]
+transition on StatementList to state [184]
 
 -------------------
 lalr_state [62]: {
@@ -524,13 +524,13 @@ lalr_state [62]: {
   [DesList ::= (*) DesList DesItem , {PLUS MINUS EQUAL SEMI COMMA LPAREN RPAREN LBRACK RBRACK INC DEC OR AND QMARK COLON POINT IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
   [Designator ::= IDENT (*) DesList , {PLUS MINUS EQUAL SEMI COMMA LPAREN RPAREN RBRACK INC DEC OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
-transition on DesList to state [178]
+transition on DesList to state [176]
 
 -------------------
 lalr_state [63]: {
   [Statement ::= FOR (*) LPAREN DesignatorStatement SEMI Condition SEMI DesignatorStatement RPAREN Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
-transition on LPAREN to state [170]
+transition on LPAREN to state [168]
 
 -------------------
 lalr_state [64]: {
@@ -541,25 +541,25 @@ lalr_state [64]: {
   [DesignatorType ::= (*) DEC , {SEMI RPAREN }]
   [DesignatorType ::= (*) Assignop Expr , {SEMI RPAREN }]
 }
-transition on LPAREN to state [166]
-transition on DEC to state [165]
-transition on INC to state [164]
-transition on EQUAL to state [163]
-transition on DesignatorType to state [162]
-transition on Assignop to state [161]
+transition on LPAREN to state [164]
+transition on DEC to state [163]
+transition on INC to state [162]
+transition on EQUAL to state [161]
+transition on DesignatorType to state [160]
+transition on Assignop to state [159]
 
 -------------------
 lalr_state [65]: {
   [Statement ::= IF (*) LPAREN Condition RPAREN Statement ELSE Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
   [Statement ::= IF (*) LPAREN Condition RPAREN Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
-transition on LPAREN to state [155]
+transition on LPAREN to state [153]
 
 -------------------
 lalr_state [66]: {
   [Statement ::= DesignatorStatement (*) SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
-transition on SEMI to state [154]
+transition on SEMI to state [152]
 
 -------------------
 lalr_state [67]: {
@@ -570,62 +570,44 @@ lalr_state [67]: {
 lalr_state [68]: {
   [Statement ::= PRINT (*) LPAREN Expr PrintNum RPAREN SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
-transition on LPAREN to state [147]
+transition on LPAREN to state [145]
 
 -------------------
 lalr_state [69]: {
   [Statement ::= SWITCH (*) LPAREN Expr RPAREN LBRACE CaseList RBRACE , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
-transition on LPAREN to state [136]
+transition on LPAREN to state [134]
 
 -------------------
 lalr_state [70]: {
   [Statement ::= CONTINUE (*) SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
-transition on SEMI to state [135]
+transition on SEMI to state [133]
 
 -------------------
 lalr_state [71]: {
-  [CondTerm ::= (*) CondTerm AND CondFact , {SEMI OR AND QMARK }]
-  [SimpleExpr ::= (*) Term TermList , {SEMI OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Statement ::= RETURN (*) Expr SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
-  [Factor ::= (*) BOOLCONST , {PLUS MINUS SEMI OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) Condition OR CondTerm , {SEMI OR QMARK }]
-  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {SEMI OR AND QMARK }]
-  [Expr ::= (*) Condition QMARK Expr COLON Expr , {SEMI }]
-  [Factor ::= (*) NUMBER , {PLUS MINUS SEMI OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) LPAREN Expr RPAREN , {PLUS MINUS SEMI OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondTerm ::= (*) CondFact , {SEMI OR AND QMARK }]
-  [SimpleExpr ::= (*) MINUS Term TermList , {SEMI OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Designator ::= (*) IDENT DesList , {PLUS MINUS SEMI LPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type LBRACK Expr RBRACK , {PLUS MINUS SEMI OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) CondTerm , {SEMI OR QMARK }]
-  [RelExpr ::= (*) SimpleExpr , {SEMI OR AND QMARK }]
-  [Statement ::= RETURN (*) SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
-  [Factor ::= (*) CHARACTER , {PLUS MINUS SEMI OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondFact ::= (*) RelExpr , {SEMI OR AND QMARK }]
   [Expr ::= (*) Condition , {SEMI }]
-  [Term ::= (*) Factor FactorTerm , {PLUS MINUS SEMI OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) Designator ActPar , {PLUS MINUS SEMI OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type , {PLUS MINUS SEMI OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [SimpleExpr ::= (*) Unary TermList , {SEMI OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [CondTerm ::= (*) RelExpr , {SEMI OR AND QMARK }]
+  [Condition ::= (*) Condition OR CondTerm , {SEMI OR QMARK }]
+  [Unary ::= (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr , {SEMI OR AND QMARK }]
+  [CondTerm ::= (*) CondTerm AND RelExpr , {SEMI OR AND QMARK }]
+  [Statement ::= RETURN (*) Expr SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
+  [Expr ::= (*) Condition QMARK Expr COLON Expr , {SEMI }]
+  [Unary ::= (*) MINUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {SEMI OR AND QMARK }]
+  [Condition ::= (*) CondTerm , {SEMI OR QMARK }]
+  [Statement ::= RETURN (*) SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
-transition on LPAREN to state [90]
-transition on CondTerm to state [89]
-transition on Factor to state [88]
-transition on Term to state [87]
-transition on BOOLCONST to state [86]
-transition on CondFact to state [85]
-transition on Condition to state [84]
-transition on SEMI to state [83]
-transition on NUMBER to state [82]
-transition on SimpleExpr to state [81]
-transition on RelExpr to state [80]
-transition on Designator to state [79]
-transition on Expr to state [78]
-transition on NEW to state [77]
-transition on IDENT to state [62]
-transition on CHARACTER to state [76]
-transition on MINUS to state [75]
+transition on Condition to state [82]
+transition on Unary to state [81]
+transition on SimpleExpr to state [80]
+transition on MINUS to state [79]
+transition on SEMI to state [78]
+transition on RelExpr to state [77]
+transition on Expr to state [76]
+transition on CondTerm to state [75]
 
 -------------------
 lalr_state [72]: {
@@ -645,251 +627,307 @@ lalr_state [74]: {
 
 -------------------
 lalr_state [75]: {
+  [Condition ::= CondTerm (*) , {SEMI COMMA RPAREN RBRACK OR QMARK COLON }]
+  [CondTerm ::= CondTerm (*) AND RelExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
+}
+transition on AND to state [86]
+
+-------------------
+lalr_state [76]: {
+  [Statement ::= RETURN Expr (*) SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
+}
+transition on SEMI to state [132]
+
+-------------------
+lalr_state [77]: {
+  [CondTerm ::= RelExpr (*) , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
+}
+
+-------------------
+lalr_state [78]: {
+  [Statement ::= RETURN SEMI (*) , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
+}
+
+-------------------
+lalr_state [79]: {
+  [Unary ::= MINUS (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+}
+
+-------------------
+lalr_state [80]: {
+  [Relop ::= (*) LESS_EQUAL , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= SimpleExpr (*) Relop SimpleExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
+  [Relop ::= (*) BIGGER , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [Relop ::= (*) BIGGER_EQUAL , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [Relop ::= (*) NOT_EQUAL , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= SimpleExpr (*) , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
+  [Relop ::= (*) LESS , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [Relop ::= (*) IS_EQUAL , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+}
+transition on Relop to state [130]
+transition on LESS_EQUAL to state [129]
+transition on IS_EQUAL to state [128]
+transition on BIGGER to state [127]
+transition on LESS to state [126]
+transition on BIGGER_EQUAL to state [125]
+transition on NOT_EQUAL to state [124]
+
+-------------------
+lalr_state [81]: {
   [Factor ::= (*) NEW Type , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
   [Factor ::= (*) CHARACTER , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [TermList ::= (*) Term , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [SimpleExpr ::= Unary (*) TermList , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [FactorTerm ::= (*) FactorTerm Mulop Factor , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
   [Factor ::= (*) NEW Type LBRACK Expr RBRACK , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [SimpleExpr ::= MINUS (*) Term TermList , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
   [Factor ::= (*) NUMBER , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Term ::= (*) Factor FactorTerm , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [TermList ::= (*) TermList Addop Term , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [Term ::= (*) FactorTerm , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
   [Factor ::= (*) LPAREN Expr RPAREN , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
   [Designator ::= (*) IDENT DesList , {PLUS MINUS SEMI COMMA LPAREN RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
   [Factor ::= (*) BOOLCONST , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
   [Factor ::= (*) Designator ActPar , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [FactorTerm ::= (*) Factor , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
-transition on LPAREN to state [90]
-transition on Factor to state [88]
-transition on Term to state [133]
-transition on BOOLCONST to state [86]
-transition on NUMBER to state [82]
-transition on Designator to state [79]
-transition on NEW to state [77]
-transition on CHARACTER to state [76]
+transition on LPAREN to state [100]
+transition on Factor to state [99]
+transition on Term to state [98]
+transition on FactorTerm to state [97]
+transition on BOOLCONST to state [96]
+transition on NUMBER to state [95]
+transition on Designator to state [94]
+transition on NEW to state [93]
+transition on TermList to state [92]
+transition on CHARACTER to state [91]
 transition on IDENT to state [62]
 
 -------------------
-lalr_state [76]: {
+lalr_state [82]: {
+  [Expr ::= Condition (*) , {SEMI COMMA RPAREN RBRACK COLON }]
+  [Condition ::= Condition (*) OR CondTerm , {SEMI COMMA RPAREN RBRACK OR QMARK COLON }]
+  [Expr ::= Condition (*) QMARK Expr COLON Expr , {SEMI COMMA RPAREN RBRACK COLON }]
+}
+transition on OR to state [84]
+transition on QMARK to state [83]
+
+-------------------
+lalr_state [83]: {
+  [Expr ::= (*) Condition , {COLON }]
+  [SimpleExpr ::= (*) Unary TermList , {OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [CondTerm ::= (*) RelExpr , {OR AND QMARK COLON }]
+  [Condition ::= (*) Condition OR CondTerm , {OR QMARK COLON }]
+  [Unary ::= (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr , {OR AND QMARK COLON }]
+  [CondTerm ::= (*) CondTerm AND RelExpr , {OR AND QMARK COLON }]
+  [Expr ::= Condition QMARK (*) Expr COLON Expr , {SEMI COMMA RPAREN RBRACK COLON }]
+  [Expr ::= (*) Condition QMARK Expr COLON Expr , {COLON }]
+  [Unary ::= (*) MINUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {OR AND QMARK COLON }]
+  [Condition ::= (*) CondTerm , {OR QMARK COLON }]
+}
+transition on Condition to state [82]
+transition on Unary to state [81]
+transition on SimpleExpr to state [80]
+transition on MINUS to state [79]
+transition on RelExpr to state [77]
+transition on Expr to state [88]
+transition on CondTerm to state [75]
+
+-------------------
+lalr_state [84]: {
+  [Unary ::= (*) MINUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
+  [SimpleExpr ::= (*) Unary TermList , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [Condition ::= Condition OR (*) CondTerm , {SEMI COMMA RPAREN RBRACK OR QMARK COLON }]
+  [CondTerm ::= (*) RelExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
+  [Unary ::= (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
+  [CondTerm ::= (*) CondTerm AND RelExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
+}
+transition on Unary to state [81]
+transition on SimpleExpr to state [80]
+transition on MINUS to state [79]
+transition on RelExpr to state [77]
+transition on CondTerm to state [85]
+
+-------------------
+lalr_state [85]: {
+  [Condition ::= Condition OR CondTerm (*) , {SEMI COMMA RPAREN RBRACK OR QMARK COLON }]
+  [CondTerm ::= CondTerm (*) AND RelExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
+}
+transition on AND to state [86]
+
+-------------------
+lalr_state [86]: {
+  [Unary ::= (*) MINUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
+  [SimpleExpr ::= (*) Unary TermList , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [Unary ::= (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [CondTerm ::= CondTerm AND (*) RelExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
+  [RelExpr ::= (*) SimpleExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
+}
+transition on Unary to state [81]
+transition on SimpleExpr to state [80]
+transition on MINUS to state [79]
+transition on RelExpr to state [87]
+
+-------------------
+lalr_state [87]: {
+  [CondTerm ::= CondTerm AND RelExpr (*) , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
+}
+
+-------------------
+lalr_state [88]: {
+  [Expr ::= Condition QMARK Expr (*) COLON Expr , {SEMI COMMA RPAREN RBRACK COLON }]
+}
+transition on COLON to state [89]
+
+-------------------
+lalr_state [89]: {
+  [Expr ::= (*) Condition , {SEMI COMMA RPAREN RBRACK COLON }]
+  [SimpleExpr ::= (*) Unary TermList , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [CondTerm ::= (*) RelExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
+  [Condition ::= (*) Condition OR CondTerm , {SEMI COMMA RPAREN RBRACK OR QMARK COLON }]
+  [Unary ::= (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
+  [CondTerm ::= (*) CondTerm AND RelExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
+  [Expr ::= Condition QMARK Expr COLON (*) Expr , {SEMI COMMA RPAREN RBRACK COLON }]
+  [Expr ::= (*) Condition QMARK Expr COLON Expr , {SEMI COMMA RPAREN RBRACK COLON }]
+  [Unary ::= (*) MINUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
+  [Condition ::= (*) CondTerm , {SEMI COMMA RPAREN RBRACK OR QMARK COLON }]
+}
+transition on Condition to state [82]
+transition on Unary to state [81]
+transition on SimpleExpr to state [80]
+transition on MINUS to state [79]
+transition on RelExpr to state [77]
+transition on Expr to state [90]
+transition on CondTerm to state [75]
+
+-------------------
+lalr_state [90]: {
+  [Expr ::= Condition QMARK Expr COLON Expr (*) , {SEMI COMMA RPAREN RBRACK COLON }]
+}
+
+-------------------
+lalr_state [91]: {
   [Factor ::= CHARACTER (*) , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
 
 -------------------
-lalr_state [77]: {
+lalr_state [92]: {
+  [SimpleExpr ::= Unary TermList (*) , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [Addop ::= (*) MINUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [TermList ::= TermList (*) Addop Term , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [Addop ::= (*) PLUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+}
+transition on Addop to state [122]
+transition on MINUS to state [121]
+transition on PLUS to state [120]
+
+-------------------
+lalr_state [93]: {
   [Factor ::= NEW (*) Type , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
   [Type ::= (*) IDENT , {PLUS MINUS SEMI COMMA RPAREN LBRACK RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
   [Factor ::= NEW (*) Type LBRACK Expr RBRACK , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
 transition on IDENT to state [11]
-transition on Type to state [129]
+transition on Type to state [116]
 
 -------------------
-lalr_state [78]: {
-  [Statement ::= RETURN Expr (*) SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
-}
-transition on SEMI to state [128]
-
--------------------
-lalr_state [79]: {
+lalr_state [94]: {
   [Factor ::= Designator (*) ActPar , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
   [ActPar ::= (*) , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
   [ActPar ::= (*) LPAREN ActPars RPAREN , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
-transition on LPAREN to state [121]
-transition on ActPar to state [120]
+transition on LPAREN to state [109]
+transition on ActPar to state [108]
 
 -------------------
-lalr_state [80]: {
-  [CondFact ::= RelExpr (*) , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-}
-
--------------------
-lalr_state [81]: {
-  [Relop ::= (*) LESS_EQUAL , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
-  [Relop ::= (*) BIGGER , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
-  [RelExpr ::= SimpleExpr (*) , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-  [Relop ::= (*) BIGGER_EQUAL , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
-  [Relop ::= (*) NOT_EQUAL , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
-  [RelExpr ::= SimpleExpr (*) Relop SimpleExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-  [Relop ::= (*) LESS , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
-  [Relop ::= (*) IS_EQUAL , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
-}
-transition on Relop to state [118]
-transition on LESS_EQUAL to state [117]
-transition on IS_EQUAL to state [116]
-transition on BIGGER to state [115]
-transition on LESS to state [114]
-transition on BIGGER_EQUAL to state [113]
-transition on NOT_EQUAL to state [112]
-
--------------------
-lalr_state [82]: {
+lalr_state [95]: {
   [Factor ::= NUMBER (*) , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
 
 -------------------
-lalr_state [83]: {
-  [Statement ::= RETURN SEMI (*) , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
-}
-
--------------------
-lalr_state [84]: {
-  [Expr ::= Condition (*) , {SEMI COMMA RPAREN RBRACK COLON }]
-  [Condition ::= Condition (*) OR CondTerm , {SEMI COMMA RPAREN RBRACK OR QMARK COLON }]
-  [Expr ::= Condition (*) QMARK Expr COLON Expr , {SEMI COMMA RPAREN RBRACK COLON }]
-}
-transition on OR to state [107]
-transition on QMARK to state [106]
-
--------------------
-lalr_state [85]: {
-  [CondTerm ::= CondFact (*) , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-}
-
--------------------
-lalr_state [86]: {
+lalr_state [96]: {
   [Factor ::= BOOLCONST (*) , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
 
 -------------------
-lalr_state [87]: {
-  [SimpleExpr ::= Term (*) TermList , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [TermList ::= (*) , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [TermList ::= (*) TermList Addop Term , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-}
-transition on TermList to state [101]
-
--------------------
-lalr_state [88]: {
-  [FactorTerm ::= (*) , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [FactorTerm ::= (*) FactorTerm Mulop Factor , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Term ::= Factor (*) FactorTerm , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-}
-transition on FactorTerm to state [95]
-
--------------------
-lalr_state [89]: {
-  [Condition ::= CondTerm (*) , {SEMI COMMA RPAREN RBRACK OR QMARK COLON }]
-  [CondTerm ::= CondTerm (*) AND CondFact , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-}
-transition on AND to state [93]
-
--------------------
-lalr_state [90]: {
-  [CondTerm ::= (*) CondTerm AND CondFact , {RPAREN OR AND QMARK }]
-  [SimpleExpr ::= (*) Term TermList , {RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) BOOLCONST , {PLUS MINUS RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) Condition OR CondTerm , {RPAREN OR QMARK }]
-  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {RPAREN OR AND QMARK }]
-  [Expr ::= (*) Condition QMARK Expr COLON Expr , {RPAREN }]
-  [Factor ::= LPAREN (*) Expr RPAREN , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NUMBER , {PLUS MINUS RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) LPAREN Expr RPAREN , {PLUS MINUS RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondTerm ::= (*) CondFact , {RPAREN OR AND QMARK }]
-  [SimpleExpr ::= (*) MINUS Term TermList , {RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Designator ::= (*) IDENT DesList , {PLUS MINUS LPAREN RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type LBRACK Expr RBRACK , {PLUS MINUS RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) CondTerm , {RPAREN OR QMARK }]
-  [RelExpr ::= (*) SimpleExpr , {RPAREN OR AND QMARK }]
-  [Factor ::= (*) CHARACTER , {PLUS MINUS RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondFact ::= (*) RelExpr , {RPAREN OR AND QMARK }]
-  [Expr ::= (*) Condition , {RPAREN }]
-  [Term ::= (*) Factor FactorTerm , {PLUS MINUS RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) Designator ActPar , {PLUS MINUS RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type , {PLUS MINUS RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-}
-transition on LPAREN to state [90]
-transition on CondTerm to state [89]
-transition on Factor to state [88]
-transition on Term to state [87]
-transition on BOOLCONST to state [86]
-transition on CondFact to state [85]
-transition on Condition to state [84]
-transition on NUMBER to state [82]
-transition on SimpleExpr to state [81]
-transition on RelExpr to state [80]
-transition on Designator to state [79]
-transition on Expr to state [91]
-transition on NEW to state [77]
-transition on IDENT to state [62]
-transition on CHARACTER to state [76]
-transition on MINUS to state [75]
-
--------------------
-lalr_state [91]: {
-  [Factor ::= LPAREN Expr (*) RPAREN , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-}
-transition on RPAREN to state [92]
-
--------------------
-lalr_state [92]: {
-  [Factor ::= LPAREN Expr RPAREN (*) , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-}
-
--------------------
-lalr_state [93]: {
-  [Factor ::= (*) NEW Type , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) CHARACTER , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [RelExpr ::= (*) SimpleExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-  [Factor ::= (*) NEW Type LBRACK Expr RBRACK , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NUMBER , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondTerm ::= CondTerm AND (*) CondFact , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-  [SimpleExpr ::= (*) MINUS Term TermList , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-  [Term ::= (*) Factor FactorTerm , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) LPAREN Expr RPAREN , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Designator ::= (*) IDENT DesList , {PLUS MINUS SEMI COMMA LPAREN RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) BOOLCONST , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) Designator ActPar , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [SimpleExpr ::= (*) Term TermList , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [CondFact ::= (*) RelExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-}
-transition on LPAREN to state [90]
-transition on Factor to state [88]
-transition on Term to state [87]
-transition on BOOLCONST to state [86]
-transition on CondFact to state [94]
-transition on NUMBER to state [82]
-transition on SimpleExpr to state [81]
-transition on RelExpr to state [80]
-transition on Designator to state [79]
-transition on NEW to state [77]
-transition on CHARACTER to state [76]
-transition on IDENT to state [62]
-transition on MINUS to state [75]
-
--------------------
-lalr_state [94]: {
-  [CondTerm ::= CondTerm AND CondFact (*) , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-}
-
--------------------
-lalr_state [95]: {
+lalr_state [97]: {
   [Mulop ::= (*) MUL , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
   [Mulop ::= (*) MOD , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
   [FactorTerm ::= FactorTerm (*) Mulop Factor , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Term ::= Factor FactorTerm (*) , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
   [Mulop ::= (*) DIV , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [Term ::= FactorTerm (*) , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
 }
-transition on Mulop to state [99]
-transition on DIV to state [98]
-transition on MUL to state [97]
-transition on MOD to state [96]
-
--------------------
-lalr_state [96]: {
-  [Mulop ::= MOD (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
-}
-
--------------------
-lalr_state [97]: {
-  [Mulop ::= MUL (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
-}
+transition on Mulop to state [106]
+transition on DIV to state [105]
+transition on MUL to state [104]
+transition on MOD to state [103]
 
 -------------------
 lalr_state [98]: {
-  [Mulop ::= DIV (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [TermList ::= Term (*) , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
 }
 
 -------------------
 lalr_state [99]: {
+  [FactorTerm ::= Factor (*) , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+}
+
+-------------------
+lalr_state [100]: {
+  [Expr ::= (*) Condition , {RPAREN }]
+  [SimpleExpr ::= (*) Unary TermList , {RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [CondTerm ::= (*) RelExpr , {RPAREN OR AND QMARK }]
+  [Condition ::= (*) Condition OR CondTerm , {RPAREN OR QMARK }]
+  [Unary ::= (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr , {RPAREN OR AND QMARK }]
+  [CondTerm ::= (*) CondTerm AND RelExpr , {RPAREN OR AND QMARK }]
+  [Factor ::= LPAREN (*) Expr RPAREN , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [Expr ::= (*) Condition QMARK Expr COLON Expr , {RPAREN }]
+  [Unary ::= (*) MINUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {RPAREN OR AND QMARK }]
+  [Condition ::= (*) CondTerm , {RPAREN OR QMARK }]
+}
+transition on Condition to state [82]
+transition on Unary to state [81]
+transition on SimpleExpr to state [80]
+transition on MINUS to state [79]
+transition on RelExpr to state [77]
+transition on Expr to state [101]
+transition on CondTerm to state [75]
+
+-------------------
+lalr_state [101]: {
+  [Factor ::= LPAREN Expr (*) RPAREN , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+}
+transition on RPAREN to state [102]
+
+-------------------
+lalr_state [102]: {
+  [Factor ::= LPAREN Expr RPAREN (*) , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+}
+
+-------------------
+lalr_state [103]: {
+  [Mulop ::= MOD (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+}
+
+-------------------
+lalr_state [104]: {
+  [Mulop ::= MUL (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+}
+
+-------------------
+lalr_state [105]: {
+  [Mulop ::= DIV (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+}
+
+-------------------
+lalr_state [106]: {
   [Factor ::= (*) NEW Type , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
   [Factor ::= (*) CHARACTER , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
   [FactorTerm ::= FactorTerm Mulop (*) Factor , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
@@ -900,578 +938,328 @@ lalr_state [99]: {
   [Factor ::= (*) BOOLCONST , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
   [Factor ::= (*) Designator ActPar , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
-transition on LPAREN to state [90]
-transition on BOOLCONST to state [86]
+transition on LPAREN to state [100]
+transition on BOOLCONST to state [96]
 transition on IDENT to state [62]
-transition on Designator to state [79]
-transition on CHARACTER to state [76]
-transition on NUMBER to state [82]
-transition on NEW to state [77]
-transition on Factor to state [100]
+transition on Designator to state [94]
+transition on CHARACTER to state [91]
+transition on NUMBER to state [95]
+transition on NEW to state [93]
+transition on Factor to state [107]
 
 -------------------
-lalr_state [100]: {
+lalr_state [107]: {
   [FactorTerm ::= FactorTerm Mulop Factor (*) , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
 
 -------------------
-lalr_state [101]: {
-  [Addop ::= (*) MINUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
-  [TermList ::= TermList (*) Addop Term , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Addop ::= (*) PLUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
-  [SimpleExpr ::= Term TermList (*) , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-}
-transition on Addop to state [104]
-transition on MINUS to state [103]
-transition on PLUS to state [102]
-
--------------------
-lalr_state [102]: {
-  [Addop ::= PLUS (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
-}
-
--------------------
-lalr_state [103]: {
-  [Addop ::= MINUS (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
-}
-
--------------------
-lalr_state [104]: {
-  [Factor ::= (*) NEW Type , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) CHARACTER , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [TermList ::= TermList Addop (*) Term , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) NEW Type LBRACK Expr RBRACK , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NUMBER , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Term ::= (*) Factor FactorTerm , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) LPAREN Expr RPAREN , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Designator ::= (*) IDENT DesList , {PLUS MINUS SEMI COMMA LPAREN RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) BOOLCONST , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) Designator ActPar , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-}
-transition on LPAREN to state [90]
-transition on Factor to state [88]
-transition on Term to state [105]
-transition on BOOLCONST to state [86]
-transition on NUMBER to state [82]
-transition on Designator to state [79]
-transition on NEW to state [77]
-transition on CHARACTER to state [76]
-transition on IDENT to state [62]
-
--------------------
-lalr_state [105]: {
-  [TermList ::= TermList Addop Term (*) , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-}
-
--------------------
-lalr_state [106]: {
-  [CondTerm ::= (*) CondTerm AND CondFact , {OR AND QMARK COLON }]
-  [SimpleExpr ::= (*) Term TermList , {OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) BOOLCONST , {PLUS MINUS OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Expr ::= Condition QMARK (*) Expr COLON Expr , {SEMI COMMA RPAREN RBRACK COLON }]
-  [Condition ::= (*) Condition OR CondTerm , {OR QMARK COLON }]
-  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {OR AND QMARK COLON }]
-  [Expr ::= (*) Condition QMARK Expr COLON Expr , {COLON }]
-  [Factor ::= (*) NUMBER , {PLUS MINUS OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) LPAREN Expr RPAREN , {PLUS MINUS OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondTerm ::= (*) CondFact , {OR AND QMARK COLON }]
-  [SimpleExpr ::= (*) MINUS Term TermList , {OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Designator ::= (*) IDENT DesList , {PLUS MINUS LPAREN OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type LBRACK Expr RBRACK , {PLUS MINUS OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) CondTerm , {OR QMARK COLON }]
-  [RelExpr ::= (*) SimpleExpr , {OR AND QMARK COLON }]
-  [Factor ::= (*) CHARACTER , {PLUS MINUS OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondFact ::= (*) RelExpr , {OR AND QMARK COLON }]
-  [Expr ::= (*) Condition , {COLON }]
-  [Term ::= (*) Factor FactorTerm , {PLUS MINUS OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) Designator ActPar , {PLUS MINUS OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type , {PLUS MINUS OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-}
-transition on LPAREN to state [90]
-transition on CondTerm to state [89]
-transition on Factor to state [88]
-transition on Term to state [87]
-transition on BOOLCONST to state [86]
-transition on CondFact to state [85]
-transition on Condition to state [84]
-transition on NUMBER to state [82]
-transition on SimpleExpr to state [81]
-transition on RelExpr to state [80]
-transition on Designator to state [79]
-transition on Expr to state [109]
-transition on NEW to state [77]
-transition on IDENT to state [62]
-transition on CHARACTER to state [76]
-transition on MINUS to state [75]
-
--------------------
-lalr_state [107]: {
-  [Factor ::= (*) NEW Type , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) CHARACTER , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= Condition OR (*) CondTerm , {SEMI COMMA RPAREN RBRACK OR QMARK COLON }]
-  [RelExpr ::= (*) SimpleExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-  [CondTerm ::= (*) CondFact , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-  [Factor ::= (*) NEW Type LBRACK Expr RBRACK , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NUMBER , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [SimpleExpr ::= (*) MINUS Term TermList , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-  [CondTerm ::= (*) CondTerm AND CondFact , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-  [Term ::= (*) Factor FactorTerm , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) LPAREN Expr RPAREN , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Designator ::= (*) IDENT DesList , {PLUS MINUS SEMI COMMA LPAREN RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) BOOLCONST , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) Designator ActPar , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [SimpleExpr ::= (*) Term TermList , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [CondFact ::= (*) RelExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-}
-transition on LPAREN to state [90]
-transition on CondTerm to state [108]
-transition on Factor to state [88]
-transition on Term to state [87]
-transition on BOOLCONST to state [86]
-transition on CondFact to state [85]
-transition on NUMBER to state [82]
-transition on SimpleExpr to state [81]
-transition on RelExpr to state [80]
-transition on Designator to state [79]
-transition on NEW to state [77]
-transition on CHARACTER to state [76]
-transition on IDENT to state [62]
-transition on MINUS to state [75]
-
--------------------
 lalr_state [108]: {
-  [Condition ::= Condition OR CondTerm (*) , {SEMI COMMA RPAREN RBRACK OR QMARK COLON }]
-  [CondTerm ::= CondTerm (*) AND CondFact , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-}
-transition on AND to state [93]
-
--------------------
-lalr_state [109]: {
-  [Expr ::= Condition QMARK Expr (*) COLON Expr , {SEMI COMMA RPAREN RBRACK COLON }]
-}
-transition on COLON to state [110]
-
--------------------
-lalr_state [110]: {
-  [CondTerm ::= (*) CondTerm AND CondFact , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-  [SimpleExpr ::= (*) Term TermList , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) BOOLCONST , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Expr ::= Condition QMARK Expr COLON (*) Expr , {SEMI COMMA RPAREN RBRACK COLON }]
-  [Condition ::= (*) Condition OR CondTerm , {SEMI COMMA RPAREN RBRACK OR QMARK COLON }]
-  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-  [Expr ::= (*) Condition QMARK Expr COLON Expr , {SEMI COMMA RPAREN RBRACK COLON }]
-  [Factor ::= (*) NUMBER , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) LPAREN Expr RPAREN , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondTerm ::= (*) CondFact , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-  [SimpleExpr ::= (*) MINUS Term TermList , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Designator ::= (*) IDENT DesList , {PLUS MINUS SEMI COMMA LPAREN RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type LBRACK Expr RBRACK , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) CondTerm , {SEMI COMMA RPAREN RBRACK OR QMARK COLON }]
-  [RelExpr ::= (*) SimpleExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-  [Factor ::= (*) CHARACTER , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondFact ::= (*) RelExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-  [Expr ::= (*) Condition , {SEMI COMMA RPAREN RBRACK COLON }]
-  [Term ::= (*) Factor FactorTerm , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) Designator ActPar , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-}
-transition on LPAREN to state [90]
-transition on CondTerm to state [89]
-transition on Factor to state [88]
-transition on Term to state [87]
-transition on BOOLCONST to state [86]
-transition on CondFact to state [85]
-transition on Condition to state [84]
-transition on NUMBER to state [82]
-transition on SimpleExpr to state [81]
-transition on RelExpr to state [80]
-transition on Designator to state [79]
-transition on Expr to state [111]
-transition on NEW to state [77]
-transition on IDENT to state [62]
-transition on CHARACTER to state [76]
-transition on MINUS to state [75]
-
--------------------
-lalr_state [111]: {
-  [Expr ::= Condition QMARK Expr COLON Expr (*) , {SEMI COMMA RPAREN RBRACK COLON }]
-}
-
--------------------
-lalr_state [112]: {
-  [Relop ::= NOT_EQUAL (*) , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
-}
-
--------------------
-lalr_state [113]: {
-  [Relop ::= BIGGER_EQUAL (*) , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
-}
-
--------------------
-lalr_state [114]: {
-  [Relop ::= LESS (*) , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
-}
-
--------------------
-lalr_state [115]: {
-  [Relop ::= BIGGER (*) , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
-}
-
--------------------
-lalr_state [116]: {
-  [Relop ::= IS_EQUAL (*) , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
-}
-
--------------------
-lalr_state [117]: {
-  [Relop ::= LESS_EQUAL (*) , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
-}
-
--------------------
-lalr_state [118]: {
-  [Factor ::= (*) NEW Type , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON MUL DIV MOD }]
-  [Factor ::= (*) CHARACTER , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON MUL DIV MOD }]
-  [Factor ::= (*) NEW Type LBRACK Expr RBRACK , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON MUL DIV MOD }]
-  [RelExpr ::= SimpleExpr Relop (*) SimpleExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-  [Factor ::= (*) NUMBER , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON MUL DIV MOD }]
-  [SimpleExpr ::= (*) MINUS Term TermList , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-  [Term ::= (*) Factor FactorTerm , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-  [Factor ::= (*) LPAREN Expr RPAREN , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON MUL DIV MOD }]
-  [Designator ::= (*) IDENT DesList , {PLUS MINUS SEMI COMMA LPAREN RPAREN RBRACK OR AND QMARK COLON MUL DIV MOD }]
-  [Factor ::= (*) BOOLCONST , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON MUL DIV MOD }]
-  [Factor ::= (*) Designator ActPar , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON MUL DIV MOD }]
-  [SimpleExpr ::= (*) Term TermList , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-}
-transition on LPAREN to state [90]
-transition on Factor to state [88]
-transition on Term to state [87]
-transition on BOOLCONST to state [86]
-transition on NUMBER to state [82]
-transition on SimpleExpr to state [119]
-transition on Designator to state [79]
-transition on NEW to state [77]
-transition on CHARACTER to state [76]
-transition on IDENT to state [62]
-transition on MINUS to state [75]
-
--------------------
-lalr_state [119]: {
-  [RelExpr ::= SimpleExpr Relop SimpleExpr (*) , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
-}
-
--------------------
-lalr_state [120]: {
   [Factor ::= Designator ActPar (*) , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
 
 -------------------
-lalr_state [121]: {
-  [CondTerm ::= (*) CondTerm AND CondFact , {COMMA RPAREN OR AND QMARK }]
-  [SimpleExpr ::= (*) Term TermList , {COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) BOOLCONST , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) Condition OR CondTerm , {COMMA RPAREN OR QMARK }]
-  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {COMMA RPAREN OR AND QMARK }]
-  [Expr ::= (*) Condition QMARK Expr COLON Expr , {COMMA RPAREN }]
-  [Factor ::= (*) NUMBER , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) LPAREN Expr RPAREN , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondTerm ::= (*) CondFact , {COMMA RPAREN OR AND QMARK }]
-  [SimpleExpr ::= (*) MINUS Term TermList , {COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Designator ::= (*) IDENT DesList , {PLUS MINUS COMMA LPAREN RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type LBRACK Expr RBRACK , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [ActPars ::= (*) Expr ActParItem , {RPAREN }]
-  [Condition ::= (*) CondTerm , {COMMA RPAREN OR QMARK }]
-  [RelExpr ::= (*) SimpleExpr , {COMMA RPAREN OR AND QMARK }]
-  [ActPar ::= LPAREN (*) ActPars RPAREN , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) CHARACTER , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondFact ::= (*) RelExpr , {COMMA RPAREN OR AND QMARK }]
+lalr_state [109]: {
   [Expr ::= (*) Condition , {COMMA RPAREN }]
-  [Term ::= (*) Factor FactorTerm , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) Designator ActPar , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [SimpleExpr ::= (*) Unary TermList , {COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [CondTerm ::= (*) RelExpr , {COMMA RPAREN OR AND QMARK }]
+  [Condition ::= (*) Condition OR CondTerm , {COMMA RPAREN OR QMARK }]
+  [ActPar ::= LPAREN (*) ActPars RPAREN , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
   [ActPars ::= (*) , {RPAREN }]
+  [Unary ::= (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr , {COMMA RPAREN OR AND QMARK }]
+  [CondTerm ::= (*) CondTerm AND RelExpr , {COMMA RPAREN OR AND QMARK }]
+  [ActPars ::= (*) Expr ActParItem , {RPAREN }]
+  [Expr ::= (*) Condition QMARK Expr COLON Expr , {COMMA RPAREN }]
+  [Unary ::= (*) MINUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {COMMA RPAREN OR AND QMARK }]
+  [Condition ::= (*) CondTerm , {COMMA RPAREN OR QMARK }]
 }
-transition on LPAREN to state [90]
-transition on CondTerm to state [89]
-transition on Factor to state [88]
-transition on Term to state [87]
-transition on BOOLCONST to state [86]
-transition on CondFact to state [85]
-transition on Condition to state [84]
-transition on NUMBER to state [82]
-transition on SimpleExpr to state [81]
-transition on RelExpr to state [80]
-transition on Designator to state [79]
-transition on NEW to state [77]
-transition on Expr to state [123]
-transition on ActPars to state [122]
-transition on IDENT to state [62]
-transition on CHARACTER to state [76]
-transition on MINUS to state [75]
+transition on Condition to state [82]
+transition on Unary to state [81]
+transition on SimpleExpr to state [80]
+transition on MINUS to state [79]
+transition on RelExpr to state [77]
+transition on Expr to state [111]
+transition on ActPars to state [110]
+transition on CondTerm to state [75]
 
 -------------------
-lalr_state [122]: {
+lalr_state [110]: {
   [ActPar ::= LPAREN ActPars (*) RPAREN , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
-transition on RPAREN to state [127]
+transition on RPAREN to state [115]
 
 -------------------
-lalr_state [123]: {
+lalr_state [111]: {
   [ActParItem ::= (*) , {COMMA RPAREN }]
   [ActPars ::= Expr (*) ActParItem , {RPAREN }]
   [ActParItem ::= (*) ActParItem COMMA Expr , {COMMA RPAREN }]
 }
-transition on ActParItem to state [124]
+transition on ActParItem to state [112]
 
 -------------------
-lalr_state [124]: {
+lalr_state [112]: {
   [ActParItem ::= ActParItem (*) COMMA Expr , {COMMA RPAREN }]
   [ActPars ::= Expr ActParItem (*) , {RPAREN }]
 }
-transition on COMMA to state [125]
+transition on COMMA to state [113]
 
 -------------------
-lalr_state [125]: {
-  [CondTerm ::= (*) CondTerm AND CondFact , {COMMA RPAREN OR AND QMARK }]
-  [SimpleExpr ::= (*) Term TermList , {COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) BOOLCONST , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) Condition OR CondTerm , {COMMA RPAREN OR QMARK }]
-  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {COMMA RPAREN OR AND QMARK }]
-  [Expr ::= (*) Condition QMARK Expr COLON Expr , {COMMA RPAREN }]
-  [ActParItem ::= ActParItem COMMA (*) Expr , {COMMA RPAREN }]
-  [Factor ::= (*) NUMBER , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) LPAREN Expr RPAREN , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondTerm ::= (*) CondFact , {COMMA RPAREN OR AND QMARK }]
-  [SimpleExpr ::= (*) MINUS Term TermList , {COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Designator ::= (*) IDENT DesList , {PLUS MINUS COMMA LPAREN RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type LBRACK Expr RBRACK , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) CondTerm , {COMMA RPAREN OR QMARK }]
-  [RelExpr ::= (*) SimpleExpr , {COMMA RPAREN OR AND QMARK }]
-  [Factor ::= (*) CHARACTER , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondFact ::= (*) RelExpr , {COMMA RPAREN OR AND QMARK }]
+lalr_state [113]: {
   [Expr ::= (*) Condition , {COMMA RPAREN }]
-  [Term ::= (*) Factor FactorTerm , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) Designator ActPar , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [SimpleExpr ::= (*) Unary TermList , {COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [CondTerm ::= (*) RelExpr , {COMMA RPAREN OR AND QMARK }]
+  [Condition ::= (*) Condition OR CondTerm , {COMMA RPAREN OR QMARK }]
+  [Unary ::= (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr , {COMMA RPAREN OR AND QMARK }]
+  [CondTerm ::= (*) CondTerm AND RelExpr , {COMMA RPAREN OR AND QMARK }]
+  [Expr ::= (*) Condition QMARK Expr COLON Expr , {COMMA RPAREN }]
+  [Unary ::= (*) MINUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {COMMA RPAREN OR AND QMARK }]
+  [ActParItem ::= ActParItem COMMA (*) Expr , {COMMA RPAREN }]
+  [Condition ::= (*) CondTerm , {COMMA RPAREN OR QMARK }]
 }
-transition on LPAREN to state [90]
-transition on CondTerm to state [89]
-transition on Factor to state [88]
-transition on Term to state [87]
-transition on BOOLCONST to state [86]
-transition on CondFact to state [85]
-transition on Condition to state [84]
-transition on NUMBER to state [82]
-transition on SimpleExpr to state [81]
-transition on RelExpr to state [80]
-transition on Designator to state [79]
-transition on Expr to state [126]
-transition on NEW to state [77]
-transition on IDENT to state [62]
-transition on CHARACTER to state [76]
-transition on MINUS to state [75]
+transition on Condition to state [82]
+transition on Unary to state [81]
+transition on SimpleExpr to state [80]
+transition on MINUS to state [79]
+transition on RelExpr to state [77]
+transition on Expr to state [114]
+transition on CondTerm to state [75]
 
 -------------------
-lalr_state [126]: {
+lalr_state [114]: {
   [ActParItem ::= ActParItem COMMA Expr (*) , {COMMA RPAREN }]
 }
 
 -------------------
-lalr_state [127]: {
+lalr_state [115]: {
   [ActPar ::= LPAREN ActPars RPAREN (*) , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
 
 -------------------
-lalr_state [128]: {
-  [Statement ::= RETURN Expr SEMI (*) , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
-}
-
--------------------
-lalr_state [129]: {
+lalr_state [116]: {
   [Factor ::= NEW Type (*) , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
   [Factor ::= NEW Type (*) LBRACK Expr RBRACK , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
-transition on LBRACK to state [130]
+transition on LBRACK to state [117]
 
 -------------------
-lalr_state [130]: {
-  [CondTerm ::= (*) CondTerm AND CondFact , {RBRACK OR AND QMARK }]
-  [SimpleExpr ::= (*) Term TermList , {RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) BOOLCONST , {PLUS MINUS RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) Condition OR CondTerm , {RBRACK OR QMARK }]
-  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {RBRACK OR AND QMARK }]
-  [Expr ::= (*) Condition QMARK Expr COLON Expr , {RBRACK }]
-  [Factor ::= (*) NUMBER , {PLUS MINUS RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) LPAREN Expr RPAREN , {PLUS MINUS RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondTerm ::= (*) CondFact , {RBRACK OR AND QMARK }]
-  [SimpleExpr ::= (*) MINUS Term TermList , {RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Designator ::= (*) IDENT DesList , {PLUS MINUS LPAREN RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= NEW Type LBRACK (*) Expr RBRACK , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type LBRACK Expr RBRACK , {PLUS MINUS RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) CondTerm , {RBRACK OR QMARK }]
-  [RelExpr ::= (*) SimpleExpr , {RBRACK OR AND QMARK }]
-  [Factor ::= (*) CHARACTER , {PLUS MINUS RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondFact ::= (*) RelExpr , {RBRACK OR AND QMARK }]
+lalr_state [117]: {
   [Expr ::= (*) Condition , {RBRACK }]
-  [Term ::= (*) Factor FactorTerm , {PLUS MINUS RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) Designator ActPar , {PLUS MINUS RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type , {PLUS MINUS RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [SimpleExpr ::= (*) Unary TermList , {RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [CondTerm ::= (*) RelExpr , {RBRACK OR AND QMARK }]
+  [Factor ::= NEW Type LBRACK (*) Expr RBRACK , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [Condition ::= (*) Condition OR CondTerm , {RBRACK OR QMARK }]
+  [Unary ::= (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr , {RBRACK OR AND QMARK }]
+  [CondTerm ::= (*) CondTerm AND RelExpr , {RBRACK OR AND QMARK }]
+  [Expr ::= (*) Condition QMARK Expr COLON Expr , {RBRACK }]
+  [Unary ::= (*) MINUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {RBRACK OR AND QMARK }]
+  [Condition ::= (*) CondTerm , {RBRACK OR QMARK }]
 }
-transition on LPAREN to state [90]
-transition on CondTerm to state [89]
-transition on Factor to state [88]
-transition on Term to state [87]
-transition on BOOLCONST to state [86]
-transition on CondFact to state [85]
-transition on Condition to state [84]
-transition on NUMBER to state [82]
-transition on SimpleExpr to state [81]
-transition on RelExpr to state [80]
-transition on Designator to state [79]
-transition on Expr to state [131]
-transition on NEW to state [77]
-transition on IDENT to state [62]
-transition on CHARACTER to state [76]
-transition on MINUS to state [75]
+transition on Condition to state [82]
+transition on Unary to state [81]
+transition on SimpleExpr to state [80]
+transition on MINUS to state [79]
+transition on RelExpr to state [77]
+transition on Expr to state [118]
+transition on CondTerm to state [75]
 
 -------------------
-lalr_state [131]: {
+lalr_state [118]: {
   [Factor ::= NEW Type LBRACK Expr (*) RBRACK , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
-transition on RBRACK to state [132]
+transition on RBRACK to state [119]
 
 -------------------
-lalr_state [132]: {
+lalr_state [119]: {
   [Factor ::= NEW Type LBRACK Expr RBRACK (*) , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
 
 -------------------
+lalr_state [120]: {
+  [Addop ::= PLUS (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+}
+
+-------------------
+lalr_state [121]: {
+  [Addop ::= MINUS (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+}
+
+-------------------
+lalr_state [122]: {
+  [Factor ::= (*) NEW Type , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [Factor ::= (*) CHARACTER , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [FactorTerm ::= (*) FactorTerm Mulop Factor , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [TermList ::= TermList Addop (*) Term , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [Factor ::= (*) NEW Type LBRACK Expr RBRACK , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [Factor ::= (*) NUMBER , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [Term ::= (*) FactorTerm , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [Factor ::= (*) LPAREN Expr RPAREN , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [Designator ::= (*) IDENT DesList , {PLUS MINUS SEMI COMMA LPAREN RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [Factor ::= (*) BOOLCONST , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [Factor ::= (*) Designator ActPar , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [FactorTerm ::= (*) Factor , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+}
+transition on LPAREN to state [100]
+transition on Factor to state [99]
+transition on Term to state [123]
+transition on FactorTerm to state [97]
+transition on BOOLCONST to state [96]
+transition on NUMBER to state [95]
+transition on Designator to state [94]
+transition on NEW to state [93]
+transition on CHARACTER to state [91]
+transition on IDENT to state [62]
+
+-------------------
+lalr_state [123]: {
+  [TermList ::= TermList Addop Term (*) , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+}
+
+-------------------
+lalr_state [124]: {
+  [Relop ::= NOT_EQUAL (*) , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+}
+
+-------------------
+lalr_state [125]: {
+  [Relop ::= BIGGER_EQUAL (*) , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+}
+
+-------------------
+lalr_state [126]: {
+  [Relop ::= LESS (*) , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+}
+
+-------------------
+lalr_state [127]: {
+  [Relop ::= BIGGER (*) , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+}
+
+-------------------
+lalr_state [128]: {
+  [Relop ::= IS_EQUAL (*) , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+}
+
+-------------------
+lalr_state [129]: {
+  [Relop ::= LESS_EQUAL (*) , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+}
+
+-------------------
+lalr_state [130]: {
+  [RelExpr ::= SimpleExpr Relop (*) SimpleExpr , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
+  [Unary ::= (*) MINUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [SimpleExpr ::= (*) Unary TermList , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
+  [Unary ::= (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+}
+transition on Unary to state [81]
+transition on SimpleExpr to state [131]
+transition on MINUS to state [79]
+
+-------------------
+lalr_state [131]: {
+  [RelExpr ::= SimpleExpr Relop SimpleExpr (*) , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON }]
+}
+
+-------------------
+lalr_state [132]: {
+  [Statement ::= RETURN Expr SEMI (*) , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
+}
+
+-------------------
 lalr_state [133]: {
-  [TermList ::= (*) , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [SimpleExpr ::= MINUS Term (*) TermList , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [TermList ::= (*) TermList Addop Term , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-}
-transition on TermList to state [134]
-
--------------------
-lalr_state [134]: {
-  [Addop ::= (*) MINUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
-  [SimpleExpr ::= MINUS Term TermList (*) , {SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [TermList ::= TermList (*) Addop Term , {PLUS MINUS SEMI COMMA RPAREN RBRACK OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Addop ::= (*) PLUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
-}
-transition on Addop to state [104]
-transition on MINUS to state [103]
-transition on PLUS to state [102]
-
--------------------
-lalr_state [135]: {
   [Statement ::= CONTINUE SEMI (*) , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
 
 -------------------
-lalr_state [136]: {
-  [CondTerm ::= (*) CondTerm AND CondFact , {RPAREN OR AND QMARK }]
-  [SimpleExpr ::= (*) Term TermList , {RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) BOOLCONST , {PLUS MINUS RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) Condition OR CondTerm , {RPAREN OR QMARK }]
-  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {RPAREN OR AND QMARK }]
-  [Expr ::= (*) Condition QMARK Expr COLON Expr , {RPAREN }]
-  [Statement ::= SWITCH LPAREN (*) Expr RPAREN LBRACE CaseList RBRACE , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
-  [Factor ::= (*) NUMBER , {PLUS MINUS RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) LPAREN Expr RPAREN , {PLUS MINUS RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondTerm ::= (*) CondFact , {RPAREN OR AND QMARK }]
-  [SimpleExpr ::= (*) MINUS Term TermList , {RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Designator ::= (*) IDENT DesList , {PLUS MINUS LPAREN RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type LBRACK Expr RBRACK , {PLUS MINUS RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) CondTerm , {RPAREN OR QMARK }]
-  [RelExpr ::= (*) SimpleExpr , {RPAREN OR AND QMARK }]
-  [Factor ::= (*) CHARACTER , {PLUS MINUS RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondFact ::= (*) RelExpr , {RPAREN OR AND QMARK }]
+lalr_state [134]: {
   [Expr ::= (*) Condition , {RPAREN }]
-  [Term ::= (*) Factor FactorTerm , {PLUS MINUS RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) Designator ActPar , {PLUS MINUS RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type , {PLUS MINUS RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [SimpleExpr ::= (*) Unary TermList , {RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [CondTerm ::= (*) RelExpr , {RPAREN OR AND QMARK }]
+  [Condition ::= (*) Condition OR CondTerm , {RPAREN OR QMARK }]
+  [Unary ::= (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr , {RPAREN OR AND QMARK }]
+  [CondTerm ::= (*) CondTerm AND RelExpr , {RPAREN OR AND QMARK }]
+  [Statement ::= SWITCH LPAREN (*) Expr RPAREN LBRACE CaseList RBRACE , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
+  [Expr ::= (*) Condition QMARK Expr COLON Expr , {RPAREN }]
+  [Unary ::= (*) MINUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {RPAREN OR AND QMARK }]
+  [Condition ::= (*) CondTerm , {RPAREN OR QMARK }]
 }
-transition on LPAREN to state [90]
-transition on CondTerm to state [89]
-transition on Factor to state [88]
-transition on Term to state [87]
-transition on BOOLCONST to state [86]
-transition on CondFact to state [85]
-transition on Condition to state [84]
-transition on NUMBER to state [82]
-transition on SimpleExpr to state [81]
-transition on RelExpr to state [80]
-transition on Designator to state [79]
-transition on Expr to state [137]
-transition on NEW to state [77]
-transition on IDENT to state [62]
-transition on CHARACTER to state [76]
-transition on MINUS to state [75]
+transition on Condition to state [82]
+transition on Unary to state [81]
+transition on SimpleExpr to state [80]
+transition on MINUS to state [79]
+transition on RelExpr to state [77]
+transition on Expr to state [135]
+transition on CondTerm to state [75]
+
+-------------------
+lalr_state [135]: {
+  [Statement ::= SWITCH LPAREN Expr (*) RPAREN LBRACE CaseList RBRACE , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
+}
+transition on RPAREN to state [136]
+
+-------------------
+lalr_state [136]: {
+  [Statement ::= SWITCH LPAREN Expr RPAREN (*) LBRACE CaseList RBRACE , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
+}
+transition on LBRACE to state [137]
 
 -------------------
 lalr_state [137]: {
-  [Statement ::= SWITCH LPAREN Expr (*) RPAREN LBRACE CaseList RBRACE , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
-}
-transition on RPAREN to state [138]
-
--------------------
-lalr_state [138]: {
-  [Statement ::= SWITCH LPAREN Expr RPAREN (*) LBRACE CaseList RBRACE , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
-}
-transition on LBRACE to state [139]
-
--------------------
-lalr_state [139]: {
   [CaseList ::= (*) , {CASE RBRACE }]
   [Statement ::= SWITCH LPAREN Expr RPAREN LBRACE (*) CaseList RBRACE , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
   [CaseList ::= (*) CaseList CaseListItem , {CASE RBRACE }]
 }
-transition on CaseList to state [140]
+transition on CaseList to state [138]
 
 -------------------
-lalr_state [140]: {
+lalr_state [138]: {
   [CaseList ::= CaseList (*) CaseListItem , {CASE RBRACE }]
   [CaseListItem ::= (*) CASE NUMBER COLON StatementList , {CASE RBRACE }]
   [Statement ::= SWITCH LPAREN Expr RPAREN LBRACE CaseList (*) RBRACE , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
-transition on CASE to state [143]
-transition on RBRACE to state [142]
-transition on CaseListItem to state [141]
+transition on CASE to state [141]
+transition on RBRACE to state [140]
+transition on CaseListItem to state [139]
 
 -------------------
-lalr_state [141]: {
+lalr_state [139]: {
   [CaseList ::= CaseList CaseListItem (*) , {CASE RBRACE }]
 }
 
 -------------------
-lalr_state [142]: {
+lalr_state [140]: {
   [Statement ::= SWITCH LPAREN Expr RPAREN LBRACE CaseList RBRACE (*) , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
 
 -------------------
-lalr_state [143]: {
+lalr_state [141]: {
   [CaseListItem ::= CASE (*) NUMBER COLON StatementList , {CASE RBRACE }]
 }
-transition on NUMBER to state [144]
+transition on NUMBER to state [142]
 
 -------------------
-lalr_state [144]: {
+lalr_state [142]: {
   [CaseListItem ::= CASE NUMBER (*) COLON StatementList , {CASE RBRACE }]
 }
-transition on COLON to state [145]
+transition on COLON to state [143]
 
 -------------------
-lalr_state [145]: {
+lalr_state [143]: {
   [StatementList ::= (*) , {PRINT IF RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
   [CaseListItem ::= CASE NUMBER COLON (*) StatementList , {CASE RBRACE }]
   [StatementList ::= (*) StatementList Statement , {PRINT IF RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
-transition on StatementList to state [146]
+transition on StatementList to state [144]
 
 -------------------
-lalr_state [146]: {
+lalr_state [144]: {
   [Statement ::= (*) RETURN SEMI , {PRINT IF RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
   [Statement ::= (*) IF LPAREN Condition RPAREN Statement , {PRINT IF RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
   [Statement ::= (*) FOR LPAREN DesignatorStatement SEMI Condition SEMI DesignatorStatement RPAREN Statement , {PRINT IF RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
@@ -1505,138 +1293,102 @@ transition on LBRACE to state [61]
 transition on READ to state [60]
 
 -------------------
-lalr_state [147]: {
-  [CondTerm ::= (*) CondTerm AND CondFact , {COMMA RPAREN OR AND QMARK }]
-  [SimpleExpr ::= (*) Term TermList , {COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) BOOLCONST , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) Condition OR CondTerm , {COMMA RPAREN OR QMARK }]
-  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {COMMA RPAREN OR AND QMARK }]
-  [Expr ::= (*) Condition QMARK Expr COLON Expr , {COMMA RPAREN }]
-  [Factor ::= (*) NUMBER , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) LPAREN Expr RPAREN , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondTerm ::= (*) CondFact , {COMMA RPAREN OR AND QMARK }]
-  [SimpleExpr ::= (*) MINUS Term TermList , {COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Designator ::= (*) IDENT DesList , {PLUS MINUS COMMA LPAREN RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type LBRACK Expr RBRACK , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) CondTerm , {COMMA RPAREN OR QMARK }]
-  [RelExpr ::= (*) SimpleExpr , {COMMA RPAREN OR AND QMARK }]
-  [Factor ::= (*) CHARACTER , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondFact ::= (*) RelExpr , {COMMA RPAREN OR AND QMARK }]
-  [Statement ::= PRINT LPAREN (*) Expr PrintNum RPAREN SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
+lalr_state [145]: {
   [Expr ::= (*) Condition , {COMMA RPAREN }]
-  [Term ::= (*) Factor FactorTerm , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) Designator ActPar , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [SimpleExpr ::= (*) Unary TermList , {COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [CondTerm ::= (*) RelExpr , {COMMA RPAREN OR AND QMARK }]
+  [Condition ::= (*) Condition OR CondTerm , {COMMA RPAREN OR QMARK }]
+  [Unary ::= (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr , {COMMA RPAREN OR AND QMARK }]
+  [CondTerm ::= (*) CondTerm AND RelExpr , {COMMA RPAREN OR AND QMARK }]
+  [Expr ::= (*) Condition QMARK Expr COLON Expr , {COMMA RPAREN }]
+  [Unary ::= (*) MINUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {COMMA RPAREN OR AND QMARK }]
+  [Statement ::= PRINT LPAREN (*) Expr PrintNum RPAREN SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
+  [Condition ::= (*) CondTerm , {COMMA RPAREN OR QMARK }]
 }
-transition on LPAREN to state [90]
-transition on CondTerm to state [89]
-transition on Factor to state [88]
-transition on Term to state [87]
-transition on BOOLCONST to state [86]
-transition on CondFact to state [85]
-transition on Condition to state [84]
-transition on NUMBER to state [82]
-transition on SimpleExpr to state [81]
-transition on RelExpr to state [80]
-transition on Designator to state [79]
-transition on NEW to state [77]
-transition on Expr to state [148]
-transition on IDENT to state [62]
-transition on CHARACTER to state [76]
-transition on MINUS to state [75]
+transition on Condition to state [82]
+transition on Unary to state [81]
+transition on SimpleExpr to state [80]
+transition on MINUS to state [79]
+transition on RelExpr to state [77]
+transition on Expr to state [146]
+transition on CondTerm to state [75]
 
 -------------------
-lalr_state [148]: {
+lalr_state [146]: {
   [PrintNum ::= (*) COMMA NUMBER , {RPAREN }]
   [Statement ::= PRINT LPAREN Expr (*) PrintNum RPAREN SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
   [PrintNum ::= (*) , {RPAREN }]
 }
-transition on PrintNum to state [150]
-transition on COMMA to state [149]
+transition on PrintNum to state [148]
+transition on COMMA to state [147]
+
+-------------------
+lalr_state [147]: {
+  [PrintNum ::= COMMA (*) NUMBER , {RPAREN }]
+}
+transition on NUMBER to state [151]
+
+-------------------
+lalr_state [148]: {
+  [Statement ::= PRINT LPAREN Expr PrintNum (*) RPAREN SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
+}
+transition on RPAREN to state [149]
 
 -------------------
 lalr_state [149]: {
-  [PrintNum ::= COMMA (*) NUMBER , {RPAREN }]
+  [Statement ::= PRINT LPAREN Expr PrintNum RPAREN (*) SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
-transition on NUMBER to state [153]
+transition on SEMI to state [150]
 
 -------------------
 lalr_state [150]: {
-  [Statement ::= PRINT LPAREN Expr PrintNum (*) RPAREN SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
-}
-transition on RPAREN to state [151]
-
--------------------
-lalr_state [151]: {
-  [Statement ::= PRINT LPAREN Expr PrintNum RPAREN (*) SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
-}
-transition on SEMI to state [152]
-
--------------------
-lalr_state [152]: {
   [Statement ::= PRINT LPAREN Expr PrintNum RPAREN SEMI (*) , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
 
 -------------------
-lalr_state [153]: {
+lalr_state [151]: {
   [PrintNum ::= COMMA NUMBER (*) , {RPAREN }]
 }
 
 -------------------
-lalr_state [154]: {
+lalr_state [152]: {
   [Statement ::= DesignatorStatement SEMI (*) , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
 
 -------------------
-lalr_state [155]: {
-  [CondTerm ::= (*) CondTerm AND CondFact , {RPAREN OR AND }]
-  [Statement ::= IF LPAREN (*) Condition RPAREN Statement ELSE Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
-  [SimpleExpr ::= (*) Term TermList , {RPAREN OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) BOOLCONST , {PLUS MINUS RPAREN OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+lalr_state [153]: {
+  [SimpleExpr ::= (*) Unary TermList , {RPAREN OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [CondTerm ::= (*) RelExpr , {RPAREN OR AND }]
   [Condition ::= (*) Condition OR CondTerm , {RPAREN OR }]
-  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {RPAREN OR AND }]
-  [Factor ::= (*) NUMBER , {PLUS MINUS RPAREN OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) LPAREN Expr RPAREN , {PLUS MINUS RPAREN OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Statement ::= IF LPAREN (*) Condition RPAREN Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
-  [CondTerm ::= (*) CondFact , {RPAREN OR AND }]
-  [SimpleExpr ::= (*) MINUS Term TermList , {RPAREN OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Designator ::= (*) IDENT DesList , {PLUS MINUS LPAREN RPAREN OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type LBRACK Expr RBRACK , {PLUS MINUS RPAREN OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) CondTerm , {RPAREN OR }]
+  [Statement ::= IF LPAREN (*) Condition RPAREN Statement ELSE Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
+  [Unary ::= (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
   [RelExpr ::= (*) SimpleExpr , {RPAREN OR AND }]
-  [Factor ::= (*) CHARACTER , {PLUS MINUS RPAREN OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondFact ::= (*) RelExpr , {RPAREN OR AND }]
-  [Term ::= (*) Factor FactorTerm , {PLUS MINUS RPAREN OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) Designator ActPar , {PLUS MINUS RPAREN OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type , {PLUS MINUS RPAREN OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [CondTerm ::= (*) CondTerm AND RelExpr , {RPAREN OR AND }]
+  [Unary ::= (*) MINUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {RPAREN OR AND }]
+  [Condition ::= (*) CondTerm , {RPAREN OR }]
+  [Statement ::= IF LPAREN (*) Condition RPAREN Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
-transition on LPAREN to state [90]
-transition on CondTerm to state [89]
-transition on Factor to state [88]
-transition on Term to state [87]
-transition on BOOLCONST to state [86]
-transition on CondFact to state [85]
-transition on Condition to state [156]
-transition on NUMBER to state [82]
-transition on SimpleExpr to state [81]
-transition on RelExpr to state [80]
-transition on Designator to state [79]
-transition on NEW to state [77]
-transition on IDENT to state [62]
-transition on CHARACTER to state [76]
-transition on MINUS to state [75]
+transition on Condition to state [154]
+transition on Unary to state [81]
+transition on SimpleExpr to state [80]
+transition on MINUS to state [79]
+transition on RelExpr to state [77]
+transition on CondTerm to state [75]
 
 -------------------
-lalr_state [156]: {
+lalr_state [154]: {
   [Statement ::= IF LPAREN Condition (*) RPAREN Statement ELSE Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
   [Condition ::= Condition (*) OR CondTerm , {RPAREN OR }]
   [Statement ::= IF LPAREN Condition (*) RPAREN Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
-transition on OR to state [107]
-transition on RPAREN to state [157]
+transition on OR to state [84]
+transition on RPAREN to state [155]
 
 -------------------
-lalr_state [157]: {
+lalr_state [155]: {
   [Statement ::= (*) RETURN SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
   [Statement ::= (*) IF LPAREN Condition RPAREN Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
   [Statement ::= IF LPAREN Condition RPAREN (*) Statement ELSE Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
@@ -1660,7 +1412,7 @@ transition on RETURN to state [71]
 transition on CONTINUE to state [70]
 transition on SWITCH to state [69]
 transition on PRINT to state [68]
-transition on Statement to state [158]
+transition on Statement to state [156]
 transition on DesignatorStatement to state [66]
 transition on IF to state [65]
 transition on Designator to state [64]
@@ -1670,14 +1422,14 @@ transition on LBRACE to state [61]
 transition on READ to state [60]
 
 -------------------
-lalr_state [158]: {
+lalr_state [156]: {
   [Statement ::= IF LPAREN Condition RPAREN Statement (*) , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
   [Statement ::= IF LPAREN Condition RPAREN Statement (*) ELSE Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
-transition on ELSE to state [159]
+transition on ELSE to state [157]
 
 -------------------
-lalr_state [159]: {
+lalr_state [157]: {
   [Statement ::= (*) RETURN SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
   [Statement ::= (*) IF LPAREN Condition RPAREN Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
   [Statement ::= IF LPAREN Condition RPAREN Statement ELSE (*) Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
@@ -1700,7 +1452,7 @@ transition on RETURN to state [71]
 transition on CONTINUE to state [70]
 transition on SWITCH to state [69]
 transition on PRINT to state [68]
-transition on Statement to state [160]
+transition on Statement to state [158]
 transition on DesignatorStatement to state [66]
 transition on IF to state [65]
 transition on Designator to state [64]
@@ -1710,213 +1462,159 @@ transition on LBRACE to state [61]
 transition on READ to state [60]
 
 -------------------
-lalr_state [160]: {
+lalr_state [158]: {
   [Statement ::= IF LPAREN Condition RPAREN Statement ELSE Statement (*) , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
 
 -------------------
-lalr_state [161]: {
-  [CondTerm ::= (*) CondTerm AND CondFact , {SEMI RPAREN OR AND QMARK }]
-  [SimpleExpr ::= (*) Term TermList , {SEMI RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) BOOLCONST , {PLUS MINUS SEMI RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) Condition OR CondTerm , {SEMI RPAREN OR QMARK }]
-  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {SEMI RPAREN OR AND QMARK }]
-  [Expr ::= (*) Condition QMARK Expr COLON Expr , {SEMI RPAREN }]
+lalr_state [159]: {
   [DesignatorType ::= Assignop (*) Expr , {SEMI RPAREN }]
-  [Factor ::= (*) NUMBER , {PLUS MINUS SEMI RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) LPAREN Expr RPAREN , {PLUS MINUS SEMI RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondTerm ::= (*) CondFact , {SEMI RPAREN OR AND QMARK }]
-  [SimpleExpr ::= (*) MINUS Term TermList , {SEMI RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Designator ::= (*) IDENT DesList , {PLUS MINUS SEMI LPAREN RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type LBRACK Expr RBRACK , {PLUS MINUS SEMI RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) CondTerm , {SEMI RPAREN OR QMARK }]
-  [RelExpr ::= (*) SimpleExpr , {SEMI RPAREN OR AND QMARK }]
-  [Factor ::= (*) CHARACTER , {PLUS MINUS SEMI RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondFact ::= (*) RelExpr , {SEMI RPAREN OR AND QMARK }]
   [Expr ::= (*) Condition , {SEMI RPAREN }]
-  [Term ::= (*) Factor FactorTerm , {PLUS MINUS SEMI RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) Designator ActPar , {PLUS MINUS SEMI RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type , {PLUS MINUS SEMI RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [SimpleExpr ::= (*) Unary TermList , {SEMI RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [CondTerm ::= (*) RelExpr , {SEMI RPAREN OR AND QMARK }]
+  [Condition ::= (*) Condition OR CondTerm , {SEMI RPAREN OR QMARK }]
+  [Unary ::= (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr , {SEMI RPAREN OR AND QMARK }]
+  [CondTerm ::= (*) CondTerm AND RelExpr , {SEMI RPAREN OR AND QMARK }]
+  [Expr ::= (*) Condition QMARK Expr COLON Expr , {SEMI RPAREN }]
+  [Unary ::= (*) MINUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {SEMI RPAREN OR AND QMARK }]
+  [Condition ::= (*) CondTerm , {SEMI RPAREN OR QMARK }]
 }
-transition on LPAREN to state [90]
-transition on CondTerm to state [89]
-transition on Factor to state [88]
-transition on Term to state [87]
-transition on BOOLCONST to state [86]
-transition on CondFact to state [85]
-transition on Condition to state [84]
-transition on NUMBER to state [82]
-transition on SimpleExpr to state [81]
-transition on RelExpr to state [80]
-transition on Designator to state [79]
-transition on Expr to state [169]
-transition on NEW to state [77]
-transition on IDENT to state [62]
-transition on CHARACTER to state [76]
-transition on MINUS to state [75]
+transition on Condition to state [82]
+transition on Unary to state [81]
+transition on SimpleExpr to state [80]
+transition on MINUS to state [79]
+transition on Expr to state [167]
+transition on RelExpr to state [77]
+transition on CondTerm to state [75]
 
 -------------------
-lalr_state [162]: {
+lalr_state [160]: {
   [DesignatorStatement ::= Designator DesignatorType (*) , {SEMI RPAREN }]
 }
 
 -------------------
-lalr_state [163]: {
+lalr_state [161]: {
   [Assignop ::= EQUAL (*) , {NEW MINUS LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
 }
 
 -------------------
-lalr_state [164]: {
+lalr_state [162]: {
   [DesignatorType ::= INC (*) , {SEMI RPAREN }]
 }
 
 -------------------
-lalr_state [165]: {
+lalr_state [163]: {
   [DesignatorType ::= DEC (*) , {SEMI RPAREN }]
 }
 
 -------------------
-lalr_state [166]: {
-  [CondTerm ::= (*) CondTerm AND CondFact , {COMMA RPAREN OR AND QMARK }]
-  [SimpleExpr ::= (*) Term TermList , {COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) BOOLCONST , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) Condition OR CondTerm , {COMMA RPAREN OR QMARK }]
-  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {COMMA RPAREN OR AND QMARK }]
-  [Expr ::= (*) Condition QMARK Expr COLON Expr , {COMMA RPAREN }]
-  [Factor ::= (*) NUMBER , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) LPAREN Expr RPAREN , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondTerm ::= (*) CondFact , {COMMA RPAREN OR AND QMARK }]
-  [SimpleExpr ::= (*) MINUS Term TermList , {COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Designator ::= (*) IDENT DesList , {PLUS MINUS COMMA LPAREN RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type LBRACK Expr RBRACK , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [ActPars ::= (*) Expr ActParItem , {RPAREN }]
-  [Condition ::= (*) CondTerm , {COMMA RPAREN OR QMARK }]
-  [RelExpr ::= (*) SimpleExpr , {COMMA RPAREN OR AND QMARK }]
-  [DesignatorType ::= LPAREN (*) ActPars RPAREN , {SEMI RPAREN }]
-  [Factor ::= (*) CHARACTER , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondFact ::= (*) RelExpr , {COMMA RPAREN OR AND QMARK }]
+lalr_state [164]: {
   [Expr ::= (*) Condition , {COMMA RPAREN }]
-  [Term ::= (*) Factor FactorTerm , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) Designator ActPar , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type , {PLUS MINUS COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [SimpleExpr ::= (*) Unary TermList , {COMMA RPAREN OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [CondTerm ::= (*) RelExpr , {COMMA RPAREN OR AND QMARK }]
+  [Condition ::= (*) Condition OR CondTerm , {COMMA RPAREN OR QMARK }]
   [ActPars ::= (*) , {RPAREN }]
+  [Unary ::= (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr , {COMMA RPAREN OR AND QMARK }]
+  [CondTerm ::= (*) CondTerm AND RelExpr , {COMMA RPAREN OR AND QMARK }]
+  [ActPars ::= (*) Expr ActParItem , {RPAREN }]
+  [DesignatorType ::= LPAREN (*) ActPars RPAREN , {SEMI RPAREN }]
+  [Expr ::= (*) Condition QMARK Expr COLON Expr , {COMMA RPAREN }]
+  [Unary ::= (*) MINUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {COMMA RPAREN OR AND QMARK }]
+  [Condition ::= (*) CondTerm , {COMMA RPAREN OR QMARK }]
 }
-transition on LPAREN to state [90]
-transition on CondTerm to state [89]
-transition on Factor to state [88]
-transition on Term to state [87]
-transition on BOOLCONST to state [86]
-transition on CondFact to state [85]
-transition on Condition to state [84]
-transition on NUMBER to state [82]
-transition on SimpleExpr to state [81]
-transition on RelExpr to state [80]
-transition on Designator to state [79]
-transition on NEW to state [77]
-transition on Expr to state [123]
-transition on ActPars to state [167]
-transition on IDENT to state [62]
-transition on CHARACTER to state [76]
-transition on MINUS to state [75]
+transition on Condition to state [82]
+transition on Unary to state [81]
+transition on SimpleExpr to state [80]
+transition on MINUS to state [79]
+transition on RelExpr to state [77]
+transition on Expr to state [111]
+transition on ActPars to state [165]
+transition on CondTerm to state [75]
 
 -------------------
-lalr_state [167]: {
+lalr_state [165]: {
   [DesignatorType ::= LPAREN ActPars (*) RPAREN , {SEMI RPAREN }]
 }
-transition on RPAREN to state [168]
+transition on RPAREN to state [166]
 
 -------------------
-lalr_state [168]: {
+lalr_state [166]: {
   [DesignatorType ::= LPAREN ActPars RPAREN (*) , {SEMI RPAREN }]
 }
 
 -------------------
-lalr_state [169]: {
+lalr_state [167]: {
   [DesignatorType ::= Assignop Expr (*) , {SEMI RPAREN }]
 }
 
 -------------------
-lalr_state [170]: {
+lalr_state [168]: {
   [DesignatorStatement ::= (*) , {SEMI }]
   [DesignatorStatement ::= (*) Designator DesignatorType , {SEMI }]
   [Designator ::= (*) IDENT DesList , {EQUAL LPAREN INC DEC }]
   [Statement ::= FOR LPAREN (*) DesignatorStatement SEMI Condition SEMI DesignatorStatement RPAREN Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
-transition on DesignatorStatement to state [171]
+transition on DesignatorStatement to state [169]
 transition on Designator to state [64]
 transition on IDENT to state [62]
 
 -------------------
-lalr_state [171]: {
+lalr_state [169]: {
   [Statement ::= FOR LPAREN DesignatorStatement (*) SEMI Condition SEMI DesignatorStatement RPAREN Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
+transition on SEMI to state [170]
+
+-------------------
+lalr_state [170]: {
+  [Statement ::= FOR LPAREN DesignatorStatement SEMI (*) Condition SEMI DesignatorStatement RPAREN Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
+  [SimpleExpr ::= (*) Unary TermList , {SEMI OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [CondTerm ::= (*) RelExpr , {SEMI OR AND }]
+  [Condition ::= (*) Condition OR CondTerm , {SEMI OR }]
+  [Unary ::= (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr , {SEMI OR AND }]
+  [CondTerm ::= (*) CondTerm AND RelExpr , {SEMI OR AND }]
+  [Unary ::= (*) MINUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {SEMI OR AND }]
+  [Condition ::= (*) CondTerm , {SEMI OR }]
+}
+transition on Condition to state [171]
+transition on Unary to state [81]
+transition on SimpleExpr to state [80]
+transition on MINUS to state [79]
+transition on RelExpr to state [77]
+transition on CondTerm to state [75]
+
+-------------------
+lalr_state [171]: {
+  [Condition ::= Condition (*) OR CondTerm , {SEMI OR }]
+  [Statement ::= FOR LPAREN DesignatorStatement SEMI Condition (*) SEMI DesignatorStatement RPAREN Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
+}
+transition on OR to state [84]
 transition on SEMI to state [172]
 
 -------------------
 lalr_state [172]: {
-  [CondTerm ::= (*) CondTerm AND CondFact , {SEMI OR AND }]
-  [SimpleExpr ::= (*) Term TermList , {SEMI OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) BOOLCONST , {PLUS MINUS SEMI OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) Condition OR CondTerm , {SEMI OR }]
-  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {SEMI OR AND }]
-  [Factor ::= (*) NUMBER , {PLUS MINUS SEMI OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) LPAREN Expr RPAREN , {PLUS MINUS SEMI OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondTerm ::= (*) CondFact , {SEMI OR AND }]
-  [SimpleExpr ::= (*) MINUS Term TermList , {SEMI OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Designator ::= (*) IDENT DesList , {PLUS MINUS SEMI LPAREN OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type LBRACK Expr RBRACK , {PLUS MINUS SEMI OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) CondTerm , {SEMI OR }]
-  [Statement ::= FOR LPAREN DesignatorStatement SEMI (*) Condition SEMI DesignatorStatement RPAREN Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
-  [RelExpr ::= (*) SimpleExpr , {SEMI OR AND }]
-  [Factor ::= (*) CHARACTER , {PLUS MINUS SEMI OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondFact ::= (*) RelExpr , {SEMI OR AND }]
-  [Term ::= (*) Factor FactorTerm , {PLUS MINUS SEMI OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) Designator ActPar , {PLUS MINUS SEMI OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type , {PLUS MINUS SEMI OR AND IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-}
-transition on LPAREN to state [90]
-transition on CondTerm to state [89]
-transition on Factor to state [88]
-transition on Term to state [87]
-transition on BOOLCONST to state [86]
-transition on CondFact to state [85]
-transition on Condition to state [173]
-transition on NUMBER to state [82]
-transition on SimpleExpr to state [81]
-transition on RelExpr to state [80]
-transition on Designator to state [79]
-transition on NEW to state [77]
-transition on IDENT to state [62]
-transition on CHARACTER to state [76]
-transition on MINUS to state [75]
-
--------------------
-lalr_state [173]: {
-  [Condition ::= Condition (*) OR CondTerm , {SEMI OR }]
-  [Statement ::= FOR LPAREN DesignatorStatement SEMI Condition (*) SEMI DesignatorStatement RPAREN Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
-}
-transition on OR to state [107]
-transition on SEMI to state [174]
-
--------------------
-lalr_state [174]: {
   [DesignatorStatement ::= (*) , {RPAREN }]
   [DesignatorStatement ::= (*) Designator DesignatorType , {RPAREN }]
   [Statement ::= FOR LPAREN DesignatorStatement SEMI Condition SEMI (*) DesignatorStatement RPAREN Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
   [Designator ::= (*) IDENT DesList , {EQUAL LPAREN INC DEC }]
 }
-transition on DesignatorStatement to state [175]
+transition on DesignatorStatement to state [173]
 transition on Designator to state [64]
 transition on IDENT to state [62]
 
 -------------------
-lalr_state [175]: {
+lalr_state [173]: {
   [Statement ::= FOR LPAREN DesignatorStatement SEMI Condition SEMI DesignatorStatement (*) RPAREN Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
-transition on RPAREN to state [176]
+transition on RPAREN to state [174]
 
 -------------------
-lalr_state [176]: {
+lalr_state [174]: {
   [Statement ::= (*) RETURN SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
   [Statement ::= (*) IF LPAREN Condition RPAREN Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
   [Statement ::= (*) FOR LPAREN DesignatorStatement SEMI Condition SEMI DesignatorStatement RPAREN Statement , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
@@ -1940,7 +1638,7 @@ transition on CONTINUE to state [70]
 transition on SWITCH to state [69]
 transition on PRINT to state [68]
 transition on DesignatorStatement to state [66]
-transition on Statement to state [177]
+transition on Statement to state [175]
 transition on IF to state [65]
 transition on Designator to state [64]
 transition on FOR to state [63]
@@ -1949,99 +1647,81 @@ transition on LBRACE to state [61]
 transition on READ to state [60]
 
 -------------------
-lalr_state [177]: {
+lalr_state [175]: {
   [Statement ::= FOR LPAREN DesignatorStatement SEMI Condition SEMI DesignatorStatement RPAREN Statement (*) , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
 
 -------------------
-lalr_state [178]: {
+lalr_state [176]: {
   [DesItem ::= (*) LBRACK Expr RBRACK , {PLUS MINUS EQUAL SEMI COMMA LPAREN RPAREN LBRACK RBRACK INC DEC OR AND QMARK COLON POINT IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
   [DesItem ::= (*) POINT LENGTH , {PLUS MINUS EQUAL SEMI COMMA LPAREN RPAREN LBRACK RBRACK INC DEC OR AND QMARK COLON POINT IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
   [DesList ::= DesList (*) DesItem , {PLUS MINUS EQUAL SEMI COMMA LPAREN RPAREN LBRACK RBRACK INC DEC OR AND QMARK COLON POINT IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
   [Designator ::= IDENT DesList (*) , {PLUS MINUS EQUAL SEMI COMMA LPAREN RPAREN RBRACK INC DEC OR AND QMARK COLON IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
   [DesItem ::= (*) POINT IDENT , {PLUS MINUS EQUAL SEMI COMMA LPAREN RPAREN LBRACK RBRACK INC DEC OR AND QMARK COLON POINT IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
-transition on LBRACK to state [181]
-transition on DesItem to state [180]
-transition on POINT to state [179]
+transition on LBRACK to state [179]
+transition on DesItem to state [178]
+transition on POINT to state [177]
 
 -------------------
-lalr_state [179]: {
+lalr_state [177]: {
   [DesItem ::= POINT (*) LENGTH , {PLUS MINUS EQUAL SEMI COMMA LPAREN RPAREN LBRACK RBRACK INC DEC OR AND QMARK COLON POINT IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
   [DesItem ::= POINT (*) IDENT , {PLUS MINUS EQUAL SEMI COMMA LPAREN RPAREN LBRACK RBRACK INC DEC OR AND QMARK COLON POINT IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
-transition on IDENT to state [185]
-transition on LENGTH to state [184]
+transition on IDENT to state [183]
+transition on LENGTH to state [182]
 
 -------------------
-lalr_state [180]: {
+lalr_state [178]: {
   [DesList ::= DesList DesItem (*) , {PLUS MINUS EQUAL SEMI COMMA LPAREN RPAREN LBRACK RBRACK INC DEC OR AND QMARK COLON POINT IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
 
 -------------------
-lalr_state [181]: {
-  [CondTerm ::= (*) CondTerm AND CondFact , {RBRACK OR AND QMARK }]
-  [SimpleExpr ::= (*) Term TermList , {RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) BOOLCONST , {PLUS MINUS RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) Condition OR CondTerm , {RBRACK OR QMARK }]
-  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {RBRACK OR AND QMARK }]
-  [Expr ::= (*) Condition QMARK Expr COLON Expr , {RBRACK }]
-  [Factor ::= (*) NUMBER , {PLUS MINUS RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) LPAREN Expr RPAREN , {PLUS MINUS RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondTerm ::= (*) CondFact , {RBRACK OR AND QMARK }]
-  [SimpleExpr ::= (*) MINUS Term TermList , {RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Designator ::= (*) IDENT DesList , {PLUS MINUS LPAREN RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [DesItem ::= LBRACK (*) Expr RBRACK , {PLUS MINUS EQUAL SEMI COMMA LPAREN RPAREN LBRACK RBRACK INC DEC OR AND QMARK COLON POINT IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type LBRACK Expr RBRACK , {PLUS MINUS RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Condition ::= (*) CondTerm , {RBRACK OR QMARK }]
-  [RelExpr ::= (*) SimpleExpr , {RBRACK OR AND QMARK }]
-  [Factor ::= (*) CHARACTER , {PLUS MINUS RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [CondFact ::= (*) RelExpr , {RBRACK OR AND QMARK }]
+lalr_state [179]: {
   [Expr ::= (*) Condition , {RBRACK }]
-  [Term ::= (*) Factor FactorTerm , {PLUS MINUS RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
-  [Factor ::= (*) Designator ActPar , {PLUS MINUS RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
-  [Factor ::= (*) NEW Type , {PLUS MINUS RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
+  [SimpleExpr ::= (*) Unary TermList , {RBRACK OR AND QMARK IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS }]
+  [CondTerm ::= (*) RelExpr , {RBRACK OR AND QMARK }]
+  [Condition ::= (*) Condition OR CondTerm , {RBRACK OR QMARK }]
+  [Unary ::= (*) , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr , {RBRACK OR AND QMARK }]
+  [CondTerm ::= (*) CondTerm AND RelExpr , {RBRACK OR AND QMARK }]
+  [Expr ::= (*) Condition QMARK Expr COLON Expr , {RBRACK }]
+  [Unary ::= (*) MINUS , {NEW LPAREN NUMBER IDENT CHARACTER BOOLCONST }]
+  [RelExpr ::= (*) SimpleExpr Relop SimpleExpr , {RBRACK OR AND QMARK }]
+  [Condition ::= (*) CondTerm , {RBRACK OR QMARK }]
+  [DesItem ::= LBRACK (*) Expr RBRACK , {PLUS MINUS EQUAL SEMI COMMA LPAREN RPAREN LBRACK RBRACK INC DEC OR AND QMARK COLON POINT IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
-transition on LPAREN to state [90]
-transition on CondTerm to state [89]
-transition on Factor to state [88]
-transition on Term to state [87]
-transition on BOOLCONST to state [86]
-transition on CondFact to state [85]
-transition on Condition to state [84]
-transition on NUMBER to state [82]
-transition on SimpleExpr to state [81]
-transition on RelExpr to state [80]
-transition on Designator to state [79]
-transition on Expr to state [182]
-transition on NEW to state [77]
-transition on IDENT to state [62]
-transition on CHARACTER to state [76]
-transition on MINUS to state [75]
+transition on Condition to state [82]
+transition on Unary to state [81]
+transition on SimpleExpr to state [80]
+transition on MINUS to state [79]
+transition on RelExpr to state [77]
+transition on Expr to state [180]
+transition on CondTerm to state [75]
 
 -------------------
-lalr_state [182]: {
+lalr_state [180]: {
   [DesItem ::= LBRACK Expr (*) RBRACK , {PLUS MINUS EQUAL SEMI COMMA LPAREN RPAREN LBRACK RBRACK INC DEC OR AND QMARK COLON POINT IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
-transition on RBRACK to state [183]
+transition on RBRACK to state [181]
 
 -------------------
-lalr_state [183]: {
+lalr_state [181]: {
   [DesItem ::= LBRACK Expr RBRACK (*) , {PLUS MINUS EQUAL SEMI COMMA LPAREN RPAREN LBRACK RBRACK INC DEC OR AND QMARK COLON POINT IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
 
 -------------------
-lalr_state [184]: {
+lalr_state [182]: {
   [DesItem ::= POINT LENGTH (*) , {PLUS MINUS EQUAL SEMI COMMA LPAREN RPAREN LBRACK RBRACK INC DEC OR AND QMARK COLON POINT IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
 
 -------------------
-lalr_state [185]: {
+lalr_state [183]: {
   [DesItem ::= POINT IDENT (*) , {PLUS MINUS EQUAL SEMI COMMA LPAREN RPAREN LBRACK RBRACK INC DEC OR AND QMARK COLON POINT IS_EQUAL NOT_EQUAL BIGGER_EQUAL LESS_EQUAL BIGGER LESS MUL DIV MOD }]
 }
 
 -------------------
-lalr_state [186]: {
+lalr_state [184]: {
   [Statement ::= (*) RETURN SEMI , {PRINT IF RETURN BREAK CONTINUE READ SWITCH FOR SEMI LBRACE RBRACE IDENT }]
   [Statement ::= (*) IF LPAREN Condition RPAREN Statement , {PRINT IF RETURN BREAK CONTINUE READ SWITCH FOR SEMI LBRACE RBRACE IDENT }]
   [Statement ::= (*) FOR LPAREN DesignatorStatement SEMI Condition SEMI DesignatorStatement RPAREN Statement , {PRINT IF RETURN BREAK CONTINUE READ SWITCH FOR SEMI LBRACE RBRACE IDENT }]
@@ -2061,7 +1741,7 @@ lalr_state [186]: {
   [Statement ::= (*) PRINT LPAREN Expr PrintNum RPAREN SEMI , {PRINT IF RETURN BREAK CONTINUE READ SWITCH FOR SEMI LBRACE RBRACE IDENT }]
 }
 transition on BREAK to state [73]
-transition on RBRACE to state [187]
+transition on RBRACE to state [185]
 transition on RETURN to state [71]
 transition on CONTINUE to state [70]
 transition on SWITCH to state [69]
@@ -2076,96 +1756,96 @@ transition on LBRACE to state [61]
 transition on READ to state [60]
 
 -------------------
-lalr_state [187]: {
+lalr_state [185]: {
   [Statement ::= LBRACE StatementList RBRACE (*) , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
 
 -------------------
-lalr_state [188]: {
+lalr_state [186]: {
   [Statement ::= READ LPAREN (*) Designator RPAREN SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
   [Designator ::= (*) IDENT DesList , {RPAREN }]
 }
-transition on Designator to state [189]
+transition on Designator to state [187]
 transition on IDENT to state [62]
 
 -------------------
-lalr_state [189]: {
+lalr_state [187]: {
   [Statement ::= READ LPAREN Designator (*) RPAREN SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
-transition on RPAREN to state [190]
+transition on RPAREN to state [188]
 
 -------------------
-lalr_state [190]: {
+lalr_state [188]: {
   [Statement ::= READ LPAREN Designator RPAREN (*) SEMI , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
-transition on SEMI to state [191]
+transition on SEMI to state [189]
 
 -------------------
-lalr_state [191]: {
+lalr_state [189]: {
   [Statement ::= READ LPAREN Designator RPAREN SEMI (*) , {PRINT IF ELSE RETURN BREAK CONTINUE READ SWITCH CASE FOR SEMI LBRACE RBRACE IDENT }]
 }
 
 -------------------
-lalr_state [192]: {
+lalr_state [190]: {
   [FormArgItem ::= Type IDENT (*) , {COMMA RPAREN }]
   [FormArgItem ::= Type IDENT (*) LBRACK RBRACK , {COMMA RPAREN }]
 }
-transition on LBRACK to state [193]
+transition on LBRACK to state [191]
 
 -------------------
-lalr_state [193]: {
+lalr_state [191]: {
   [FormArgItem ::= Type IDENT LBRACK (*) RBRACK , {COMMA RPAREN }]
 }
-transition on RBRACK to state [194]
+transition on RBRACK to state [192]
 
 -------------------
-lalr_state [194]: {
+lalr_state [192]: {
   [FormArgItem ::= Type IDENT LBRACK RBRACK (*) , {COMMA RPAREN }]
 }
 
 -------------------
-lalr_state [195]: {
+lalr_state [193]: {
   [ClassExtension ::= EXTENDS Type (*) , {LBRACE }]
 }
 
 -------------------
-lalr_state [196]: {
+lalr_state [194]: {
   [AbstractClassName ::= (*) IDENT , {EXTENDS LBRACE }]
   [AbstractClassDecl ::= ABSTRACT CLASS (*) AbstractClassName ClassExtension LBRACE VarList AsbtractClassMethodDecl RBRACE , {CONST ENUM CLASS ABSTRACT LBRACE IDENT }]
 }
-transition on IDENT to state [198]
-transition on AbstractClassName to state [197]
+transition on IDENT to state [196]
+transition on AbstractClassName to state [195]
 
 -------------------
-lalr_state [197]: {
+lalr_state [195]: {
   [ClassExtension ::= (*) , {LBRACE }]
   [ClassExtension ::= (*) EXTENDS Type , {LBRACE }]
   [AbstractClassDecl ::= ABSTRACT CLASS AbstractClassName (*) ClassExtension LBRACE VarList AsbtractClassMethodDecl RBRACE , {CONST ENUM CLASS ABSTRACT LBRACE IDENT }]
 }
-transition on ClassExtension to state [199]
+transition on ClassExtension to state [197]
 transition on EXTENDS to state [33]
 
 -------------------
-lalr_state [198]: {
+lalr_state [196]: {
   [AbstractClassName ::= IDENT (*) , {EXTENDS LBRACE }]
 }
 
 -------------------
-lalr_state [199]: {
+lalr_state [197]: {
   [AbstractClassDecl ::= ABSTRACT CLASS AbstractClassName ClassExtension (*) LBRACE VarList AsbtractClassMethodDecl RBRACE , {CONST ENUM CLASS ABSTRACT LBRACE IDENT }]
 }
-transition on LBRACE to state [200]
+transition on LBRACE to state [198]
 
 -------------------
-lalr_state [200]: {
+lalr_state [198]: {
   [VarList ::= (*) , {LBRACE RBRACE IDENT }]
   [AbstractClassDecl ::= ABSTRACT CLASS AbstractClassName ClassExtension LBRACE (*) VarList AsbtractClassMethodDecl RBRACE , {CONST ENUM CLASS ABSTRACT LBRACE IDENT }]
   [VarList ::= (*) VarList VarDeclList , {LBRACE RBRACE IDENT }]
 }
-transition on VarList to state [201]
+transition on VarList to state [199]
 
 -------------------
-lalr_state [201]: {
+lalr_state [199]: {
   [AsbtractClassMethodDecl ::= (*) LBRACE AbstractClassMethodList RBRACE , {RBRACE }]
   [AbstractClassDecl ::= ABSTRACT CLASS AbstractClassName ClassExtension LBRACE VarList (*) AsbtractClassMethodDecl RBRACE , {CONST ENUM CLASS ABSTRACT LBRACE IDENT }]
   [VarList ::= VarList (*) VarDeclList , {LBRACE RBRACE IDENT }]
@@ -2174,32 +1854,32 @@ lalr_state [201]: {
   [VarDeclList ::= (*) Type VarItem VarDecl SEMI , {LBRACE RBRACE IDENT }]
 }
 transition on IDENT to state [11]
-transition on AsbtractClassMethodDecl to state [203]
+transition on AsbtractClassMethodDecl to state [201]
 transition on VarDeclList to state [38]
 transition on Type to state [9]
-transition on LBRACE to state [202]
+transition on LBRACE to state [200]
 
 -------------------
-lalr_state [202]: {
+lalr_state [200]: {
   [AbstractClassMethodList ::= (*) , {ABSTRACT VOID RBRACE IDENT }]
   [AsbtractClassMethodDecl ::= LBRACE (*) AbstractClassMethodList RBRACE , {RBRACE }]
   [AbstractClassMethodList ::= (*) AbstractClassMethodList AbstractClassMethodItem , {ABSTRACT VOID RBRACE IDENT }]
 }
-transition on AbstractClassMethodList to state [205]
+transition on AbstractClassMethodList to state [203]
 
 -------------------
-lalr_state [203]: {
+lalr_state [201]: {
   [AbstractClassDecl ::= ABSTRACT CLASS AbstractClassName ClassExtension LBRACE VarList AsbtractClassMethodDecl (*) RBRACE , {CONST ENUM CLASS ABSTRACT LBRACE IDENT }]
 }
-transition on RBRACE to state [204]
+transition on RBRACE to state [202]
 
 -------------------
-lalr_state [204]: {
+lalr_state [202]: {
   [AbstractClassDecl ::= ABSTRACT CLASS AbstractClassName ClassExtension LBRACE VarList AsbtractClassMethodDecl RBRACE (*) , {CONST ENUM CLASS ABSTRACT LBRACE IDENT }]
 }
 
 -------------------
-lalr_state [205]: {
+lalr_state [203]: {
   [AbstractClassMethodList ::= AbstractClassMethodList (*) AbstractClassMethodItem , {ABSTRACT VOID RBRACE IDENT }]
   [AbstractClassMethodItem ::= (*) AbstractMethodDecl , {ABSTRACT VOID RBRACE IDENT }]
   [MethodType ::= (*) VOID , {IDENT }]
@@ -2210,18 +1890,18 @@ lalr_state [205]: {
   [AbstractMethodDecl ::= (*) ABSTRACT MethodType MethodName LPAREN FormParsList RPAREN SEMI , {ABSTRACT VOID RBRACE IDENT }]
   [MethodDecl ::= (*) MethodType MethodName LPAREN FormParsList RPAREN VarList LBRACE StatementList RBRACE , {ABSTRACT VOID RBRACE IDENT }]
 }
-transition on AbstractClassMethodItem to state [210]
-transition on RBRACE to state [209]
-transition on AbstractMethodDecl to state [208]
+transition on AbstractClassMethodItem to state [208]
+transition on RBRACE to state [207]
+transition on AbstractMethodDecl to state [206]
 transition on VOID to state [46]
-transition on MethodDecl to state [207]
+transition on MethodDecl to state [205]
 transition on MethodType to state [42]
-transition on ABSTRACT to state [206]
+transition on ABSTRACT to state [204]
 transition on IDENT to state [11]
 transition on Type to state [43]
 
 -------------------
-lalr_state [206]: {
+lalr_state [204]: {
   [MethodType ::= (*) VOID , {IDENT }]
   [Type ::= (*) IDENT , {IDENT }]
   [MethodType ::= (*) Type , {IDENT }]
@@ -2230,44 +1910,44 @@ lalr_state [206]: {
 transition on VOID to state [46]
 transition on IDENT to state [11]
 transition on Type to state [43]
-transition on MethodType to state [211]
+transition on MethodType to state [209]
 
 -------------------
-lalr_state [207]: {
+lalr_state [205]: {
   [AbstractClassMethodItem ::= MethodDecl (*) , {ABSTRACT VOID RBRACE IDENT }]
 }
 
 -------------------
-lalr_state [208]: {
+lalr_state [206]: {
   [AbstractClassMethodItem ::= AbstractMethodDecl (*) , {ABSTRACT VOID RBRACE IDENT }]
 }
 
 -------------------
-lalr_state [209]: {
+lalr_state [207]: {
   [AsbtractClassMethodDecl ::= LBRACE AbstractClassMethodList RBRACE (*) , {RBRACE }]
 }
 
 -------------------
-lalr_state [210]: {
+lalr_state [208]: {
   [AbstractClassMethodList ::= AbstractClassMethodList AbstractClassMethodItem (*) , {ABSTRACT VOID RBRACE IDENT }]
 }
 
 -------------------
-lalr_state [211]: {
+lalr_state [209]: {
   [MethodName ::= (*) IDENT , {LPAREN }]
   [AbstractMethodDecl ::= ABSTRACT MethodType (*) MethodName LPAREN FormParsList RPAREN SEMI , {ABSTRACT VOID RBRACE IDENT }]
 }
-transition on MethodName to state [212]
+transition on MethodName to state [210]
 transition on IDENT to state [47]
 
 -------------------
-lalr_state [212]: {
+lalr_state [210]: {
   [AbstractMethodDecl ::= ABSTRACT MethodType MethodName (*) LPAREN FormParsList RPAREN SEMI , {ABSTRACT VOID RBRACE IDENT }]
 }
-transition on LPAREN to state [213]
+transition on LPAREN to state [211]
 
 -------------------
-lalr_state [213]: {
+lalr_state [211]: {
   [FormArgItem ::= (*) Type IDENT , {COMMA RPAREN }]
   [FormParsList ::= (*) , {RPAREN }]
   [Type ::= (*) IDENT , {IDENT }]
@@ -2277,28 +1957,28 @@ lalr_state [213]: {
 }
 transition on IDENT to state [11]
 transition on FormArgItem to state [52]
-transition on FormParsList to state [214]
+transition on FormParsList to state [212]
 transition on Type to state [50]
 
 -------------------
-lalr_state [214]: {
+lalr_state [212]: {
   [AbstractMethodDecl ::= ABSTRACT MethodType MethodName LPAREN FormParsList (*) RPAREN SEMI , {ABSTRACT VOID RBRACE IDENT }]
 }
-transition on RPAREN to state [215]
+transition on RPAREN to state [213]
 
 -------------------
-lalr_state [215]: {
+lalr_state [213]: {
   [AbstractMethodDecl ::= ABSTRACT MethodType MethodName LPAREN FormParsList RPAREN (*) SEMI , {ABSTRACT VOID RBRACE IDENT }]
 }
-transition on SEMI to state [216]
+transition on SEMI to state [214]
 
 -------------------
-lalr_state [216]: {
+lalr_state [214]: {
   [AbstractMethodDecl ::= ABSTRACT MethodType MethodName LPAREN FormParsList RPAREN SEMI (*) , {ABSTRACT VOID RBRACE IDENT }]
 }
 
 -------------------
-lalr_state [217]: {
+lalr_state [215]: {
   [MethodDecl ::= (*) MethodType MethodName LPAREN FormParsList RPAREN VarList LBRACE StatementList RBRACE , {VOID RBRACE IDENT }]
   [MethodType ::= (*) VOID , {IDENT }]
   [Program ::= PROG ProgName IdentDeclList LBRACE MethodDeclList (*) RBRACE , {EOF }]
@@ -2309,143 +1989,143 @@ lalr_state [217]: {
 transition on VOID to state [46]
 transition on IDENT to state [11]
 transition on MethodDecl to state [45]
-transition on RBRACE to state [218]
+transition on RBRACE to state [216]
 transition on Type to state [43]
 transition on MethodType to state [42]
 
 -------------------
-lalr_state [218]: {
+lalr_state [216]: {
   [Program ::= PROG ProgName IdentDeclList LBRACE MethodDeclList RBRACE (*) , {EOF }]
 }
 
 -------------------
-lalr_state [219]: {
+lalr_state [217]: {
   [VarItem ::= IDENT (*) , {SEMI COMMA }]
   [VarItem ::= IDENT (*) LBRACK RBRACK , {SEMI COMMA }]
 }
-transition on LBRACK to state [225]
+transition on LBRACK to state [223]
 
 -------------------
-lalr_state [220]: {
+lalr_state [218]: {
   [VarDecl ::= (*) , {SEMI COMMA }]
   [VarDecl ::= (*) VarDecl COMMA VarItem , {SEMI COMMA }]
   [VarDeclList ::= Type VarItem (*) VarDecl SEMI , {CONST ENUM CLASS ABSTRACT LBRACE RBRACE IDENT }]
 }
-transition on VarDecl to state [221]
+transition on VarDecl to state [219]
 
 -------------------
-lalr_state [221]: {
+lalr_state [219]: {
   [VarDecl ::= VarDecl (*) COMMA VarItem , {SEMI COMMA }]
   [VarDeclList ::= Type VarItem VarDecl (*) SEMI , {CONST ENUM CLASS ABSTRACT LBRACE RBRACE IDENT }]
 }
-transition on SEMI to state [223]
-transition on COMMA to state [222]
+transition on SEMI to state [221]
+transition on COMMA to state [220]
 
 -------------------
-lalr_state [222]: {
+lalr_state [220]: {
   [VarDecl ::= VarDecl COMMA (*) VarItem , {SEMI COMMA }]
   [VarItem ::= (*) IDENT , {SEMI COMMA }]
   [VarItem ::= (*) IDENT LBRACK RBRACK , {SEMI COMMA }]
 }
-transition on VarItem to state [224]
-transition on IDENT to state [219]
+transition on VarItem to state [222]
+transition on IDENT to state [217]
 
 -------------------
-lalr_state [223]: {
+lalr_state [221]: {
   [VarDeclList ::= Type VarItem VarDecl SEMI (*) , {CONST ENUM CLASS ABSTRACT LBRACE RBRACE IDENT }]
 }
 
 -------------------
-lalr_state [224]: {
+lalr_state [222]: {
   [VarDecl ::= VarDecl COMMA VarItem (*) , {SEMI COMMA }]
 }
 
 -------------------
-lalr_state [225]: {
+lalr_state [223]: {
   [VarItem ::= IDENT LBRACK (*) RBRACK , {SEMI COMMA }]
 }
-transition on RBRACK to state [226]
+transition on RBRACK to state [224]
 
 -------------------
-lalr_state [226]: {
+lalr_state [224]: {
   [VarItem ::= IDENT LBRACK RBRACK (*) , {SEMI COMMA }]
 }
 
 -------------------
-lalr_state [227]: {
+lalr_state [225]: {
   [EnumDeclList ::= ENUM EnumName (*) LBRACE EnumItem EnumDecl RBRACE , {CONST ENUM CLASS ABSTRACT LBRACE IDENT }]
 }
-transition on LBRACE to state [229]
+transition on LBRACE to state [227]
 
 -------------------
-lalr_state [228]: {
+lalr_state [226]: {
   [EnumName ::= IDENT (*) , {LBRACE }]
 }
 
 -------------------
-lalr_state [229]: {
+lalr_state [227]: {
   [EnumItem ::= (*) IDENT , {COMMA RBRACE }]
   [EnumDeclList ::= ENUM EnumName LBRACE (*) EnumItem EnumDecl RBRACE , {CONST ENUM CLASS ABSTRACT LBRACE IDENT }]
   [EnumItem ::= (*) IDENT EQUAL NUMBER , {COMMA RBRACE }]
 }
-transition on IDENT to state [231]
-transition on EnumItem to state [230]
+transition on IDENT to state [229]
+transition on EnumItem to state [228]
 
 -------------------
-lalr_state [230]: {
+lalr_state [228]: {
   [EnumDecl ::= (*) EnumDecl COMMA EnumItem , {COMMA RBRACE }]
   [EnumDeclList ::= ENUM EnumName LBRACE EnumItem (*) EnumDecl RBRACE , {CONST ENUM CLASS ABSTRACT LBRACE IDENT }]
   [EnumDecl ::= (*) , {COMMA RBRACE }]
 }
-transition on EnumDecl to state [234]
+transition on EnumDecl to state [232]
 
 -------------------
-lalr_state [231]: {
+lalr_state [229]: {
   [EnumItem ::= IDENT (*) , {COMMA RBRACE }]
   [EnumItem ::= IDENT (*) EQUAL NUMBER , {COMMA RBRACE }]
 }
-transition on EQUAL to state [232]
+transition on EQUAL to state [230]
 
 -------------------
-lalr_state [232]: {
+lalr_state [230]: {
   [EnumItem ::= IDENT EQUAL (*) NUMBER , {COMMA RBRACE }]
 }
-transition on NUMBER to state [233]
+transition on NUMBER to state [231]
 
 -------------------
-lalr_state [233]: {
+lalr_state [231]: {
   [EnumItem ::= IDENT EQUAL NUMBER (*) , {COMMA RBRACE }]
 }
 
 -------------------
-lalr_state [234]: {
+lalr_state [232]: {
   [EnumDeclList ::= ENUM EnumName LBRACE EnumItem EnumDecl (*) RBRACE , {CONST ENUM CLASS ABSTRACT LBRACE IDENT }]
   [EnumDecl ::= EnumDecl (*) COMMA EnumItem , {COMMA RBRACE }]
 }
-transition on RBRACE to state [236]
-transition on COMMA to state [235]
+transition on RBRACE to state [234]
+transition on COMMA to state [233]
 
 -------------------
-lalr_state [235]: {
+lalr_state [233]: {
   [EnumItem ::= (*) IDENT , {COMMA RBRACE }]
   [EnumDecl ::= EnumDecl COMMA (*) EnumItem , {COMMA RBRACE }]
   [EnumItem ::= (*) IDENT EQUAL NUMBER , {COMMA RBRACE }]
 }
-transition on IDENT to state [231]
-transition on EnumItem to state [237]
+transition on IDENT to state [229]
+transition on EnumItem to state [235]
 
 -------------------
-lalr_state [236]: {
+lalr_state [234]: {
   [EnumDeclList ::= ENUM EnumName LBRACE EnumItem EnumDecl RBRACE (*) , {CONST ENUM CLASS ABSTRACT LBRACE IDENT }]
 }
 
 -------------------
-lalr_state [237]: {
+lalr_state [235]: {
   [EnumDecl ::= EnumDecl COMMA EnumItem (*) , {COMMA RBRACE }]
 }
 
 -------------------
-lalr_state [238]: {
+lalr_state [236]: {
   [$START ::= Program EOF (*) , {EOF }]
 }
 
@@ -2454,7 +2134,7 @@ Closing files...
 ------- CUP v0.10k Parser Generation Summary -------
   0 errors and 10 warnings
   52 terminals, 71 non-terminals, and 132 productions declared, 
-  producing 239 unique parse states.
+  producing 237 unique parse states.
   8 terminals declared but not used.
   0 non-terminals declared but not used.
   0 productions never reduced.

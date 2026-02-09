@@ -1,25 +1,25 @@
 // generated with ast extension for cup
 // version 0.8
-// 8/1/2026 15:24:19
+// 9/1/2026 14:51:38
 
 
 package rs.ac.bg.etf.pp1.ast;
 
 public class ConditionFact extends CondTerm {
 
-    private CondFact CondFact;
+    private RelExpr RelExpr;
 
-    public ConditionFact (CondFact CondFact) {
-        this.CondFact=CondFact;
-        if(CondFact!=null) CondFact.setParent(this);
+    public ConditionFact (RelExpr RelExpr) {
+        this.RelExpr=RelExpr;
+        if(RelExpr!=null) RelExpr.setParent(this);
     }
 
-    public CondFact getCondFact() {
-        return CondFact;
+    public RelExpr getRelExpr() {
+        return RelExpr;
     }
 
-    public void setCondFact(CondFact CondFact) {
-        this.CondFact=CondFact;
+    public void setRelExpr(RelExpr RelExpr) {
+        this.RelExpr=RelExpr;
     }
 
     public void accept(Visitor visitor) {
@@ -27,16 +27,16 @@ public class ConditionFact extends CondTerm {
     }
 
     public void childrenAccept(Visitor visitor) {
-        if(CondFact!=null) CondFact.accept(visitor);
+        if(RelExpr!=null) RelExpr.accept(visitor);
     }
 
     public void traverseTopDown(Visitor visitor) {
         accept(visitor);
-        if(CondFact!=null) CondFact.traverseTopDown(visitor);
+        if(RelExpr!=null) RelExpr.traverseTopDown(visitor);
     }
 
     public void traverseBottomUp(Visitor visitor) {
-        if(CondFact!=null) CondFact.traverseBottomUp(visitor);
+        if(RelExpr!=null) RelExpr.traverseBottomUp(visitor);
         accept(visitor);
     }
 
@@ -45,8 +45,8 @@ public class ConditionFact extends CondTerm {
         buffer.append(tab);
         buffer.append("ConditionFact(\n");
 
-        if(CondFact!=null)
-            buffer.append(CondFact.toString("  "+tab));
+        if(RelExpr!=null)
+            buffer.append(RelExpr.toString("  "+tab));
         else
             buffer.append(tab+"  null");
         buffer.append("\n");
