@@ -70,13 +70,10 @@ nonterminal Statement Statement;
 nonterminal DesignatorStatement DesignatorStatement;
 nonterminal Matched Matched;
 nonterminal Unmatched Unmatched;
-nonterminal Designator Designator;
 nonterminal DesignatorType DesignatorType;
 nonterminal ActPars ActPars;
 nonterminal ActParItem ActParItem;
 nonterminal PrintNum PrintNum;
-nonterminal DesList DesList;
-nonterminal DesItem DesItem;
 nonterminal VarDeclList VarDeclList;
 nonterminal VarItem VarItem;
 nonterminal ConditionList ConditionList;
@@ -102,7 +99,7 @@ nonterminal FormArgItem FormArgItem;
 nonterminal AbstractMethodName AbstractMethodName;
 nonterminal AbstractClassName AbstractClassName;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Type,Factor,SimpleExpr, Term, TermList, FactorTerm, RelExpr, Condition, CondTerm;
-nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, Designator, DesItem;
 
 precedence left ELSE;
 precedence left IF;
@@ -317,11 +314,9 @@ TermList ::= (TermListItem) TermList:T1 Addop:A2 Term:T3 {: RESULT=new TermListI
 			|
 			(TermItem) Term:T1 {: RESULT=new TermItem(T1); RESULT.setLine(T1left); :}
 			;
-			
-Designator ::= IDENT:I1 DesList:D2 {: RESULT=new DesignatorDerived1(I1, D2); RESULT.setLine(I1left); :};
-DesList ::= (DeItem) DesList:D1 DesItem:D2 {: RESULT=new DeItem(D1, D2); RESULT.setLine(D1left); :}
+Designator ::= (DesList) Designator:D1 DesItem:D2 {: RESULT=new DesList(D1, D2); RESULT.setLine(D1left); :}
 			|
-			(NoDesListItem) {: RESULT=new NoDesListItem(); :} /* epsilon */
+			(DesignatorIdent) IDENT:I1 {: RESULT=new DesignatorIdent(I1); RESULT.setLine(I1left); :}
 			;
 DesItem ::= (DesIdentItem) POINT IDENT:I1 {: RESULT=new DesIdentItem(I1); RESULT.setLine(I1left); :}
 			|

@@ -1,13 +1,24 @@
 // generated with ast extension for cup
 // version 0.8
-// 9/1/2026 14:51:38
+// 9/1/2026 16:3:36
 
 
 package rs.ac.bg.etf.pp1.ast;
 
-public class NoDesListItem extends DesList {
+public class DesignatorIdent extends Designator {
 
-    public NoDesListItem () {
+    private String I1;
+
+    public DesignatorIdent (String I1) {
+        this.I1=I1;
+    }
+
+    public String getI1() {
+        return I1;
+    }
+
+    public void setI1(String I1) {
+        this.I1=I1;
     }
 
     public void accept(Visitor visitor) {
@@ -28,10 +39,13 @@ public class NoDesListItem extends DesList {
     public String toString(String tab) {
         StringBuffer buffer=new StringBuffer();
         buffer.append(tab);
-        buffer.append("NoDesListItem(\n");
+        buffer.append("DesignatorIdent(\n");
+
+        buffer.append(" "+tab+I1);
+        buffer.append("\n");
 
         buffer.append(tab);
-        buffer.append(") [NoDesListItem]");
+        buffer.append(") [DesignatorIdent]");
         return buffer.toString();
     }
 }

@@ -1,37 +1,78 @@
 // generated with ast extension for cup
 // version 0.8
-// 9/1/2026 14:51:38
+// 9/1/2026 16:3:36
 
 
 package rs.ac.bg.etf.pp1.ast;
 
-public abstract class DesList implements SyntaxNode {
+public class DesList extends Designator {
 
-    private SyntaxNode parent;
+    private Designator Designator;
+    private DesItem DesItem;
 
-    private int line;
-
-    public SyntaxNode getParent() {
-        return parent;
+    public DesList (Designator Designator, DesItem DesItem) {
+        this.Designator=Designator;
+        if(Designator!=null) Designator.setParent(this);
+        this.DesItem=DesItem;
+        if(DesItem!=null) DesItem.setParent(this);
     }
 
-    public void setParent(SyntaxNode parent) {
-        this.parent=parent;
+    public Designator getDesignator() {
+        return Designator;
     }
 
-    public int getLine() {
-        return line;
+    public void setDesignator(Designator Designator) {
+        this.Designator=Designator;
     }
 
-    public void setLine(int line) {
-        this.line=line;
+    public DesItem getDesItem() {
+        return DesItem;
     }
 
-    public abstract void accept(Visitor visitor);
-    public abstract void childrenAccept(Visitor visitor);
-    public abstract void traverseTopDown(Visitor visitor);
-    public abstract void traverseBottomUp(Visitor visitor);
+    public void setDesItem(DesItem DesItem) {
+        this.DesItem=DesItem;
+    }
 
-    public String toString() { return toString(""); }
-    public abstract String toString(String tab);
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
+    }
+
+    public void childrenAccept(Visitor visitor) {
+        if(Designator!=null) Designator.accept(visitor);
+        if(DesItem!=null) DesItem.accept(visitor);
+    }
+
+    public void traverseTopDown(Visitor visitor) {
+        accept(visitor);
+        if(Designator!=null) Designator.traverseTopDown(visitor);
+        if(DesItem!=null) DesItem.traverseTopDown(visitor);
+    }
+
+    public void traverseBottomUp(Visitor visitor) {
+        if(Designator!=null) Designator.traverseBottomUp(visitor);
+        if(DesItem!=null) DesItem.traverseBottomUp(visitor);
+        accept(visitor);
+    }
+
+    public String toString(String tab) {
+        StringBuffer buffer=new StringBuffer();
+        buffer.append(tab);
+        buffer.append("DesList(\n");
+
+        if(Designator!=null)
+            buffer.append(Designator.toString("  "+tab));
+        else
+            buffer.append(tab+"  null");
+        buffer.append("\n");
+
+        if(DesItem!=null)
+            buffer.append(DesItem.toString("  "+tab));
+        else
+            buffer.append(tab+"  null");
+        buffer.append("\n");
+
+        buffer.append(tab);
+        buffer.append(") [DesList]");
+        return buffer.toString();
+    }
 }

@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 9/1/2026 14:51:38
+// 9/1/2026 16:3:37
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -13,7 +13,6 @@ public interface Visitor {
     public void visit(MethodDecl MethodDecl);
     public void visit(Matched Matched);
     public void visit(Relop Relop);
-    public void visit(DesList DesList);
     public void visit(TermList TermList);
     public void visit(Assignop Assignop);
     public void visit(ConditionList ConditionList);
@@ -33,8 +32,8 @@ public interface Visitor {
     public void visit(CondTerm CondTerm);
     public void visit(VarList VarList);
     public void visit(AbstractMethodDecl AbstractMethodDecl);
-    public void visit(FactorTerm FactorTerm);
     public void visit(Designator Designator);
+    public void visit(FactorTerm FactorTerm);
     public void visit(Term Term);
     public void visit(FormParsList FormParsList);
     public void visit(Condition Condition);
@@ -44,8 +43,8 @@ public interface Visitor {
     public void visit(AbstractClassMethodList AbstractClassMethodList);
     public void visit(CaseListItem CaseListItem);
     public void visit(AbstractClassMethodItem AbstractClassMethodItem);
-    public void visit(VarDeclList VarDeclList);
     public void visit(EnumItem EnumItem);
+    public void visit(VarDeclList VarDeclList);
     public void visit(Expr Expr);
     public void visit(AbstractMethodDeclList AbstractMethodDeclList);
     public void visit(ClassMethod ClassMethod);
@@ -86,9 +85,8 @@ public interface Visitor {
     public void visit(DesExprItem DesExprItem);
     public void visit(DesLengthItem DesLengthItem);
     public void visit(DesIdentItem DesIdentItem);
-    public void visit(NoDesListItem NoDesListItem);
-    public void visit(DeItem DeItem);
-    public void visit(DesignatorDerived1 DesignatorDerived1);
+    public void visit(DesignatorIdent DesignatorIdent);
+    public void visit(DesList DesList);
     public void visit(TermItem TermItem);
     public void visit(TermListItem TermListItem);
     public void visit(RelExpCondition RelExpCondition);

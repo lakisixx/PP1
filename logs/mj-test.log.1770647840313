@@ -1,0 +1,1084 @@
+INFO  15:36:15,531 - Compiling source fileC:\Users\Lazar\Desktop\MJCompiler\test\const_test.mj
+INFO  15:36:15,791 - #2 program
+INFO  15:36:15,791 - #49 p
+INFO  15:36:15,792 - #3 const
+INFO  15:36:15,799 - #49 bool
+INFO  15:36:15,800 - #49 delilac
+INFO  15:36:15,803 - #23 =
+INFO  15:36:15,804 - #51 1
+INFO  15:36:15,805 - #24 ;
+INFO  15:36:15,808 - #49 int
+INFO  15:36:15,812 - #49 r
+INFO  15:36:15,812 - #25 ,
+INFO  15:36:15,864 - #49 x
+INFO  15:36:15,865 - #25 ,
+INFO  15:36:15,866 - #49 y
+INFO  15:36:15,866 - #30 [
+INFO  15:36:15,866 - #31 ]
+INFO  15:36:15,867 - #24 ;
+INFO  15:36:15,868 - #4 enum
+INFO  15:36:15,869 - #49 Broj
+INFO  15:36:15,871 - #28 {
+INFO  15:36:15,874 - #49 NULA
+INFO  15:36:15,878 - #25 ,
+INFO  15:36:15,886 - #49 JEDAN
+INFO  15:36:15,886 - #25 ,
+INFO  15:36:15,891 - #49 TRI
+INFO  15:36:15,891 - #23 =
+INFO  15:36:15,892 - #48 3
+INFO  15:36:15,893 - #25 ,
+INFO  15:36:15,894 - #49 PET
+INFO  15:36:15,900 - #23 =
+INFO  15:36:15,900 - #48 5
+INFO  15:36:15,900 - #29 }
+INFO  15:36:15,901 - #5 class
+INFO  15:36:15,904 - #49 A
+INFO  15:36:15,904 - #28 {
+INFO  15:36:15,909 - #49 int
+INFO  15:36:15,912 - #49 x
+INFO  15:36:15,915 - #25 ,
+INFO  15:36:15,915 - #49 y
+INFO  15:36:15,915 - #30 [
+INFO  15:36:15,915 - #31 ]
+INFO  15:36:15,916 - #24 ;
+INFO  15:36:15,918 - #29 }
+INFO  15:36:15,921 - #5 class
+INFO  15:36:15,922 - #49 B
+INFO  15:36:15,922 - #28 {
+INFO  15:36:15,922 - #49 A
+INFO  15:36:15,923 - #49 opa
+INFO  15:36:15,923 - #30 [
+INFO  15:36:15,923 - #31 ]
+INFO  15:36:15,929 - #24 ;
+INFO  15:36:15,929 - #29 }
+INFO  15:36:15,931 - #28 {
+INFO  15:36:15,932 - #9 void
+INFO  15:36:15,935 - #49 main
+INFO  15:36:15,939 - #26 (
+INFO  15:36:15,941 - #27 )
+INFO  15:36:15,949 - #49 int
+INFO  15:36:15,952 - #49 x
+INFO  15:36:15,952 - #25 ,
+INFO  15:36:15,953 - #49 i
+INFO  15:36:15,954 - #24 ;
+INFO  15:36:15,954 - #49 A
+INFO  15:36:15,957 - #49 obj
+INFO  15:36:15,958 - #24 ;
+INFO  15:36:15,958 - #49 int
+INFO  15:36:15,958 - #49 arr
+INFO  15:36:15,959 - #30 [
+INFO  15:36:15,959 - #31 ]
+INFO  15:36:15,959 - #24 ;
+INFO  15:36:15,965 - #28 {
+INFO  15:36:15,965 - #8 print
+INFO  15:36:15,968 - #26 (
+INFO  15:36:15,968 - #22 -
+INFO  15:36:15,969 - #48 3
+INFO  15:36:15,974 - #45 *
+INFO  15:36:15,975 - #48 2
+INFO  15:36:15,983 - #45 *
+INFO  15:36:15,984 - #48 0
+INFO  15:36:15,984 - #21 +
+INFO  15:36:15,985 - #48 1
+INFO  15:36:15,990 - #46 /
+INFO  15:36:15,990 - #48 2
+INFO  15:36:16,001 - #22 -
+INFO  15:36:16,003 - #48 3
+INFO  15:36:16,006 - #45 *
+INFO  15:36:16,006 - #48 4
+INFO  15:36:16,007 - #46 /
+INFO  15:36:16,008 - #48 6
+INFO  15:36:16,008 - #45 *
+INFO  15:36:16,009 - #48 3
+INFO  15:36:16,010 - #22 -
+INFO  15:36:16,011 - #48 1
+INFO  15:36:16,011 - #27 )
+INFO  15:36:16,019 - #24 ;
+INFO  15:36:16,020 - #8 print
+INFO  15:36:16,021 - #26 (
+INFO  15:36:16,022 - #51 1
+INFO  15:36:16,025 - #21 +
+INFO  15:36:16,026 - #51 0
+INFO  15:36:16,027 - #45 *
+INFO  15:36:16,028 - #51 1
+INFO  15:36:16,029 - #27 )
+INFO  15:36:16,032 - #24 ;
+INFO  15:36:16,032 - #8 print
+INFO  15:36:16,032 - #26 (
+INFO  15:36:16,034 - #49 a
+INFO  15:36:16,036 - #39 ==
+INFO  15:36:16,061 - #49 b
+INFO  15:36:16,070 - #35 &&
+INFO  15:36:16,073 - #49 b
+INFO  15:36:16,073 - #43 >
+INFO  15:36:16,075 - #48 0
+INFO  15:36:16,085 - #36 ?
+INFO  15:36:16,088 - #48 3
+INFO  15:36:16,089 - #37 :
+INFO  15:36:16,090 - #48 2
+INFO  15:36:16,090 - #27 )
+INFO  15:36:16,091 - #24 ;
+INFO  15:36:16,091 - #12 return
+INFO  15:36:16,092 - #49 a
+INFO  15:36:16,093 - #43 >
+INFO  15:36:16,094 - #48 0
+INFO  15:36:16,098 - #35 &&
+INFO  15:36:16,099 - #49 b
+INFO  15:36:16,100 - #44 <
+INFO  15:36:16,105 - #48 3
+INFO  15:36:16,115 - #24 ;
+INFO  15:36:16,117 - #29 }
+INFO  15:36:16,117 - #49 int
+INFO  15:36:16,118 - #49 m1
+INFO  15:36:16,120 - #26 (
+INFO  15:36:16,126 - #49 char
+INFO  15:36:16,127 - #49 laki
+INFO  15:36:16,127 - #25 ,
+INFO  15:36:16,136 - #49 bool
+INFO  15:36:16,136 - #49 yeah
+INFO  15:36:16,136 - #30 [
+INFO  15:36:16,136 - #31 ]
+INFO  15:36:16,136 - #27 )
+INFO  15:36:16,137 - #49 int
+INFO  15:36:16,137 - #49 x
+INFO  15:36:16,137 - #25 ,
+INFO  15:36:16,138 - #49 i
+INFO  15:36:16,138 - #24 ;
+INFO  15:36:16,138 - #49 char
+INFO  15:36:16,138 - #49 c
+INFO  15:36:16,138 - #24 ;
+INFO  15:36:16,138 - #49 B
+INFO  15:36:16,138 - #49 crayz
+INFO  15:36:16,139 - #24 ;
+INFO  15:36:16,139 - #28 {
+INFO  15:36:16,139 - #8 print
+INFO  15:36:16,139 - #26 (
+INFO  15:36:16,139 - #49 a
+INFO  15:36:16,139 - #39 ==
+INFO  15:36:16,139 - #49 b
+INFO  15:36:16,139 - #35 &&
+INFO  15:36:16,139 - #49 b
+INFO  15:36:16,140 - #43 >
+INFO  15:36:16,140 - #48 0
+INFO  15:36:16,140 - #36 ?
+INFO  15:36:16,140 - #49 y
+INFO  15:36:16,140 - #36 ?
+INFO  15:36:16,140 - #48 3
+INFO  15:36:16,140 - #37 :
+INFO  15:36:16,140 - #48 2
+INFO  15:36:16,140 - #37 :
+INFO  15:36:16,141 - #49 x
+INFO  15:36:16,141 - #36 ?
+INFO  15:36:16,142 - #49 x
+INFO  15:36:16,142 - #21 +
+INFO  15:36:16,142 - #48 1
+INFO  15:36:16,142 - #37 :
+INFO  15:36:16,143 - #49 m
+INFO  15:36:16,143 - #46 /
+INFO  15:36:16,143 - #48 3
+INFO  15:36:16,143 - #27 )
+INFO  15:36:16,143 - #24 ;
+INFO  15:36:16,143 - #29 }
+INFO  15:36:16,143 - #29 }
+INFO  15:36:16,156 - Program(
+  ProgName(
+   p
+  ) [ProgName]
+  IdentDecList(
+    IdentDecList(
+      IdentDecList(
+        IdentDecList(
+          IdentDecList(
+            NoIdentDecl(
+            ) [NoIdentDecl]
+            ConstIdentDecl(
+              ConstDeclList(
+                Type(
+                 bool
+                ) [Type]
+                ConstDefine(
+                 delilac
+                  BoolConstType(
+                   1
+                  ) [BoolConstType]
+                ) [ConstDefine]
+                NoConstDecl(
+                ) [NoConstDecl]
+              ) [ConstDeclList]
+            ) [ConstIdentDecl]
+          ) [IdentDecList]
+          VarIdentDecl(
+            VarDecList(
+              Type(
+               int
+              ) [Type]
+              VariableDecl(
+               r
+              ) [VariableDecl]
+              VarItemDecl(
+                VarItemDecl(
+                  NoVarDecl(
+                  ) [NoVarDecl]
+                  VariableDecl(
+                   x
+                  ) [VariableDecl]
+                ) [VarItemDecl]
+                ArrayDecl(
+                 y
+                ) [ArrayDecl]
+              ) [VarItemDecl]
+            ) [VarDecList]
+          ) [VarIdentDecl]
+        ) [IdentDecList]
+        EnumIdentDecl(
+          EnumDeclList(
+            EnumName(
+             Broj
+            ) [EnumName]
+            EnumNonAssignedItem(
+             NULA
+            ) [EnumNonAssignedItem]
+            EnumItemDecl(
+              EnumItemDecl(
+                EnumItemDecl(
+                  NoEnumDecl(
+                  ) [NoEnumDecl]
+                  EnumNonAssignedItem(
+                   JEDAN
+                  ) [EnumNonAssignedItem]
+                ) [EnumItemDecl]
+                EnumAssignedItem(
+                 TRI
+                 3
+                ) [EnumAssignedItem]
+              ) [EnumItemDecl]
+              EnumAssignedItem(
+               PET
+               5
+              ) [EnumAssignedItem]
+            ) [EnumItemDecl]
+          ) [EnumDeclList]
+        ) [EnumIdentDecl]
+      ) [IdentDecList]
+      ClassIdentDecl(
+        ClassItemDecl(
+          ClassName(
+           A
+          ) [ClassName]
+          NoExtend(
+          ) [NoExtend]
+          VarDeclarations(
+            NoClassVar(
+            ) [NoClassVar]
+            VarDecList(
+              Type(
+               int
+              ) [Type]
+              VariableDecl(
+               x
+              ) [VariableDecl]
+              VarItemDecl(
+                NoVarDecl(
+                ) [NoVarDecl]
+                ArrayDecl(
+                 y
+                ) [ArrayDecl]
+              ) [VarItemDecl]
+            ) [VarDecList]
+          ) [VarDeclarations]
+          NoClassMethod(
+          ) [NoClassMethod]
+        ) [ClassItemDecl]
+      ) [ClassIdentDecl]
+    ) [IdentDecList]
+    ClassIdentDecl(
+      ClassItemDecl(
+        ClassName(
+         B
+        ) [ClassName]
+        NoExtend(
+        ) [NoExtend]
+        VarDeclarations(
+          NoClassVar(
+          ) [NoClassVar]
+          VarDecList(
+            Type(
+             A
+            ) [Type]
+            ArrayDecl(
+             opa
+            ) [ArrayDecl]
+            NoVarDecl(
+            ) [NoVarDecl]
+          ) [VarDecList]
+        ) [VarDeclarations]
+        NoClassMethod(
+        ) [NoClassMethod]
+      ) [ClassItemDecl]
+    ) [ClassIdentDecl]
+  ) [IdentDecList]
+  MethodDeclarations(
+    MethodDeclarations(
+      NoMethodDecl(
+      ) [NoMethodDecl]
+      MethodDec(
+        VoidMethod(
+        ) [VoidMethod]
+        MethodName(
+         main
+        ) [MethodName]
+        NoFormPars(
+        ) [NoFormPars]
+        VarDeclarations(
+          VarDeclarations(
+            VarDeclarations(
+              NoClassVar(
+              ) [NoClassVar]
+              VarDecList(
+                Type(
+                 int
+                ) [Type]
+                VariableDecl(
+                 x
+                ) [VariableDecl]
+                VarItemDecl(
+                  NoVarDecl(
+                  ) [NoVarDecl]
+                  VariableDecl(
+                   i
+                  ) [VariableDecl]
+                ) [VarItemDecl]
+              ) [VarDecList]
+            ) [VarDeclarations]
+            VarDecList(
+              Type(
+               A
+              ) [Type]
+              VariableDecl(
+               obj
+              ) [VariableDecl]
+              NoVarDecl(
+              ) [NoVarDecl]
+            ) [VarDecList]
+          ) [VarDeclarations]
+          VarDecList(
+            Type(
+             int
+            ) [Type]
+            ArrayDecl(
+             arr
+            ) [ArrayDecl]
+            NoVarDecl(
+            ) [NoVarDecl]
+          ) [VarDecList]
+        ) [VarDeclarations]
+        StatementListItem(
+          StatementListItem(
+            StatementListItem(
+              StatementListItem(
+                NoStatement(
+                ) [NoStatement]
+                PrintStmt(
+                  ExpressionSimple(
+                    ConditionTerm(
+                      ConditionFact(
+                        SimpleExpression(
+                          SimpleExpr(
+                            UnaryMinus(
+                            ) [UnaryMinus]
+                            TermListItem(
+                              TermListItem(
+                                TermListItem(
+                                  TermItem(
+                                    Terms(
+                                      AddFactorTerm(
+                                        AddFactorTerm(
+                                          FactorTermItem(
+                                            NumFactor(
+                                             3
+                                            ) [NumFactor]
+                                          ) [FactorTermItem]
+                                          Mul(
+                                          ) [Mul]
+                                          NumFactor(
+                                           2
+                                          ) [NumFactor]
+                                        ) [AddFactorTerm]
+                                        Mul(
+                                        ) [Mul]
+                                        NumFactor(
+                                         0
+                                        ) [NumFactor]
+                                      ) [AddFactorTerm]
+                                    ) [Terms]
+                                  ) [TermItem]
+                                  Plus(
+                                  ) [Plus]
+                                  Terms(
+                                    AddFactorTerm(
+                                      FactorTermItem(
+                                        NumFactor(
+                                         1
+                                        ) [NumFactor]
+                                      ) [FactorTermItem]
+                                      Div(
+                                      ) [Div]
+                                      NumFactor(
+                                       2
+                                      ) [NumFactor]
+                                    ) [AddFactorTerm]
+                                  ) [Terms]
+                                ) [TermListItem]
+                                Minus(
+                                ) [Minus]
+                                Terms(
+                                  AddFactorTerm(
+                                    AddFactorTerm(
+                                      AddFactorTerm(
+                                        FactorTermItem(
+                                          NumFactor(
+                                           3
+                                          ) [NumFactor]
+                                        ) [FactorTermItem]
+                                        Mul(
+                                        ) [Mul]
+                                        NumFactor(
+                                         4
+                                        ) [NumFactor]
+                                      ) [AddFactorTerm]
+                                      Div(
+                                      ) [Div]
+                                      NumFactor(
+                                       6
+                                      ) [NumFactor]
+                                    ) [AddFactorTerm]
+                                    Mul(
+                                    ) [Mul]
+                                    NumFactor(
+                                     3
+                                    ) [NumFactor]
+                                  ) [AddFactorTerm]
+                                ) [Terms]
+                              ) [TermListItem]
+                              Minus(
+                              ) [Minus]
+                              Terms(
+                                FactorTermItem(
+                                  NumFactor(
+                                   1
+                                  ) [NumFactor]
+                                ) [FactorTermItem]
+                              ) [Terms]
+                            ) [TermListItem]
+                          ) [SimpleExpr]
+                        ) [SimpleExpression]
+                      ) [ConditionFact]
+                    ) [ConditionTerm]
+                  ) [ExpressionSimple]
+                  NoNumPrint(
+                  ) [NoNumPrint]
+                ) [PrintStmt]
+              ) [StatementListItem]
+              PrintStmt(
+                ExpressionSimple(
+                  ConditionTerm(
+                    ConditionFact(
+                      SimpleExpression(
+                        SimpleExpr(
+                          UnaryNo(
+                          ) [UnaryNo]
+                          TermListItem(
+                            TermItem(
+                              Terms(
+                                FactorTermItem(
+                                  BoolFactor(
+                                   1
+                                  ) [BoolFactor]
+                                ) [FactorTermItem]
+                              ) [Terms]
+                            ) [TermItem]
+                            Plus(
+                            ) [Plus]
+                            Terms(
+                              AddFactorTerm(
+                                FactorTermItem(
+                                  BoolFactor(
+                                   0
+                                  ) [BoolFactor]
+                                ) [FactorTermItem]
+                                Mul(
+                                ) [Mul]
+                                BoolFactor(
+                                 1
+                                ) [BoolFactor]
+                              ) [AddFactorTerm]
+                            ) [Terms]
+                          ) [TermListItem]
+                        ) [SimpleExpr]
+                      ) [SimpleExpression]
+                    ) [ConditionFact]
+                  ) [ConditionTerm]
+                ) [ExpressionSimple]
+                NoNumPrint(
+                ) [NoNumPrint]
+              ) [PrintStmt]
+            ) [StatementListItem]
+            PrintStmt(
+              RelExpCondition(
+                ConditionTerm(
+                  CondFactList(
+                    ConditionFact(
+                      SimpleExprRelop(
+                        SimpleExpr(
+                          UnaryNo(
+                          ) [UnaryNo]
+                          TermItem(
+                            Terms(
+                              FactorTermItem(
+                                DesignatorFactor(
+                                  DesignatorDerived1(
+                                   a
+                                    NoDesListItem(
+                                    ) [NoDesListItem]
+                                  ) [DesignatorDerived1]
+                                  NoActPar(
+                                  ) [NoActPar]
+                                ) [DesignatorFactor]
+                              ) [FactorTermItem]
+                            ) [Terms]
+                          ) [TermItem]
+                        ) [SimpleExpr]
+                        Equals(
+                        ) [Equals]
+                        SimpleExpr(
+                          UnaryNo(
+                          ) [UnaryNo]
+                          TermItem(
+                            Terms(
+                              FactorTermItem(
+                                DesignatorFactor(
+                                  DesignatorDerived1(
+                                   b
+                                    NoDesListItem(
+                                    ) [NoDesListItem]
+                                  ) [DesignatorDerived1]
+                                  NoActPar(
+                                  ) [NoActPar]
+                                ) [DesignatorFactor]
+                              ) [FactorTermItem]
+                            ) [Terms]
+                          ) [TermItem]
+                        ) [SimpleExpr]
+                      ) [SimpleExprRelop]
+                    ) [ConditionFact]
+                    SimpleExprRelop(
+                      SimpleExpr(
+                        UnaryNo(
+                        ) [UnaryNo]
+                        TermItem(
+                          Terms(
+                            FactorTermItem(
+                              DesignatorFactor(
+                                DesignatorDerived1(
+                                 b
+                                  NoDesListItem(
+                                  ) [NoDesListItem]
+                                ) [DesignatorDerived1]
+                                NoActPar(
+                                ) [NoActPar]
+                              ) [DesignatorFactor]
+                            ) [FactorTermItem]
+                          ) [Terms]
+                        ) [TermItem]
+                      ) [SimpleExpr]
+                      Bigger(
+                      ) [Bigger]
+                      SimpleExpr(
+                        UnaryNo(
+                        ) [UnaryNo]
+                        TermItem(
+                          Terms(
+                            FactorTermItem(
+                              NumFactor(
+                               0
+                              ) [NumFactor]
+                            ) [FactorTermItem]
+                          ) [Terms]
+                        ) [TermItem]
+                      ) [SimpleExpr]
+                    ) [SimpleExprRelop]
+                  ) [CondFactList]
+                ) [ConditionTerm]
+                ExpressionSimple(
+                  ConditionTerm(
+                    ConditionFact(
+                      SimpleExpression(
+                        SimpleExpr(
+                          UnaryNo(
+                          ) [UnaryNo]
+                          TermItem(
+                            Terms(
+                              FactorTermItem(
+                                NumFactor(
+                                 3
+                                ) [NumFactor]
+                              ) [FactorTermItem]
+                            ) [Terms]
+                          ) [TermItem]
+                        ) [SimpleExpr]
+                      ) [SimpleExpression]
+                    ) [ConditionFact]
+                  ) [ConditionTerm]
+                ) [ExpressionSimple]
+                ExpressionSimple(
+                  ConditionTerm(
+                    ConditionFact(
+                      SimpleExpression(
+                        SimpleExpr(
+                          UnaryNo(
+                          ) [UnaryNo]
+                          TermItem(
+                            Terms(
+                              FactorTermItem(
+                                NumFactor(
+                                 2
+                                ) [NumFactor]
+                              ) [FactorTermItem]
+                            ) [Terms]
+                          ) [TermItem]
+                        ) [SimpleExpr]
+                      ) [SimpleExpression]
+                    ) [ConditionFact]
+                  ) [ConditionTerm]
+                ) [ExpressionSimple]
+              ) [RelExpCondition]
+              NoNumPrint(
+              ) [NoNumPrint]
+            ) [PrintStmt]
+          ) [StatementListItem]
+          RetStmt(
+            ExpressionSimple(
+              ConditionTerm(
+                CondFactList(
+                  ConditionFact(
+                    SimpleExprRelop(
+                      SimpleExpr(
+                        UnaryNo(
+                        ) [UnaryNo]
+                        TermItem(
+                          Terms(
+                            FactorTermItem(
+                              DesignatorFactor(
+                                DesignatorDerived1(
+                                 a
+                                  NoDesListItem(
+                                  ) [NoDesListItem]
+                                ) [DesignatorDerived1]
+                                NoActPar(
+                                ) [NoActPar]
+                              ) [DesignatorFactor]
+                            ) [FactorTermItem]
+                          ) [Terms]
+                        ) [TermItem]
+                      ) [SimpleExpr]
+                      Bigger(
+                      ) [Bigger]
+                      SimpleExpr(
+                        UnaryNo(
+                        ) [UnaryNo]
+                        TermItem(
+                          Terms(
+                            FactorTermItem(
+                              NumFactor(
+                               0
+                              ) [NumFactor]
+                            ) [FactorTermItem]
+                          ) [Terms]
+                        ) [TermItem]
+                      ) [SimpleExpr]
+                    ) [SimpleExprRelop]
+                  ) [ConditionFact]
+                  SimpleExprRelop(
+                    SimpleExpr(
+                      UnaryNo(
+                      ) [UnaryNo]
+                      TermItem(
+                        Terms(
+                          FactorTermItem(
+                            DesignatorFactor(
+                              DesignatorDerived1(
+                               b
+                                NoDesListItem(
+                                ) [NoDesListItem]
+                              ) [DesignatorDerived1]
+                              NoActPar(
+                              ) [NoActPar]
+                            ) [DesignatorFactor]
+                          ) [FactorTermItem]
+                        ) [Terms]
+                      ) [TermItem]
+                    ) [SimpleExpr]
+                    Less(
+                    ) [Less]
+                    SimpleExpr(
+                      UnaryNo(
+                      ) [UnaryNo]
+                      TermItem(
+                        Terms(
+                          FactorTermItem(
+                            NumFactor(
+                             3
+                            ) [NumFactor]
+                          ) [FactorTermItem]
+                        ) [Terms]
+                      ) [TermItem]
+                    ) [SimpleExpr]
+                  ) [SimpleExprRelop]
+                ) [CondFactList]
+              ) [ConditionTerm]
+            ) [ExpressionSimple]
+          ) [RetStmt]
+        ) [StatementListItem]
+      ) [MethodDec]
+    ) [MethodDeclarations]
+    MethodDec(
+      TypeMethod(
+        Type(
+         int
+        ) [Type]
+      ) [TypeMethod]
+      MethodName(
+       m1
+      ) [MethodName]
+      FormParItem(
+        FormArgItemVar(
+          Type(
+           char
+          ) [Type]
+         laki
+        ) [FormArgItemVar]
+        AddArg(
+          NoArg(
+          ) [NoArg]
+          FormArgItemArray(
+            Type(
+             bool
+            ) [Type]
+           yeah
+          ) [FormArgItemArray]
+        ) [AddArg]
+      ) [FormParItem]
+      VarDeclarations(
+        VarDeclarations(
+          VarDeclarations(
+            NoClassVar(
+            ) [NoClassVar]
+            VarDecList(
+              Type(
+               int
+              ) [Type]
+              VariableDecl(
+               x
+              ) [VariableDecl]
+              VarItemDecl(
+                NoVarDecl(
+                ) [NoVarDecl]
+                VariableDecl(
+                 i
+                ) [VariableDecl]
+              ) [VarItemDecl]
+            ) [VarDecList]
+          ) [VarDeclarations]
+          VarDecList(
+            Type(
+             char
+            ) [Type]
+            VariableDecl(
+             c
+            ) [VariableDecl]
+            NoVarDecl(
+            ) [NoVarDecl]
+          ) [VarDecList]
+        ) [VarDeclarations]
+        VarDecList(
+          Type(
+           B
+          ) [Type]
+          VariableDecl(
+           crayz
+          ) [VariableDecl]
+          NoVarDecl(
+          ) [NoVarDecl]
+        ) [VarDecList]
+      ) [VarDeclarations]
+      StatementListItem(
+        NoStatement(
+        ) [NoStatement]
+        PrintStmt(
+          RelExpCondition(
+            ConditionTerm(
+              CondFactList(
+                ConditionFact(
+                  SimpleExprRelop(
+                    SimpleExpr(
+                      UnaryNo(
+                      ) [UnaryNo]
+                      TermItem(
+                        Terms(
+                          FactorTermItem(
+                            DesignatorFactor(
+                              DesignatorDerived1(
+                               a
+                                NoDesListItem(
+                                ) [NoDesListItem]
+                              ) [DesignatorDerived1]
+                              NoActPar(
+                              ) [NoActPar]
+                            ) [DesignatorFactor]
+                          ) [FactorTermItem]
+                        ) [Terms]
+                      ) [TermItem]
+                    ) [SimpleExpr]
+                    Equals(
+                    ) [Equals]
+                    SimpleExpr(
+                      UnaryNo(
+                      ) [UnaryNo]
+                      TermItem(
+                        Terms(
+                          FactorTermItem(
+                            DesignatorFactor(
+                              DesignatorDerived1(
+                               b
+                                NoDesListItem(
+                                ) [NoDesListItem]
+                              ) [DesignatorDerived1]
+                              NoActPar(
+                              ) [NoActPar]
+                            ) [DesignatorFactor]
+                          ) [FactorTermItem]
+                        ) [Terms]
+                      ) [TermItem]
+                    ) [SimpleExpr]
+                  ) [SimpleExprRelop]
+                ) [ConditionFact]
+                SimpleExprRelop(
+                  SimpleExpr(
+                    UnaryNo(
+                    ) [UnaryNo]
+                    TermItem(
+                      Terms(
+                        FactorTermItem(
+                          DesignatorFactor(
+                            DesignatorDerived1(
+                             b
+                              NoDesListItem(
+                              ) [NoDesListItem]
+                            ) [DesignatorDerived1]
+                            NoActPar(
+                            ) [NoActPar]
+                          ) [DesignatorFactor]
+                        ) [FactorTermItem]
+                      ) [Terms]
+                    ) [TermItem]
+                  ) [SimpleExpr]
+                  Bigger(
+                  ) [Bigger]
+                  SimpleExpr(
+                    UnaryNo(
+                    ) [UnaryNo]
+                    TermItem(
+                      Terms(
+                        FactorTermItem(
+                          NumFactor(
+                           0
+                          ) [NumFactor]
+                        ) [FactorTermItem]
+                      ) [Terms]
+                    ) [TermItem]
+                  ) [SimpleExpr]
+                ) [SimpleExprRelop]
+              ) [CondFactList]
+            ) [ConditionTerm]
+            RelExpCondition(
+              ConditionTerm(
+                ConditionFact(
+                  SimpleExpression(
+                    SimpleExpr(
+                      UnaryNo(
+                      ) [UnaryNo]
+                      TermItem(
+                        Terms(
+                          FactorTermItem(
+                            DesignatorFactor(
+                              DesignatorDerived1(
+                               y
+                                NoDesListItem(
+                                ) [NoDesListItem]
+                              ) [DesignatorDerived1]
+                              NoActPar(
+                              ) [NoActPar]
+                            ) [DesignatorFactor]
+                          ) [FactorTermItem]
+                        ) [Terms]
+                      ) [TermItem]
+                    ) [SimpleExpr]
+                  ) [SimpleExpression]
+                ) [ConditionFact]
+              ) [ConditionTerm]
+              ExpressionSimple(
+                ConditionTerm(
+                  ConditionFact(
+                    SimpleExpression(
+                      SimpleExpr(
+                        UnaryNo(
+                        ) [UnaryNo]
+                        TermItem(
+                          Terms(
+                            FactorTermItem(
+                              NumFactor(
+                               3
+                              ) [NumFactor]
+                            ) [FactorTermItem]
+                          ) [Terms]
+                        ) [TermItem]
+                      ) [SimpleExpr]
+                    ) [SimpleExpression]
+                  ) [ConditionFact]
+                ) [ConditionTerm]
+              ) [ExpressionSimple]
+              ExpressionSimple(
+                ConditionTerm(
+                  ConditionFact(
+                    SimpleExpression(
+                      SimpleExpr(
+                        UnaryNo(
+                        ) [UnaryNo]
+                        TermItem(
+                          Terms(
+                            FactorTermItem(
+                              NumFactor(
+                               2
+                              ) [NumFactor]
+                            ) [FactorTermItem]
+                          ) [Terms]
+                        ) [TermItem]
+                      ) [SimpleExpr]
+                    ) [SimpleExpression]
+                  ) [ConditionFact]
+                ) [ConditionTerm]
+              ) [ExpressionSimple]
+            ) [RelExpCondition]
+            RelExpCondition(
+              ConditionTerm(
+                ConditionFact(
+                  SimpleExpression(
+                    SimpleExpr(
+                      UnaryNo(
+                      ) [UnaryNo]
+                      TermItem(
+                        Terms(
+                          FactorTermItem(
+                            DesignatorFactor(
+                              DesignatorDerived1(
+                               x
+                                NoDesListItem(
+                                ) [NoDesListItem]
+                              ) [DesignatorDerived1]
+                              NoActPar(
+                              ) [NoActPar]
+                            ) [DesignatorFactor]
+                          ) [FactorTermItem]
+                        ) [Terms]
+                      ) [TermItem]
+                    ) [SimpleExpr]
+                  ) [SimpleExpression]
+                ) [ConditionFact]
+              ) [ConditionTerm]
+              ExpressionSimple(
+                ConditionTerm(
+                  ConditionFact(
+                    SimpleExpression(
+                      SimpleExpr(
+                        UnaryNo(
+                        ) [UnaryNo]
+                        TermListItem(
+                          TermItem(
+                            Terms(
+                              FactorTermItem(
+                                DesignatorFactor(
+                                  DesignatorDerived1(
+                                   x
+                                    NoDesListItem(
+                                    ) [NoDesListItem]
+                                  ) [DesignatorDerived1]
+                                  NoActPar(
+                                  ) [NoActPar]
+                                ) [DesignatorFactor]
+                              ) [FactorTermItem]
+                            ) [Terms]
+                          ) [TermItem]
+                          Plus(
+                          ) [Plus]
+                          Terms(
+                            FactorTermItem(
+                              NumFactor(
+                               1
+                              ) [NumFactor]
+                            ) [FactorTermItem]
+                          ) [Terms]
+                        ) [TermListItem]
+                      ) [SimpleExpr]
+                    ) [SimpleExpression]
+                  ) [ConditionFact]
+                ) [ConditionTerm]
+              ) [ExpressionSimple]
+              ExpressionSimple(
+                ConditionTerm(
+                  ConditionFact(
+                    SimpleExpression(
+                      SimpleExpr(
+                        UnaryNo(
+                        ) [UnaryNo]
+                        TermItem(
+                          Terms(
+                            AddFactorTerm(
+                              FactorTermItem(
+                                DesignatorFactor(
+                                  DesignatorDerived1(
+                                   m
+                                    NoDesListItem(
+                                    ) [NoDesListItem]
+                                  ) [DesignatorDerived1]
+                                  NoActPar(
+                                  ) [NoActPar]
+                                ) [DesignatorFactor]
+                              ) [FactorTermItem]
+                              Div(
+                              ) [Div]
+                              NumFactor(
+                               3
+                              ) [NumFactor]
+                            ) [AddFactorTerm]
+                          ) [Terms]
+                        ) [TermItem]
+                      ) [SimpleExpr]
+                    ) [SimpleExpression]
+                  ) [ConditionFact]
+                ) [ConditionTerm]
+              ) [ExpressionSimple]
+            ) [RelExpCondition]
+          ) [RelExpCondition]
+          NoNumPrint(
+          ) [NoNumPrint]
+        ) [PrintStmt]
+      ) [StatementListItem]
+    ) [MethodDec]
+  ) [MethodDeclarations]
+) [Program]
+INFO  15:36:16,176 - =============================
+ERROR 15:36:16,227 - Uslov mora biti tipa bool! na liniji 24
+ERROR 15:36:16,227 - Greska! Tipovi se ne podudaraju! na liniji 23
+ERROR 15:36:16,227 - Greska! Tipovi se ne podudaraju! na liniji 23
+ERROR 15:36:16,228 - Uslov mora biti tipa bool! na liniji 32
+ERROR 15:36:16,228 - Izrazi u ternarnom operatoru moraju biti istog tipa! na liniji 7

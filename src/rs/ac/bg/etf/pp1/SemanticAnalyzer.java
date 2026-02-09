@@ -23,9 +23,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	}
 	
 	private Struct currentType = null;
-	private String currentIdent;
 	private boolean errorDetected = false;
-	int vardeclCount = 0;
 	Logger log = Logger.getLogger(getClass());
 	private Obj currentProg;
 	private int constN;
@@ -39,7 +37,8 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	private HashMap<String,ArrayList<Obj>> abstractMethods = new HashMap<>();
 	private String currentClassName = "";
 	private List<String> abstractClasses = new ArrayList<>();
-	private String parentClassName;
+	private String parentClassName = "";
+	private Struct currentDesignatorStruct = Tab.noType; 
 	
 	public void report_error(String message, SyntaxNode info) {
 		errorDetected = true;
@@ -438,6 +437,10 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 		termItem.struct = termItem.getTerm().struct;
 	}
 	@Override
+	public void visit(SimpleExpr s) {
+		s.struct = s.getTermList().struct;
+	}
+	@Override
 	public void visit(SimpleExpression simpleE) {
 		simpleE.struct = simpleE.getSimpleExpr().struct;
 	}
@@ -448,12 +451,13 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	@Override
 	public void visit(CondFactList c) {
 		if(c.getCondTerm().struct == c.getRelExpr().struct) {
-			c.struct = c.getRelExpr().struct;
+			c.struct = c.getCondTerm().struct;
 		}
 		else {
 			c.struct = Tab.noType;
 			report_error("Greska! Tipovi se ne podudaraju!", c);
 		}
+		c.struct = boolType;
 	}
 	@Override
 	public void visit(ConditionFact c) {
@@ -468,9 +472,111 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 			c.struct = Tab.noType;
 			report_error("Greska! Tipovi se ne podudaraju!", c);
 		}
+		c.struct = boolType;
 	}
 	@Override
 	public void visit(ConditionTerm c) {
 		c.struct = c.getCondTerm().struct;
+	}
+	@Override
+	public void visit(ExpressionSimple e) {
+		e.struct = e.getCondition().struct;
+	}
+	@Override
+	public void visit(RelExpCondition e) {
+		if(e.getCondition().struct != boolType) {
+			report_error("Uslov mora biti tipa bool!", e);
+		}
+		if(e.getExpr().struct != e.getExpr1().struct) {
+			report_error("Izrazi u ternarnom operatoru moraju biti istog tipa!", e);
+		}
+		e.struct = e.getExpr().struct;
+	}
+	@Override
+	public void visit(DesignatorIdent d) {
+		boolean found = false;
+		Obj o = Tab.noObj;
+		if((o = Tab.currentScope.findSymbol(d.getI1())) != null) {
+			found = true;
+			currentDesignatorStruct = o.getType();
+		}
+		if(!found && currentClass != Tab.noType) {
+			if((o = Tab.currentScope.getOuter().findSymbol(d.getI1())) != null) {
+				found = true;
+				currentDesignatorStruct = o.getType();
+			}
+			Struct parent = currentClass;
+			while(parent.getElemType() != Tab.noType) {
+				for(Obj obj: parent.getMembers()) {
+					if(obj.getName().equals(d.getI1())) {
+						found = true;
+						currentDesignatorStruct = obj.getType();
+						break;
+					}
+				}
+				parent = parent.getElemType();
+			}
+			if((o = Tab.find(d.getI1())) != Tab.noObj) {
+				found = true;
+				currentDesignatorStruct = o.getType();
+			}
+		}
+		else if(!found && currentClass == Tab.noType) {
+			if((o = Tab.find(d.getI1())) != Tab.noObj) {
+				found = true;
+				currentDesignatorStruct = o.getType();
+			}
+		}
+		if(!found) {
+			report_error("Promenljiva nije deklarisana pre koriscena!", d);
+		}
+	}
+	@Override
+	public void visit(DesList d) {
+		d.struct = d.getDesItem().struct;
+	}
+	@Override
+	public void visit(DesIdentItem d) {
+		boolean found = false;
+		if(currentDesignatorStruct.getKind() != Struct.Class && currentDesignatorStruct.getKind() != Struct.Enum) {
+			report_error("Pokusavate da pristupite polju identifikatora koji nije tipa klase ili enuma!", d);
+		}
+		if(currentDesignatorStruct.getKind() == Struct.Class) {
+			if(currentClass != Tab.noType) {
+				Obj o;
+				if((o = Tab.currentScope.getOuter().findSymbol(d.getI1())) != null) {
+					found = true;
+					currentDesignatorStruct = o.getType();
+					return;
+				}
+			}
+			if(!found) {
+				Struct parent = currentDesignatorStruct;
+				while(parent.getElemType() != Tab.noType) {
+					for(Obj obj: parent.getMembers()) {
+						if(obj.getName().equals(d.getI1())) {
+							found = true;
+							currentDesignatorStruct = obj.getType();
+							break;
+						}
+					}
+					parent = parent.getElemType();
+				}
+				if(!found) {
+					report_error("Klase nema identifikator sa datim imenom!", d);
+				}
+			}
+		}
+		else {
+			for(Obj o: currentDesignatorStruct.getMembers()) {
+				if(o.getName().equals(d.getI1())) {
+					found = true;
+					break;
+				}
+			}
+			if(!found) {
+				report_error("Enum nema identifikator sa datim imenom!", d);
+			}
+		}
 	}
 }
