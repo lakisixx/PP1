@@ -69,6 +69,8 @@ nonterminal StatementList StatementList;
 nonterminal Statement Statement;
 nonterminal Matched Matched;
 nonterminal Unmatched Unmatched;
+nonterminal SwitchStart SwitchStart;
+nonterminal ForStart ForStart;
 nonterminal DesignatorType DesignatorType;
 nonterminal ActPars ActPars;
 nonterminal ActParItem ActParItem;
@@ -232,12 +234,14 @@ Statement ::=(DesignatorStmt) DesignatorStatement:D1 SEMI {: RESULT=new Designat
 			|
 			(PrintStmt) PRINT LPAREN Expr:E1 PrintNum:P2 RPAREN SEMI {: RESULT=new PrintStmt(E1, P2); RESULT.setLine(E1left); :}
 			|
-			(SwitchStmt) SWITCH LPAREN Expr:E1 RPAREN LBRACE CaseList:C2 RBRACE {: RESULT=new SwitchStmt(E1, C2); RESULT.setLine(E1left); :}
+			(SwitchStmt) SwitchStart:S1 LPAREN Expr:E2 RPAREN LBRACE CaseList:C3 RBRACE {: RESULT=new SwitchStmt(S1, E2, C3); RESULT.setLine(S1left); :}
 			|
-			(ForStmt) FOR LPAREN DesignatorStatement:D1 SEMI Condition:C2 SEMI DesignatorStatement:D3 RPAREN Statement:S4 {: RESULT=new ForStmt(D1, C2, D3, S4); RESULT.setLine(D1left); :}
+			(ForStmt) ForStart:F1 LPAREN DesignatorStatement:D2 SEMI Condition:C3 SEMI DesignatorStatement:D4 RPAREN Statement:S5 {: RESULT=new ForStmt(F1, D2, C3, D4, S5); RESULT.setLine(F1left); :}
 			|
 			(BraceStmt) LBRACE StatementList:S1 RBRACE {: RESULT=new BraceStmt(S1); RESULT.setLine(S1left); :}
-			;		
+			;
+ForStart ::= (ForStart) FOR {: RESULT=new ForStart(); :};
+SwitchStart ::= (SwitchStart) SWITCH {: RESULT=new SwitchStart(); :};		
 CaseList ::= (CaseItem) CaseList:C1 CaseListItem:C2 {: RESULT=new CaseItem(C1, C2); RESULT.setLine(C1left); :}
 			|
 			(NoCaseItem) {: RESULT=new NoCaseItem(); :} /* epsilon */

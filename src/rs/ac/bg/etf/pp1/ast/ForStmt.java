@@ -1,18 +1,21 @@
 // generated with ast extension for cup
 // version 0.8
-// 10/1/2026 15:26:57
+// 10/1/2026 18:52:14
 
 
 package rs.ac.bg.etf.pp1.ast;
 
 public class ForStmt extends Statement {
 
+    private ForStart ForStart;
     private DesignatorStatement DesignatorStatement;
     private Condition Condition;
     private DesignatorStatement DesignatorStatement1;
     private Statement Statement;
 
-    public ForStmt (DesignatorStatement DesignatorStatement, Condition Condition, DesignatorStatement DesignatorStatement1, Statement Statement) {
+    public ForStmt (ForStart ForStart, DesignatorStatement DesignatorStatement, Condition Condition, DesignatorStatement DesignatorStatement1, Statement Statement) {
+        this.ForStart=ForStart;
+        if(ForStart!=null) ForStart.setParent(this);
         this.DesignatorStatement=DesignatorStatement;
         if(DesignatorStatement!=null) DesignatorStatement.setParent(this);
         this.Condition=Condition;
@@ -21,6 +24,14 @@ public class ForStmt extends Statement {
         if(DesignatorStatement1!=null) DesignatorStatement1.setParent(this);
         this.Statement=Statement;
         if(Statement!=null) Statement.setParent(this);
+    }
+
+    public ForStart getForStart() {
+        return ForStart;
+    }
+
+    public void setForStart(ForStart ForStart) {
+        this.ForStart=ForStart;
     }
 
     public DesignatorStatement getDesignatorStatement() {
@@ -60,6 +71,7 @@ public class ForStmt extends Statement {
     }
 
     public void childrenAccept(Visitor visitor) {
+        if(ForStart!=null) ForStart.accept(visitor);
         if(DesignatorStatement!=null) DesignatorStatement.accept(visitor);
         if(Condition!=null) Condition.accept(visitor);
         if(DesignatorStatement1!=null) DesignatorStatement1.accept(visitor);
@@ -68,6 +80,7 @@ public class ForStmt extends Statement {
 
     public void traverseTopDown(Visitor visitor) {
         accept(visitor);
+        if(ForStart!=null) ForStart.traverseTopDown(visitor);
         if(DesignatorStatement!=null) DesignatorStatement.traverseTopDown(visitor);
         if(Condition!=null) Condition.traverseTopDown(visitor);
         if(DesignatorStatement1!=null) DesignatorStatement1.traverseTopDown(visitor);
@@ -75,6 +88,7 @@ public class ForStmt extends Statement {
     }
 
     public void traverseBottomUp(Visitor visitor) {
+        if(ForStart!=null) ForStart.traverseBottomUp(visitor);
         if(DesignatorStatement!=null) DesignatorStatement.traverseBottomUp(visitor);
         if(Condition!=null) Condition.traverseBottomUp(visitor);
         if(DesignatorStatement1!=null) DesignatorStatement1.traverseBottomUp(visitor);
@@ -86,6 +100,12 @@ public class ForStmt extends Statement {
         StringBuffer buffer=new StringBuffer();
         buffer.append(tab);
         buffer.append("ForStmt(\n");
+
+        if(ForStart!=null)
+            buffer.append(ForStart.toString("  "+tab));
+        else
+            buffer.append(tab+"  null");
+        buffer.append("\n");
 
         if(DesignatorStatement!=null)
             buffer.append(DesignatorStatement.toString("  "+tab));

@@ -4,7 +4,9 @@ package rs.ac.bg.etf.pp1;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.Stack;
 
 import org.apache.log4j.Logger;
@@ -43,6 +45,10 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	private Stack<Struct> helperForArray = new Stack<>();
 	private Obj designatorMethod = null; 
 	private List<Struct> paramList = new ArrayList<>();
+	private Stack<Integer> breakStack = new Stack<>();
+	private Stack<Integer> continueStack = new Stack<>(); 
+	private List<Integer> uniqueNumberInSwitch = new ArrayList<>();
+	private boolean negativeTerm;
 	
 	public void report_error(String message, SyntaxNode info) {
 		errorDetected = true;
@@ -414,10 +420,19 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	}
 	@Override
 	public void visit(NewFactorArray a) {
+		if(!a.getExpr().struct.equals(Tab.intType)) {
+			report_error("Izraz za velicinu niza mora biti tipa int!", a);
+		}
 		a.struct = new Struct(Struct.Array, currentType);
 	}
 	@Override
 	public void visit(NewFactor n) {
+		if(currentType.getKind() != Struct.Class) {
+			report_error("Nije moguce instancirati tip koji nije klasa!", n);
+		}
+		if(abstractClasses.contains(n.getType().getTypeName())) {
+			report_error("Nije moguce instancirati apstraktnu klasu!",n);
+		}
 		n.struct = currentType;
 	}
 	
@@ -463,7 +478,15 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	}
 	@Override
 	public void visit(SimpleExpr s) {
+		if(negativeTerm && !s.getTermList().struct.equals(Tab.intType)) {
+			report_error("Izraz mora biti tipa int za unarni minus!", s);
+		}
 		s.struct = s.getTermList().struct;
+		negativeTerm = false;
+	}
+	@Override
+	public void visit(UnaryMinus m) {
+		negativeTerm = true;
 	}
 	@Override
 	public void visit(SimpleExpression simpleE) {
@@ -476,13 +499,12 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	@Override
 	public void visit(CondFactList c) {
 		if(c.getCondTerm().struct.equals(c.getRelExpr().struct)) {
-			c.struct = c.getCondTerm().struct;
+			c.struct = boolType;
 		}
 		else {
 			c.struct = Tab.noType;
 			report_error("Greska! Tipovi se ne podudaraju!", c);
 		}
-		c.struct = boolType;
 	}
 	@Override
 	public void visit(ConditionFact c) {
@@ -491,13 +513,12 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	@Override
 	public void visit(CondTermsList c) {
 		if(c.getCondTerm().struct.equals(c.getCondition().struct)) {
-			c.struct = c.getCondTerm().struct;
+			c.struct = boolType;
 		}
 		else {
 			c.struct = Tab.noType;
 			report_error("Greska! Tipovi se ne podudaraju!", c);
 		}
-		c.struct = boolType;
 	}
 	@Override
 	public void visit(ConditionTerm c) {
@@ -738,6 +759,62 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 		}
 		if(!currentMethod.getType().equals(s.getExpr().struct)) {
 			report_error("Izraz u return naredbi se ne poklapa sa ocekivanom povratnom vrednoscu!", s);
+		}
+	}
+	@Override
+	public void visit(ForStart fS) {
+		breakStack.push(fS.getLine());
+		continueStack.push(fS.getLine());
+	}
+	@Override
+	public void visit(SwitchStart fS) {
+		uniqueNumberInSwitch.clear();
+		breakStack.push(fS.getLine());
+	}
+	@Override
+	public void visit(BreakStmt b) {
+		if(breakStack.isEmpty()) {
+			report_error("Break naredba napisana izvan for petlje ili switch-a!", b);
+		}
+		else breakStack.pop();
+	}
+	@Override
+	public void visit(ContinueStmt c) {
+		if(continueStack.isEmpty()) {
+			report_error("Continue naredba napisana izvan for petlje!", c);
+		}
+		else continueStack.pop();
+	}
+	@Override
+	public void visit(ReadStmt read) {
+		Struct allowed = currentDesignatorStruct;
+		if(!allowed.equals(Tab.intType) && !allowed.equals(Tab.charType) && !allowed.equals(boolType)) {
+			report_error("Moguce iskljucivo citati podatke koji su tipa int, bool, char!", read);
+		}
+	}
+	@Override
+	public void visit(PrintStmt print) {
+		Struct allowed = currentDesignatorStruct;
+		if(!allowed.equals(Tab.intType) && !allowed.equals(Tab.charType) && !allowed.equals(boolType)) {
+			report_error("Moguce iskljucivo citati podatke koji su tipa int, bool, char!", print);
+		}
+	}
+	@Override
+	public void visit(SwitchStmt s) {
+		if(!s.getExpr().struct.equals(Tab.intType)) {
+			report_error("Izraz u switch naredbi mora biti tipa int!", s);
+		}		
+	}
+	@Override
+	public void visit(CaseStmt c) {
+		if(uniqueNumberInSwitch.contains(c.getN1())) {
+			report_error("Ne sme postojati vise case grana sa istom celobrojnom konstantom!", c);
+		}
+	}
+	@Override
+	public void visit(ForStmt f) {
+		if(!f.getCondition().struct.equals(boolType)) {
+			report_error("Uslov mora biti tipa bool!", f);
 		}
 	}
 	

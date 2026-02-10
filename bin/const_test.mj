@@ -3,20 +3,22 @@ program p
 const bool delilac = true;
 int r, x, y[];
 
-class A {
+abstract class A {
 	int x, y[];
 }
 class B {
 	A opa[];
 }
 {
-	int m1(char laki, bool yeah[]) int x, i; char c; B crayz;{
+	int m1(char laki, bool yeah) int x, i; char c; B crayz;{
 	}
 	
 	void main() int x, i; A obj; int arr[];{
 		print(-3*2*0+1/2-3*4/6*3-1);
 		print(true+false*true);
+		x = m1('c', true);
 		x = 3;
+		obj = new int;
 		obj.y[arr[3]] = 4;
 		m1('c', b);
 		return;

@@ -45,7 +45,7 @@ nonterminal IdentDeclList, MethodDeclList, IdentDecl, VarDecl, ConstDecl, EnumDe
 nonterminal ClassDecl, AbstractClassDecl, ConstType, ConstDeclList, EnumDeclList, EnumItem;
 nonterminal ClassExtension, VarList, MethodDecl, MethodType, ClassMethod, AbstractClassMethodList;
 nonterminal AbstractClassMethodItem, AbstractMethodDeclList, AbstractMethodDecl, FormParsList, FormArg;
-nonterminal StatementList, Statement, Matched, Unmatched;
+nonterminal StatementList, Statement, Matched, Unmatched, SwitchStart, ForStart;
 nonterminal DesignatorType, ActPars, ActParItem, PrintNum;
 nonterminal VarDeclList, VarItem, ConditionList, CondTermList, CondFactRel;
 nonterminal CaseList, MatchedList, CaseListItem, ActPar, TermSign, AsbtractClassMethodDecl;
@@ -186,12 +186,14 @@ Statement ::=(DesignatorStmt) DesignatorStatement SEMI
 			|
 			(PrintStmt) PRINT LPAREN Expr PrintNum RPAREN SEMI
 			|
-			(SwitchStmt) SWITCH LPAREN Expr RPAREN LBRACE CaseList RBRACE
+			(SwitchStmt) SwitchStart LPAREN Expr RPAREN LBRACE CaseList RBRACE
 			|
-			(ForStmt) FOR LPAREN DesignatorStatement SEMI Condition SEMI DesignatorStatement RPAREN Statement
+			(ForStmt) ForStart LPAREN DesignatorStatement SEMI Condition SEMI DesignatorStatement RPAREN Statement
 			|
 			(BraceStmt) LBRACE StatementList RBRACE
-			;		
+			;
+ForStart ::= (ForStart) FOR;
+SwitchStart ::= (SwitchStart) SWITCH;		
 CaseList ::= (CaseItem) CaseList CaseListItem
 			|
 			(NoCaseItem) /* epsilon */
