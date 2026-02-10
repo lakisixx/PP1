@@ -3,8 +3,6 @@ program p
 const bool delilac = true;
 int r, x, y[];
 
-enum Broj { NULA, JEDAN, TRI = 3, PET = 5}
-
 class A {
 	int x, y[];
 }
@@ -16,8 +14,7 @@ class B {
 		print(-3*2*0+1/2-3*4/6*3-1);
 		print(true+false*true);
 		x = 3;
-		delilac = 3;
-		A.m();
+		obj.y[arr[3]] = 4;
 		return r > 0 && y < 3;
 	}
 	

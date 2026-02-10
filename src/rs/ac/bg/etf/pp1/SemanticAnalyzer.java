@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Stack;
 
 import org.apache.log4j.Logger;
 
@@ -38,7 +39,8 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	private String currentClassName = "";
 	private List<String> abstractClasses = new ArrayList<>();
 	private String parentClassName = "";
-	private Struct currentDesignatorStruct = Tab.noType; 
+	private Struct currentDesignatorStruct = Tab.noType;
+	private Stack<Struct> helperForArray = new Stack<>(); 
 	
 	public void report_error(String message, SyntaxNode info) {
 		errorDetected = true;
@@ -395,24 +397,40 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	public void visit(BoolFactor numFactor) {
 		numFactor.struct =	boolType;
 	}
-	/*@Override
-	public void visit(SimpleExpr simpleExpr) {
-		if(simpleExpr.getUnary() instanceof UnaryMinus) {
-			if(simpleExpr.getTerm().struct != Tab.intType) {
-				report_error("Unarni minus je dozvoljen iskljucivo za tip int!", simpleExpr);
-			}
-			simpleExpr.struct = simpleExpr.getTerm().struct;
-		}
-	}*/
+	@Override
+	public void visit(DesignatorFactor d) {
+		d.struct = currentDesignatorStruct;
+	}
+	@Override
+	public void visit(ExprFactor e) {
+		e.struct = e.getExpr().struct;
+	}
+	@Override
+	public void visit(NewFactorArray a) {
+		a.struct = new Struct(Struct.Array, currentType);
+	}
+	@Override
+	public void visit(NewFactor n) {
+		n.struct = currentType;
+	}
+	
 	@Override
 	public void visit(AddFactorTerm term) {
-		if(term.getFactorTerm().struct == term.getFactor().struct) {
-			term.struct = term.getFactorTerm().struct;
-		}
-		else{
-			term.struct = Tab.noType;
-			report_error("Greska! Tipovi se ne podudaraju!", term);
-		}
+	    Struct left = term.getFactorTerm().struct;
+	    Struct right = term.getFactor().struct;
+	    if(left.getKind() == Struct.Enum) {
+	        left = Tab.intType;
+	    }
+	    if(right.getKind() == Struct.Enum) {
+	        right = Tab.intType;
+	    }
+	    
+	    if(left == right) {
+	        term.struct = left;
+	    } else {
+	        term.struct = Tab.noType;
+	        report_error("Greska! Tipovi se ne podudaraju!", term);
+	    }
 	}
 	@Override
 	public void visit(FactorTermItem term) {
@@ -424,7 +442,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	}
 	@Override
 	public void visit(TermListItem term) {
-		if(term.getTermList().struct == term.getTerm().struct) {
+		if(term.getTermList().struct.equals(term.getTerm().struct)) {
 			term.struct = term.getTerm().struct;
 		}
 		else{
@@ -450,7 +468,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	}
 	@Override
 	public void visit(CondFactList c) {
-		if(c.getCondTerm().struct == c.getRelExpr().struct) {
+		if(c.getCondTerm().struct.equals(c.getRelExpr().struct)) {
 			c.struct = c.getCondTerm().struct;
 		}
 		else {
@@ -465,7 +483,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	}
 	@Override
 	public void visit(CondTermsList c) {
-		if(c.getCondTerm().struct == c.getCondition().struct) {
+		if(c.getCondTerm().struct.equals(c.getCondition().struct)) {
 			c.struct = c.getCondTerm().struct;
 		}
 		else {
@@ -484,7 +502,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	}
 	@Override
 	public void visit(RelExpCondition e) {
-		if(e.getCondition().struct != boolType) {
+		if(!e.getCondition().struct.equals(boolType)) {
 			report_error("Uslov mora biti tipa bool!", e);
 		}
 		if(e.getExpr().struct != e.getExpr1().struct) {
@@ -494,42 +512,40 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	}
 	@Override
 	public void visit(DesignatorIdent d) {
-		boolean found = false;
 		Obj o = Tab.noObj;
 		if((o = Tab.currentScope.findSymbol(d.getI1())) != null) {
-			found = true;
 			currentDesignatorStruct = o.getType();
+			if(currentDesignatorStruct.getKind() == Struct.Enum) currentDesignatorStruct = Tab.intType;
+			if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
+			return;
 		}
-		if(!found && currentClass != Tab.noType) {
-			if((o = Tab.currentScope.getOuter().findSymbol(d.getI1())) != null) {
-				found = true;
-				currentDesignatorStruct = o.getType();
-			}
+		if(currentClass != Tab.noType) {
 			Struct parent = currentClass;
-			while(parent.getElemType() != Tab.noType) {
+			while(parent != Tab.noType) {
 				for(Obj obj: parent.getMembers()) {
 					if(obj.getName().equals(d.getI1())) {
-						found = true;
 						currentDesignatorStruct = obj.getType();
-						break;
+						if(currentDesignatorStruct.getKind() == Struct.Enum) currentDesignatorStruct = Tab.intType;
+						if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
+						return;
 					}
 				}
 				parent = parent.getElemType();
 			}
 			if((o = Tab.find(d.getI1())) != Tab.noObj) {
-				found = true;
+				if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
 				currentDesignatorStruct = o.getType();
+				return;
 			}
 		}
-		else if(!found && currentClass == Tab.noType) {
+		else{
 			if((o = Tab.find(d.getI1())) != Tab.noObj) {
-				found = true;
 				currentDesignatorStruct = o.getType();
+				if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
+				return;
 			}
 		}
-		if(!found) {
-			report_error("Promenljiva nije deklarisana pre koriscena!", d);
-		}
+		report_error("Promenljiva nije deklarisana pre koriscena!", d);
 	}
 	@Override
 	public void visit(DesList d) {
@@ -537,7 +553,9 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	}
 	@Override
 	public void visit(DesIdentItem d) {
-		boolean found = false;
+		if(currentDesignatorStruct.getKind() == Struct.Array) {
+			currentDesignatorStruct = currentDesignatorStruct.getElemType();
+		}
 		if(currentDesignatorStruct.getKind() != Struct.Class && currentDesignatorStruct.getKind() != Struct.Enum) {
 			report_error("Pokusavate da pristupite polju identifikatora koji nije tipa klase ili enuma!", d);
 		}
@@ -545,38 +563,88 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 			if(currentClass != Tab.noType) {
 				Obj o;
 				if((o = Tab.currentScope.getOuter().findSymbol(d.getI1())) != null) {
-					found = true;
 					currentDesignatorStruct = o.getType();
+					if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
 					return;
 				}
 			}
-			if(!found) {
-				Struct parent = currentDesignatorStruct;
-				while(parent.getElemType() != Tab.noType) {
-					for(Obj obj: parent.getMembers()) {
-						if(obj.getName().equals(d.getI1())) {
-							found = true;
-							currentDesignatorStruct = obj.getType();
-							break;
-						}
+			Struct parent = currentDesignatorStruct;
+			while(parent != Tab.noType) {
+				for(Obj obj: parent.getMembers()) {
+					if(obj.getName().equals(d.getI1())) {
+						currentDesignatorStruct = obj.getType();
+						if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
+						return;
 					}
-					parent = parent.getElemType();
 				}
-				if(!found) {
-					report_error("Klase nema identifikator sa datim imenom!", d);
-				}
+				parent = parent.getElemType();
 			}
+			report_error("Klase nema identifikator sa datim imenom!", d);
 		}
 		else {
 			for(Obj o: currentDesignatorStruct.getMembers()) {
 				if(o.getName().equals(d.getI1())) {
-					found = true;
-					break;
+					currentDesignatorStruct = Tab.intType;
+					return;
 				}
 			}
-			if(!found) {
-				report_error("Enum nema identifikator sa datim imenom!", d);
-			}
+			report_error("Enum nema identifikator sa datim imenom!", d);
+		}
+	}
+	@Override
+	public void visit(DesLengthItem d) {
+		if(currentDesignatorStruct.getKind() != Struct.Array) {
+			report_error("Polje length moguce samo pozvati za nizove!", d);
+		}
+		currentDesignatorStruct = Tab.intType;
+	}
+	@Override
+	public void visit(DesExprItem d) {
+	    if (helperForArray.isEmpty()) {
+	        report_error("Ocekivano je indeksiranje niza!", d);
+	        currentDesignatorStruct = Tab.noType;
+	        return;
+	    }
+	    
+	    Struct arrayType = helperForArray.pop();
+	    if (d.getExpr().struct != Tab.intType) {
+	        report_error("Indeks niza mora biti tipa int!", d);
+	    }
+	    currentDesignatorStruct = arrayType.getElemType();
+	}
+	@Override
+	public void visit(DesignatorAssignment d) {
+	    if(currentDesignatorStruct == null || d.getExpr().struct == null) {
+	        report_error("Tip nije definisan!", d);
+	    } else {
+	        if(currentDesignatorStruct.getKind() == Struct.Enum) {
+	        	if(d.getExpr().struct == currentDesignatorStruct || 
+	        	           d.getExpr().struct == Tab.intType) {
+	        	            return;
+	        	 }
+	        } else if(!d.getExpr().struct.assignableTo(currentDesignatorStruct)) {
+	            report_error("Nije moguca dodela vrednosti!", d);
+	        }
+	    }
+	}
+	@Override
+	public void visit(DesignatorItem d) {
+		d.struct = d.getDesignator().struct;
+	}
+	@Override
+	public void visit(Designator d) {
+		d.struct = currentDesignatorStruct;
+	}
+	@Override
+	public void visit(Increment inc) {
+		if(currentDesignatorStruct.getKind() != Struct.Array && currentDesignatorStruct != Tab.intType) {
+			report_error("Operacija inkrement dozvoljena iskljucivo za tipove int i nizove!", inc);
+		}
+	}
+	@Override
+	public void visit(Decrement dec) {
+		if(currentDesignatorStruct.getKind() != Struct.Array && currentDesignatorStruct != Tab.intType) {
+			report_error("Operacija inkrement dozvoljena iskljucivo za tipove int i nizove!", dec);
 		}
 	}
 }

@@ -45,14 +45,14 @@ nonterminal IdentDeclList, MethodDeclList, IdentDecl, VarDecl, ConstDecl, EnumDe
 nonterminal ClassDecl, AbstractClassDecl, ConstType, ConstDeclList, EnumDeclList, EnumItem;
 nonterminal ClassExtension, VarList, MethodDecl, MethodType, ClassMethod, AbstractClassMethodList;
 nonterminal AbstractClassMethodItem, AbstractMethodDeclList, AbstractMethodDecl, FormParsList, FormArg;
-nonterminal StatementList, Statement, DesignatorStatement, Matched, Unmatched;
+nonterminal StatementList, Statement, Matched, Unmatched;
 nonterminal DesignatorType, ActPars, ActParItem, PrintNum;
 nonterminal VarDeclList, VarItem, ConditionList, CondTermList, CondFactRel;
 nonterminal CaseList, MatchedList, CaseListItem, ActPar, TermSign, AsbtractClassMethodDecl;
 nonterminal Assignop, Relop, Addop, Mulop, ClassName, EnumName, Unary;
 nonterminal ProgName, Program, MethodName, FormArgItem, AbstractMethodName, AbstractClassName;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Type,Factor,SimpleExpr, Term, TermList, FactorTerm, RelExpr, Condition, CondTerm;
-nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, Designator, DesItem;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, Designator, DesItem, DesignatorStatement;
 
 precedence left ELSE;
 precedence left IF;

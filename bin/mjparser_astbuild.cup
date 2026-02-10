@@ -67,7 +67,6 @@ nonterminal FormParsList FormParsList;
 nonterminal FormArg FormArg;
 nonterminal StatementList StatementList;
 nonterminal Statement Statement;
-nonterminal DesignatorStatement DesignatorStatement;
 nonterminal Matched Matched;
 nonterminal Unmatched Unmatched;
 nonterminal DesignatorType DesignatorType;
@@ -99,7 +98,7 @@ nonterminal FormArgItem FormArgItem;
 nonterminal AbstractMethodName AbstractMethodName;
 nonterminal AbstractClassName AbstractClassName;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Type,Factor,SimpleExpr, Term, TermList, FactorTerm, RelExpr, Condition, CondTerm;
-nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, Designator, DesItem;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, Designator, DesItem, DesignatorStatement;
 
 precedence left ELSE;
 precedence left IF;

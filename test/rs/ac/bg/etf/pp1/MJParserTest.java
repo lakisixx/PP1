@@ -25,7 +25,7 @@ public class MJParserTest {
 		Logger log = Logger.getLogger(MJParserTest.class);
 		Reader br = null;
 		try {
-			File sourceCode = new File("test/test303.mj");
+			File sourceCode = new File("test/const_test.mj");
 			log.info("Compiling source file" + sourceCode.getAbsolutePath());
 			br = new BufferedReader(new FileReader(sourceCode));
 			Yylex lexer = new Yylex(br);
