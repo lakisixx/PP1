@@ -10,15 +10,17 @@ class B {
 	A opa[];
 }
 {
+	int m1(char laki, bool yeah[]) int x, i; char c; B crayz;{
+	}
+	
 	void main() int x, i; A obj; int arr[];{
 		print(-3*2*0+1/2-3*4/6*3-1);
 		print(true+false*true);
 		x = 3;
 		obj.y[arr[3]] = 4;
-		return r > 0 && y < 3;
+		m1('c', b);
+		return;
 	}
-	
-	int m1(char laki, bool yeah[]) int x, i; char c; B crayz;{
-	}
+
 
 }

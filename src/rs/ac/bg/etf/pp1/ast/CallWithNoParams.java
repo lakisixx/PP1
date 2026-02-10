@@ -1,13 +1,13 @@
 // generated with ast extension for cup
 // version 0.8
-// 10/1/2026 11:10:45
+// 10/1/2026 15:26:57
 
 
 package rs.ac.bg.etf.pp1.ast;
 
-public class NoActionPar extends ActPars {
+public class CallWithNoParams extends ActPars {
 
-    public NoActionPar () {
+    public CallWithNoParams () {
     }
 
     public void accept(Visitor visitor) {
@@ -28,10 +28,10 @@ public class NoActionPar extends ActPars {
     public String toString(String tab) {
         StringBuffer buffer=new StringBuffer();
         buffer.append(tab);
-        buffer.append("NoActionPar(\n");
+        buffer.append("CallWithNoParams(\n");
 
         buffer.append(tab);
-        buffer.append(") [NoActionPar]");
+        buffer.append(") [CallWithNoParams]");
         return buffer.toString();
     }
 }

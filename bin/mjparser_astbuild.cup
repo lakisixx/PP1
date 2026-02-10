@@ -260,7 +260,9 @@ DesignatorType ::= (DesignatorAssignment) Assignop:A1 Expr:E2 {: RESULT=new Desi
 			|
 			(Decrement) DEC {: RESULT=new Decrement(); :}
 			;
-Factor ::= (DesignatorFactor) Designator:D1 ActPar:A2 {: RESULT=new DesignatorFactor(D1, A2); RESULT.setLine(D1left); :}
+Factor ::= (DesignatorFactor) Designator:D1 {: RESULT=new DesignatorFactor(D1); RESULT.setLine(D1left); :}
+			|
+			(DesignatorActionFactor) Designator:D1 LPAREN ActPars:A2 RPAREN {: RESULT=new DesignatorActionFactor(D1, A2); RESULT.setLine(D1left); :}
 			|
 			(NumFactor) NUMBER:N1 {: RESULT=new NumFactor(N1); RESULT.setLine(N1left); :}
 			|
@@ -273,19 +275,15 @@ Factor ::= (DesignatorFactor) Designator:D1 ActPar:A2 {: RESULT=new DesignatorFa
 			(NewFactor) NEW Type:T1 {: RESULT=new NewFactor(T1); RESULT.setLine(T1left); :}
 			|
 			(ExprFactor) LPAREN Expr:E1 RPAREN {: RESULT=new ExprFactor(E1); RESULT.setLine(E1left); :}
-			;
-ActPar ::= (ActionParameter)LPAREN ActPars:A1 RPAREN {: RESULT=new ActionParameter(A1); RESULT.setLine(A1left); :}
-			|
-			(NoActPar) {: RESULT=new NoActPar(); :} /* epsilon */
-			;	 	
+			; 	
 
-ActPars ::= (ActionParameters) Expr:E1 ActParItem:A2 {: RESULT=new ActionParameters(E1, A2); RESULT.setLine(E1left); :}
+ActPars ::= (ActionParameters) ActParItem:A1 {: RESULT=new ActionParameters(A1); RESULT.setLine(A1left); :}
 			|
-			(NoActionPar) {: RESULT=new NoActionPar(); :} /* epsilon */
+			(CallWithNoParams) {: RESULT=new CallWithNoParams(); :} /* epsilon */
 			;
 ActParItem ::= (AddActionPar) ActParItem:A1 COMMA Expr:E2 {: RESULT=new AddActionPar(A1, E2); RESULT.setLine(A1left); :}
 			|
-			(NoAddedActionPar) {: RESULT=new NoAddedActionPar(); :} /* epsilon */
+			(ActionParExpr) Expr:E1 {: RESULT=new ActionParExpr(E1); RESULT.setLine(E1left); :}
 			;
 Condition ::= (CondTermsList) Condition:C1 OR CondTerm:C2 {: RESULT=new CondTermsList(C1, C2); RESULT.setLine(C1left); :}
 			|

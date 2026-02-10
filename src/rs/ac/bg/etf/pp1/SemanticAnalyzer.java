@@ -40,7 +40,9 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	private List<String> abstractClasses = new ArrayList<>();
 	private String parentClassName = "";
 	private Struct currentDesignatorStruct = Tab.noType;
-	private Stack<Struct> helperForArray = new Stack<>(); 
+	private Stack<Struct> helperForArray = new Stack<>();
+	private Obj designatorMethod = null; 
+	private List<Struct> paramList = new ArrayList<>();
 	
 	public void report_error(String message, SyntaxNode info) {
 		errorDetected = true;
@@ -119,10 +121,10 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 		if(varObj == null || varObj == Tab.noObj){
 			if(currentClass == Tab.noType) {
 				varObj = Tab.insert(Obj.Var, v.getVarName(), new Struct(Struct.Array, currentType));
-				if(currentMethod != null) varObj.setLevel(2);
 			}
 			else{
-				varObj = Tab.insert(Obj.Fld, v.getVarName(), new Struct(Struct.Array, currentType));
+				if(currentMethod != null) varObj = Tab.insert(Obj.Var, v.getVarName(), new Struct(Struct.Array, currentType));
+				else varObj = Tab.insert(Obj.Fld, v.getVarName(), new Struct(Struct.Array, currentType));
 				varObj.setLevel(2);
 			}
 		}
@@ -136,10 +138,10 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 		if(varObj == null || varObj == Tab.noObj){
 			if(currentClass == Tab.noType) {
 				varObj = Tab.insert(Obj.Var, v.getVarName(), currentType);
-				if(currentMethod != null) varObj.setLevel(2);
 			}
 			else {
-				varObj = Tab.insert(Obj.Fld, v.getVarName(), currentType);
+				if(currentMethod != null) varObj = Tab.insert(Obj.Var, v.getVarName(), currentType);
+				else varObj = Tab.insert(Obj.Fld, v.getVarName(), currentType);
 				varObj.setLevel(2);
 			}
 		}
@@ -159,7 +161,6 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	    if(methodName.getI1().equalsIgnoreCase("main") && currentType != Tab.noType)
 	        report_error("Main metoda mora biti void!", methodName);
 	    currentMethod = Tab.insert(Obj.Meth, methodName.getI1(), currentType);
-	    if(currentClass != Tab.noType) currentMethod.setLevel(2);
 
 	    Tab.openScope();
 	    if(currentClass != Tab.noType) {
@@ -186,6 +187,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	        return;
 	    }
 	    varObj = Tab.insert(Obj.Var, v.getI2(), currentType);
+		currentMethod.setLevel(currentMethod.getLevel()+1);
 	    if(currentClass != Tab.noType) varObj.setLevel(2);
 	}
 	@Override
@@ -201,6 +203,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	        return;
 	    }
 	    varObj = Tab.insert(Obj.Var, v.getI2(), new Struct(Struct.Array, currentType));
+		currentMethod.setLevel(currentMethod.getLevel()+1);
 	    if(currentClass != Tab.noType) varObj.setLevel(2);
 	}
 	
@@ -402,6 +405,10 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 		d.struct = currentDesignatorStruct;
 	}
 	@Override
+	public void visit(DesignatorActionFactor d) {
+		d.struct = currentDesignatorStruct;
+	}
+	@Override
 	public void visit(ExprFactor e) {
 		e.struct = e.getExpr().struct;
 	}
@@ -514,6 +521,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	public void visit(DesignatorIdent d) {
 		Obj o = Tab.noObj;
 		if((o = Tab.currentScope.findSymbol(d.getI1())) != null) {
+			if(o.getKind() == Obj.Meth) designatorMethod = o;
 			currentDesignatorStruct = o.getType();
 			if(currentDesignatorStruct.getKind() == Struct.Enum) currentDesignatorStruct = Tab.intType;
 			if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
@@ -524,15 +532,17 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 			while(parent != Tab.noType) {
 				for(Obj obj: parent.getMembers()) {
 					if(obj.getName().equals(d.getI1())) {
-						currentDesignatorStruct = obj.getType();
+						if(obj.getKind() == Obj.Meth) designatorMethod = obj;
 						if(currentDesignatorStruct.getKind() == Struct.Enum) currentDesignatorStruct = Tab.intType;
 						if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
+						currentDesignatorStruct = obj.getType();
 						return;
 					}
 				}
 				parent = parent.getElemType();
 			}
 			if((o = Tab.find(d.getI1())) != Tab.noObj) {
+				if(o.getKind() == Obj.Meth) designatorMethod = o;
 				if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
 				currentDesignatorStruct = o.getType();
 				return;
@@ -540,6 +550,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 		}
 		else{
 			if((o = Tab.find(d.getI1())) != Tab.noObj) {
+				if(o.getKind() == Obj.Meth) designatorMethod = o;
 				currentDesignatorStruct = o.getType();
 				if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
 				return;
@@ -563,6 +574,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 			if(currentClass != Tab.noType) {
 				Obj o;
 				if((o = Tab.currentScope.getOuter().findSymbol(d.getI1())) != null) {
+					if(o.getKind() == Obj.Meth) designatorMethod = o;
 					currentDesignatorStruct = o.getType();
 					if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
 					return;
@@ -572,6 +584,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 			while(parent != Tab.noType) {
 				for(Obj obj: parent.getMembers()) {
 					if(obj.getName().equals(d.getI1())) {
+						if(obj.getKind() == Obj.Meth) designatorMethod = obj;
 						currentDesignatorStruct = obj.getType();
 						if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
 						return;
@@ -628,10 +641,6 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	    }
 	}
 	@Override
-	public void visit(DesignatorItem d) {
-		d.struct = d.getDesignator().struct;
-	}
-	@Override
 	public void visit(Designator d) {
 		d.struct = currentDesignatorStruct;
 	}
@@ -647,4 +656,89 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 			report_error("Operacija inkrement dozvoljena iskljucivo za tipove int i nizove!", dec);
 		}
 	}
+	@Override
+	public void visit(Action a) {
+		if(designatorMethod == null) {
+			report_error("Nije dozvoljeno pozivati nesto sto nije metode ili funckija!", a);
+		}
+	}
+	@Override
+	public void visit(DesignatorItem d) {
+		designatorMethod = null;
+	}
+	@Override
+	public void visit(CallWithNoParams n) {
+		if (designatorMethod == null) {
+		    report_error("Ovo nije poziv metode!", n);
+		    return;
+		}
+		int counter = 0;
+		for(Obj o: designatorMethod.getLocalSymbols()) counter++;
+		if(counter == designatorMethod.getLevel()) return;
+		report_error("Poziv metode ne odgovara potpisu!", n);
+	}
+	@Override
+	public void visit(ActionParExpr a) {
+		paramList.add(a.getExpr().struct);
+	}
+	@Override
+	public void visit(AddActionPar a) {
+		paramList.add(a.getExpr().struct);
+	}
+	@Override
+	public void visit(ActionParameters a) {
+		try {
+			int i = 0;
+			for(Obj o: designatorMethod.getLocalSymbols()) {
+				if(o.getName().equals("this"))continue;
+				if(i == designatorMethod.getLevel()) break;
+				if(!o.getType().assignableTo(paramList.get(i))){
+					report_error("Prosledjen pogresan tip parametra!", a);
+					paramList.clear();
+					return;
+				}
+				i++;
+			}
+		} catch(Exception e) {
+			report_error("Ne odgovara broj argumenata!", a);
+		}
+		finally {
+			paramList.clear();
+		}
+	}
+	
+	//Statement
+	@Override
+	public void visit(IfElseStmt s) {
+		if(!s.getCondition().struct.equals(boolType)) {
+			report_error("Uslov mora biti tipa bool!", s);
+		}
+	}
+	@Override
+	public void visit(IfStmt s) {
+		if(!s.getCondition().struct.equals(boolType)) {
+			report_error("Uslov mora biti tipa bool!", s);
+		}
+	}
+	@Override
+	public void visit(RetVoidStmt s) {
+		if(currentMethod == null) {
+			report_error("Return ne sme biti pozvan van metode ili funckije!", s);
+			return;
+		}
+		if(currentMethod.getType() != Tab.noType) {
+			report_error("Ocekuje se izraz! Metoda nije void!", s);
+		}
+	}
+	@Override
+	public void visit(RetStmt s) {
+		if(currentMethod == null) {
+			report_error("Return ne sme biti pozvan van metode ili funckije!", s);
+			return;
+		}
+		if(!currentMethod.getType().equals(s.getExpr().struct)) {
+			report_error("Izraz u return naredbi se ne poklapa sa ocekivanom povratnom vrednoscu!", s);
+		}
+	}
+	
 }

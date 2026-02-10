@@ -214,7 +214,9 @@ DesignatorType ::= (DesignatorAssignment) Assignop Expr
 			|
 			(Decrement) DEC
 			;
-Factor ::= (DesignatorFactor) Designator ActPar
+Factor ::= (DesignatorFactor) Designator
+			|
+			(DesignatorActionFactor) Designator LPAREN ActPars RPAREN
 			|
 			(NumFactor) NUMBER
 			|
@@ -227,19 +229,15 @@ Factor ::= (DesignatorFactor) Designator ActPar
 			(NewFactor) NEW Type
 			|
 			(ExprFactor) LPAREN Expr RPAREN
-			;
-ActPar ::= (ActionParameter)LPAREN ActPars RPAREN
-			|
-			(NoActPar) /* epsilon */
-			;	 	
+			; 	
 
-ActPars ::= (ActionParameters) Expr ActParItem
+ActPars ::= (ActionParameters) ActParItem
 			|
-			(NoActionPar) /* epsilon */
+			(CallWithNoParams) /* epsilon */
 			;
 ActParItem ::= (AddActionPar) ActParItem COMMA Expr
 			|
-			(NoAddedActionPar) /* epsilon */
+			(ActionParExpr) Expr
 			;
 Condition ::= (CondTermsList) Condition OR CondTerm
 			|
