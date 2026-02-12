@@ -25,6 +25,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 		boolObj.setLevel(-1);
 	}
 	
+	int nVars = 0;
 	private Struct currentType = null;
 	private boolean errorDetected = false;
 	Logger log = Logger.getLogger(getClass());
@@ -48,7 +49,8 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	private Stack<Integer> breakStack = new Stack<>();
 	private Stack<Integer> continueStack = new Stack<>(); 
 	private List<Integer> uniqueNumberInSwitch = new ArrayList<>();
-	private boolean negativeTerm;
+	private boolean negativeTerm = false;
+	private Obj currentDesignatorObj = Tab.noObj;
 	
 	public void report_error(String message, SyntaxNode info) {
 		errorDetected = true;
@@ -58,6 +60,9 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 			msg.append(" na liniji ").append(line);
 		}
 		log.error(msg.toString());
+	}
+	public boolean passed() {
+		return !errorDetected;
 	}
 	
 	public void report_info(String message, SyntaxNode info) {
@@ -122,8 +127,10 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	@Override
 	public void visit(ArrayDecl v) {
 		Obj varObj = null;
+		nVars++;
 		if(currentMethod == null && currentClass == Tab.noType) varObj = Tab.find(v.getVarName());
 		else varObj = Tab.currentScope().findSymbol(v.getVarName());
+		if(currentType.getKind()== Struct.Enum) currentType = Tab.intType;
 		if(varObj == null || varObj == Tab.noObj){
 			if(currentClass == Tab.noType) {
 				varObj = Tab.insert(Obj.Var, v.getVarName(), new Struct(Struct.Array, currentType));
@@ -139,8 +146,10 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	@Override
 	public void visit(VariableDecl v) {
 		Obj varObj = null;
+		nVars++;
 		if(currentMethod == null && currentClass == Tab.noType) varObj = Tab.find(v.getVarName());
 		else varObj = Tab.currentScope().findSymbol(v.getVarName());
+		if(currentType.getKind()== Struct.Enum) currentType = Tab.intType;
 		if(varObj == null || varObj == Tab.noObj){
 			if(currentClass == Tab.noType) {
 				varObj = Tab.insert(Obj.Var, v.getVarName(), currentType);
@@ -167,7 +176,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	    if(methodName.getI1().equalsIgnoreCase("main") && currentType != Tab.noType)
 	        report_error("Main metoda mora biti void!", methodName);
 	    currentMethod = Tab.insert(Obj.Meth, methodName.getI1(), currentType);
-
+	    methodName.obj = currentMethod;
 	    Tab.openScope();
 	    if(currentClass != Tab.noType) {
 	        Obj thisObj = Tab.insert(Obj.Var, "this", currentClass);
@@ -539,12 +548,18 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 		e.struct = e.getExpr().struct;
 	}
 	@Override
+	public void visit(DesignatorItem d) {
+		//d.getDesignatorObj().obj = currentDesignatorObj;
+	}
+	
+	@Override
 	public void visit(DesignatorIdent d) {
 		Obj o = Tab.noObj;
 		if((o = Tab.currentScope.findSymbol(d.getI1())) != null) {
 			if(o.getKind() == Obj.Meth) designatorMethod = o;
 			currentDesignatorStruct = o.getType();
-			if(currentDesignatorStruct.getKind() == Struct.Enum) currentDesignatorStruct = Tab.intType;
+			currentDesignatorObj = o;
+			d.obj = o;
 			if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
 			return;
 		}
@@ -554,9 +569,10 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 				for(Obj obj: parent.getMembers()) {
 					if(obj.getName().equals(d.getI1())) {
 						if(obj.getKind() == Obj.Meth) designatorMethod = obj;
-						if(currentDesignatorStruct.getKind() == Struct.Enum) currentDesignatorStruct = Tab.intType;
 						if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
 						currentDesignatorStruct = obj.getType();
+						currentDesignatorObj = obj;
+						d.obj = obj;
 						return;
 					}
 				}
@@ -566,6 +582,8 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 				if(o.getKind() == Obj.Meth) designatorMethod = o;
 				if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
 				currentDesignatorStruct = o.getType();
+				currentDesignatorObj = o;
+				d.obj = o;
 				return;
 			}
 		}
@@ -573,6 +591,8 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 			if((o = Tab.find(d.getI1())) != Tab.noObj) {
 				if(o.getKind() == Obj.Meth) designatorMethod = o;
 				currentDesignatorStruct = o.getType();
+				currentDesignatorObj = o;
+				d.obj = o;
 				if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
 				return;
 			}
@@ -581,7 +601,12 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	}
 	@Override
 	public void visit(DesList d) {
-		d.struct = d.getDesItem().struct;
+		//d.getDesignator().obj = currentDesignatorObj;
+	}
+	@Override
+	public void visit(DesignatorObj d) {
+		d.obj = currentDesignatorObj;
+		d.getDesignator().obj = currentDesignatorObj;
 	}
 	@Override
 	public void visit(DesIdentItem d) {
@@ -597,6 +622,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 				if((o = Tab.currentScope.getOuter().findSymbol(d.getI1())) != null) {
 					if(o.getKind() == Obj.Meth) designatorMethod = o;
 					currentDesignatorStruct = o.getType();
+					currentDesignatorObj = o;
 					if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
 					return;
 				}
@@ -606,6 +632,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 				for(Obj obj: parent.getMembers()) {
 					if(obj.getName().equals(d.getI1())) {
 						if(obj.getKind() == Obj.Meth) designatorMethod = obj;
+						currentDesignatorObj = obj;
 						currentDesignatorStruct = obj.getType();
 						if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
 						return;
@@ -618,6 +645,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 		else {
 			for(Obj o: currentDesignatorStruct.getMembers()) {
 				if(o.getName().equals(d.getI1())) {
+					currentDesignatorObj = o;
 					currentDesignatorStruct = Tab.intType;
 					return;
 				}
@@ -663,7 +691,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	}
 	@Override
 	public void visit(Designator d) {
-		d.struct = currentDesignatorStruct;
+		d.obj = currentDesignatorObj;
 	}
 	@Override
 	public void visit(Increment inc) {
@@ -682,10 +710,6 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 		if(designatorMethod == null) {
 			report_error("Nije dozvoljeno pozivati nesto sto nije metode ili funckija!", a);
 		}
-	}
-	@Override
-	public void visit(DesignatorItem d) {
-		designatorMethod = null;
 	}
 	@Override
 	public void visit(CallWithNoParams n) {
@@ -794,9 +818,9 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	}
 	@Override
 	public void visit(PrintStmt print) {
-		Struct allowed = currentDesignatorStruct;
+		Struct allowed = print.getExpr().struct;
 		if(!allowed.equals(Tab.intType) && !allowed.equals(Tab.charType) && !allowed.equals(boolType)) {
-			report_error("Moguce iskljucivo citati podatke koji su tipa int, bool, char!", print);
+			report_error("Moguce iskljucivo ispisati podatke koji su tipa int, bool, char!", print);
 		}
 	}
 	@Override

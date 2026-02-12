@@ -1,70 +1,68 @@
 // generated with ast extension for cup
 // version 0.8
-// 10/1/2026 18:52:15
+// 11/1/2026 19:19:45
 
 
 package rs.ac.bg.etf.pp1.ast;
 
 public abstract class VisitorAdaptor implements Visitor { 
 
-    public void visit(RelExpr RelExpr) { }
-    public void visit(ConstDefinition ConstDefinition) { }
-    public void visit(Factor Factor) { }
-    public void visit(Statement Statement) { }
-    public void visit(MatchedList MatchedList) { }
-    public void visit(MethodDecl MethodDecl) { }
-    public void visit(FormArg FormArg) { }
-    public void visit(ConditionList ConditionList) { }
-    public void visit(AbstractMethodDecl AbstractMethodDecl) { }
-    public void visit(IdentDecl IdentDecl) { }
-    public void visit(Relop Relop) { }
     public void visit(EnumDecl EnumDecl) { }
-    public void visit(AsbtractClassMethodDecl AsbtractClassMethodDecl) { }
-    public void visit(CaseList CaseList) { }
-    public void visit(DesItem DesItem) { }
-    public void visit(Expr Expr) { }
-    public void visit(AbstractClassDecl AbstractClassDecl) { }
-    public void visit(VarDecl VarDecl) { }
-    public void visit(Unmatched Unmatched) { }
-    public void visit(ConstType ConstType) { }
-    public void visit(ClassMethod ClassMethod) { }
-    public void visit(AbstractMethodDeclList AbstractMethodDeclList) { }
-    public void visit(AbstractClassMethodItem AbstractClassMethodItem) { }
-    public void visit(FormParsList FormParsList) { }
-    public void visit(EnumItem EnumItem) { }
-    public void visit(Condition Condition) { }
     public void visit(Mulop Mulop) { }
-    public void visit(DesignatorStatement DesignatorStatement) { }
-    public void visit(ActParItem ActParItem) { }
-    public void visit(AbstractClassMethodList AbstractClassMethodList) { }
-    public void visit(Addop Addop) { }
-    public void visit(StatementList StatementList) { }
-    public void visit(CaseListItem CaseListItem) { }
+    public void visit(MethodDecl MethodDecl) { }
+    public void visit(Relop Relop) { }
+    public void visit(TermList TermList) { }
     public void visit(Assignop Assignop) { }
-    public void visit(ConstDecl ConstDecl) { }
-    public void visit(VarItem VarItem) { }
-    public void visit(PrintNum PrintNum) { }
-    public void visit(Unary Unary) { }
-    public void visit(FormArgItem FormArgItem) { }
-    public void visit(IdentDeclList IdentDeclList) { }
+    public void visit(ConditionList ConditionList) { }
+    public void visit(MethodType MethodType) { }
     public void visit(CondTermList CondTermList) { }
-    public void visit(ActPar ActPar) { }
+    public void visit(CondFactRel CondFactRel) { }
+    public void visit(Unary Unary) { }
+    public void visit(ConstDefinition ConstDefinition) { }
+    public void visit(FormArg FormArg) { }
+    public void visit(MatchedList MatchedList) { }
+    public void visit(DesItem DesItem) { }
+    public void visit(StatementList StatementList) { }
+    public void visit(ActParItem ActParItem) { }
+    public void visit(Addop Addop) { }
+    public void visit(DesignatorType DesignatorType) { }
+    public void visit(Factor Factor) { }
     public void visit(CondTerm CondTerm) { }
     public void visit(VarList VarList) { }
-    public void visit(ClassDecl ClassDecl) { }
-    public void visit(MethodDeclList MethodDeclList) { }
-    public void visit(FactorTerm FactorTerm) { }
-    public void visit(DesignatorType DesignatorType) { }
-    public void visit(MethodType MethodType) { }
-    public void visit(TermList TermList) { }
-    public void visit(CondFactRel CondFactRel) { }
-    public void visit(ActPars ActPars) { }
+    public void visit(AbstractMethodDecl AbstractMethodDecl) { }
     public void visit(Designator Designator) { }
-    public void visit(Matched Matched) { }
-    public void visit(VarDeclList VarDeclList) { }
+    public void visit(FactorTerm FactorTerm) { }
     public void visit(Term Term) { }
-    public void visit(AbstractMethodName AbstractMethodName) { }
+    public void visit(FormParsList FormParsList) { }
+    public void visit(Condition Condition) { }
+    public void visit(RelExpr RelExpr) { }
+    public void visit(VarItem VarItem) { }
+    public void visit(CaseList CaseList) { }
+    public void visit(AbstractClassMethodList AbstractClassMethodList) { }
+    public void visit(CaseListItem CaseListItem) { }
+    public void visit(AbstractClassMethodItem AbstractClassMethodItem) { }
+    public void visit(EnumItem EnumItem) { }
+    public void visit(VarDeclList VarDeclList) { }
+    public void visit(Expr Expr) { }
+    public void visit(AbstractMethodDeclList AbstractMethodDeclList) { }
+    public void visit(ClassMethod ClassMethod) { }
+    public void visit(ActPars ActPars) { }
     public void visit(ClassExtension ClassExtension) { }
+    public void visit(DesignatorStatement DesignatorStatement) { }
+    public void visit(AbstractClassDecl AbstractClassDecl) { }
+    public void visit(AsbtractClassMethodDecl AsbtractClassMethodDecl) { }
+    public void visit(AbstractMethodName AbstractMethodName) { }
+    public void visit(Statement Statement) { }
+    public void visit(IdentDeclList IdentDeclList) { }
+    public void visit(VarDecl VarDecl) { }
+    public void visit(ClassDecl ClassDecl) { }
+    public void visit(ConstDecl ConstDecl) { }
+    public void visit(PrintNum PrintNum) { }
+    public void visit(MethodDeclList MethodDeclList) { }
+    public void visit(ActPar ActPar) { }
+    public void visit(FormArgItem FormArgItem) { }
+    public void visit(ConstType ConstType) { }
+    public void visit(IdentDecl IdentDecl) { }
     public void visit(TermSign TermSign) { }
     public void visit(Mod Mod) { visit(); }
     public void visit(Div Div) { visit(); }
@@ -87,6 +85,7 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(DesIdentItem DesIdentItem) { visit(); }
     public void visit(DesignatorIdent DesignatorIdent) { visit(); }
     public void visit(DesList DesList) { visit(); }
+    public void visit(DesignatorObj DesignatorObj) { visit(); }
     public void visit(TermItem TermItem) { visit(); }
     public void visit(TermListItem TermListItem) { visit(); }
     public void visit(RelExpCondition RelExpCondition) { visit(); }

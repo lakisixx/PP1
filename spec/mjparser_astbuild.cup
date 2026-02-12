@@ -67,8 +67,6 @@ nonterminal FormParsList FormParsList;
 nonterminal FormArg FormArg;
 nonterminal StatementList StatementList;
 nonterminal Statement Statement;
-nonterminal Matched Matched;
-nonterminal Unmatched Unmatched;
 nonterminal SwitchStart SwitchStart;
 nonterminal ForStart ForStart;
 nonterminal DesignatorType DesignatorType;
@@ -95,12 +93,12 @@ nonterminal EnumName EnumName;
 nonterminal Unary Unary;
 nonterminal ProgName ProgName;
 nonterminal Program Program;
-nonterminal MethodName MethodName;
 nonterminal FormArgItem FormArgItem;
 nonterminal AbstractMethodName AbstractMethodName;
 nonterminal AbstractClassName AbstractClassName;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Type,Factor,SimpleExpr, Term, TermList, FactorTerm, RelExpr, Condition, CondTerm;
-nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, Designator, DesItem, DesignatorStatement;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, DesItem, DesignatorStatement;
+nonterminal rs.etf.pp1.symboltable.concepts.Obj MethodName, Designator, DesignatorObj;
 
 precedence left ELSE;
 precedence left IF;
@@ -252,7 +250,7 @@ PrintNum ::= (PrintNumConst) COMMA NUMBER:N1 {: RESULT=new PrintNumConst(N1); RE
 			|
 			(NoNumPrint) {: RESULT=new NoNumPrint(); :} /* epsilon */
 			;
-DesignatorStatement ::= (DesignatorItem) Designator:D1 DesignatorType:D2 {: RESULT=new DesignatorItem(D1, D2); RESULT.setLine(D1left); :}
+DesignatorStatement ::= (DesignatorItem) DesignatorObj:D1 DesignatorType:D2 {: RESULT=new DesignatorItem(D1, D2); RESULT.setLine(D1left); :}
 					|
 					(EmptyDesStmt) {: RESULT=new EmptyDesStmt(); :} /* epsilon */
 					;
@@ -264,7 +262,7 @@ DesignatorType ::= (DesignatorAssignment) Assignop:A1 Expr:E2 {: RESULT=new Desi
 			|
 			(Decrement) DEC {: RESULT=new Decrement(); :}
 			;
-Factor ::= (DesignatorFactor) Designator:D1 {: RESULT=new DesignatorFactor(D1); RESULT.setLine(D1left); :}
+Factor ::= (DesignatorFactor) DesignatorObj:D1 {: RESULT=new DesignatorFactor(D1); RESULT.setLine(D1left); :}
 			|
 			(DesignatorActionFactor) Designator:D1 LPAREN ActPars:A2 RPAREN {: RESULT=new DesignatorActionFactor(D1, A2); RESULT.setLine(D1left); :}
 			|
@@ -315,6 +313,8 @@ TermList ::= (TermListItem) TermList:T1 Addop:A2 Term:T3 {: RESULT=new TermListI
 			|
 			(TermItem) Term:T1 {: RESULT=new TermItem(T1); RESULT.setLine(T1left); :}
 			;
+			
+DesignatorObj ::= (DesignatorObj) Designator:D1 {: RESULT=new DesignatorObj(D1); RESULT.setLine(D1left); :};
 Designator ::= (DesList) Designator:D1 DesItem:D2 {: RESULT=new DesList(D1, D2); RESULT.setLine(D1left); :}
 			|
 			(DesignatorIdent) IDENT:I1 {: RESULT=new DesignatorIdent(I1); RESULT.setLine(I1left); :}

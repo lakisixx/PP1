@@ -45,14 +45,15 @@ nonterminal IdentDeclList, MethodDeclList, IdentDecl, VarDecl, ConstDecl, EnumDe
 nonterminal ClassDecl, AbstractClassDecl, ConstType, ConstDeclList, EnumDeclList, EnumItem;
 nonterminal ClassExtension, VarList, MethodDecl, MethodType, ClassMethod, AbstractClassMethodList;
 nonterminal AbstractClassMethodItem, AbstractMethodDeclList, AbstractMethodDecl, FormParsList, FormArg;
-nonterminal StatementList, Statement, Matched, Unmatched, SwitchStart, ForStart;
+nonterminal StatementList, Statement, SwitchStart, ForStart;
 nonterminal DesignatorType, ActPars, ActParItem, PrintNum;
 nonterminal VarDeclList, VarItem, ConditionList, CondTermList, CondFactRel;
 nonterminal CaseList, MatchedList, CaseListItem, ActPar, TermSign, AsbtractClassMethodDecl;
 nonterminal Assignop, Relop, Addop, Mulop, ClassName, EnumName, Unary;
-nonterminal ProgName, Program, MethodName, FormArgItem, AbstractMethodName, AbstractClassName;
+nonterminal ProgName, Program, FormArgItem, AbstractMethodName, AbstractClassName;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Type,Factor,SimpleExpr, Term, TermList, FactorTerm, RelExpr, Condition, CondTerm;
-nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, Designator, DesItem, DesignatorStatement;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, DesItem, DesignatorStatement;
+nonterminal rs.etf.pp1.symboltable.concepts.Obj MethodName, Designator, DesignatorObj;
 
 precedence left ELSE;
 precedence left IF;
@@ -204,7 +205,7 @@ PrintNum ::= (PrintNumConst) COMMA NUMBER
 			|
 			(NoNumPrint) /* epsilon */
 			;
-DesignatorStatement ::= (DesignatorItem) Designator DesignatorType
+DesignatorStatement ::= (DesignatorItem) DesignatorObj DesignatorType
 					|
 					(EmptyDesStmt) /* epsilon */
 					;
@@ -216,7 +217,7 @@ DesignatorType ::= (DesignatorAssignment) Assignop Expr
 			|
 			(Decrement) DEC
 			;
-Factor ::= (DesignatorFactor) Designator
+Factor ::= (DesignatorFactor) DesignatorObj
 			|
 			(DesignatorActionFactor) Designator LPAREN ActPars RPAREN
 			|
@@ -267,6 +268,8 @@ TermList ::= (TermListItem) TermList Addop Term
 			|
 			(TermItem) Term
 			;
+			
+DesignatorObj ::= (DesignatorObj) Designator;
 Designator ::= (DesList) Designator DesItem
 			|
 			(DesignatorIdent) IDENT

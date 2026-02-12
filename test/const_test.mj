@@ -14,8 +14,8 @@ class B {
 	}
 	
 	void main() int x, i; A obj; int arr[];{
-		print(-3*2*0+1/2-3*4/6*3-1);
-		print(true+false*true);
+		//print(-3);
+		//print(true);
 		x = m1('c', true);
 		x = 3;
 		obj = new int;

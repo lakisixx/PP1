@@ -1,28 +1,28 @@
 // generated with ast extension for cup
 // version 0.8
-// 10/1/2026 18:52:14
+// 11/1/2026 19:19:45
 
 
 package rs.ac.bg.etf.pp1.ast;
 
 public class DesignatorItem extends DesignatorStatement {
 
-    private Designator Designator;
+    private DesignatorObj DesignatorObj;
     private DesignatorType DesignatorType;
 
-    public DesignatorItem (Designator Designator, DesignatorType DesignatorType) {
-        this.Designator=Designator;
-        if(Designator!=null) Designator.setParent(this);
+    public DesignatorItem (DesignatorObj DesignatorObj, DesignatorType DesignatorType) {
+        this.DesignatorObj=DesignatorObj;
+        if(DesignatorObj!=null) DesignatorObj.setParent(this);
         this.DesignatorType=DesignatorType;
         if(DesignatorType!=null) DesignatorType.setParent(this);
     }
 
-    public Designator getDesignator() {
-        return Designator;
+    public DesignatorObj getDesignatorObj() {
+        return DesignatorObj;
     }
 
-    public void setDesignator(Designator Designator) {
-        this.Designator=Designator;
+    public void setDesignatorObj(DesignatorObj DesignatorObj) {
+        this.DesignatorObj=DesignatorObj;
     }
 
     public DesignatorType getDesignatorType() {
@@ -38,18 +38,18 @@ public class DesignatorItem extends DesignatorStatement {
     }
 
     public void childrenAccept(Visitor visitor) {
-        if(Designator!=null) Designator.accept(visitor);
+        if(DesignatorObj!=null) DesignatorObj.accept(visitor);
         if(DesignatorType!=null) DesignatorType.accept(visitor);
     }
 
     public void traverseTopDown(Visitor visitor) {
         accept(visitor);
-        if(Designator!=null) Designator.traverseTopDown(visitor);
+        if(DesignatorObj!=null) DesignatorObj.traverseTopDown(visitor);
         if(DesignatorType!=null) DesignatorType.traverseTopDown(visitor);
     }
 
     public void traverseBottomUp(Visitor visitor) {
-        if(Designator!=null) Designator.traverseBottomUp(visitor);
+        if(DesignatorObj!=null) DesignatorObj.traverseBottomUp(visitor);
         if(DesignatorType!=null) DesignatorType.traverseBottomUp(visitor);
         accept(visitor);
     }
@@ -59,8 +59,8 @@ public class DesignatorItem extends DesignatorStatement {
         buffer.append(tab);
         buffer.append("DesignatorItem(\n");
 
-        if(Designator!=null)
-            buffer.append(Designator.toString("  "+tab));
+        if(DesignatorObj!=null)
+            buffer.append(DesignatorObj.toString("  "+tab));
         else
             buffer.append(tab+"  null");
         buffer.append("\n");

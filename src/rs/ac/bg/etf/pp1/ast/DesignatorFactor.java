@@ -1,25 +1,25 @@
 // generated with ast extension for cup
 // version 0.8
-// 10/1/2026 18:52:14
+// 11/1/2026 19:19:45
 
 
 package rs.ac.bg.etf.pp1.ast;
 
 public class DesignatorFactor extends Factor {
 
-    private Designator Designator;
+    private DesignatorObj DesignatorObj;
 
-    public DesignatorFactor (Designator Designator) {
-        this.Designator=Designator;
-        if(Designator!=null) Designator.setParent(this);
+    public DesignatorFactor (DesignatorObj DesignatorObj) {
+        this.DesignatorObj=DesignatorObj;
+        if(DesignatorObj!=null) DesignatorObj.setParent(this);
     }
 
-    public Designator getDesignator() {
-        return Designator;
+    public DesignatorObj getDesignatorObj() {
+        return DesignatorObj;
     }
 
-    public void setDesignator(Designator Designator) {
-        this.Designator=Designator;
+    public void setDesignatorObj(DesignatorObj DesignatorObj) {
+        this.DesignatorObj=DesignatorObj;
     }
 
     public void accept(Visitor visitor) {
@@ -27,16 +27,16 @@ public class DesignatorFactor extends Factor {
     }
 
     public void childrenAccept(Visitor visitor) {
-        if(Designator!=null) Designator.accept(visitor);
+        if(DesignatorObj!=null) DesignatorObj.accept(visitor);
     }
 
     public void traverseTopDown(Visitor visitor) {
         accept(visitor);
-        if(Designator!=null) Designator.traverseTopDown(visitor);
+        if(DesignatorObj!=null) DesignatorObj.traverseTopDown(visitor);
     }
 
     public void traverseBottomUp(Visitor visitor) {
-        if(Designator!=null) Designator.traverseBottomUp(visitor);
+        if(DesignatorObj!=null) DesignatorObj.traverseBottomUp(visitor);
         accept(visitor);
     }
 
@@ -45,8 +45,8 @@ public class DesignatorFactor extends Factor {
         buffer.append(tab);
         buffer.append("DesignatorFactor(\n");
 
-        if(Designator!=null)
-            buffer.append(Designator.toString("  "+tab));
+        if(DesignatorObj!=null)
+            buffer.append(DesignatorObj.toString("  "+tab));
         else
             buffer.append(tab+"  null");
         buffer.append("\n");
