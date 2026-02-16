@@ -68,8 +68,18 @@
 		</java>
 	</target>
 	
+	<target name="debugObj" depends = "disasm">
+		<java classname="rs.etf.pp1.mj.runtime.Run" input="${basedir}/test/inputs.txt">
+			<arg value="${basedir}/test/program.obj"/>
+			<arg value="-debug"/>
+			<classpath>
+				<pathelement location="lib/mj-runtime-1.1.jar"/>
+			</classpath>
+		</java>
+	</target>	
+	
 	<target name="runObj" depends = "disasm">
-		<java classname="rs.etf.pp1.mj.runtime.Run">
+		<java classname="rs.etf.pp1.mj.runtime.Run" input="${basedir}/test/inputs.txt">
 			<arg value="${basedir}/test/program.obj"/>
 			<classpath>
 				<pathelement location="lib/mj-runtime-1.1.jar"/>

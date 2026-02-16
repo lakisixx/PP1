@@ -1,28 +1,28 @@
 // generated with ast extension for cup
 // version 0.8
-// 11/1/2026 19:19:45
+// 16/1/2026 17:35:36
 
 
 package rs.ac.bg.etf.pp1.ast;
 
 public class DesignatorActionFactor extends Factor {
 
-    private Designator Designator;
+    private DesignatorObj DesignatorObj;
     private ActPars ActPars;
 
-    public DesignatorActionFactor (Designator Designator, ActPars ActPars) {
-        this.Designator=Designator;
-        if(Designator!=null) Designator.setParent(this);
+    public DesignatorActionFactor (DesignatorObj DesignatorObj, ActPars ActPars) {
+        this.DesignatorObj=DesignatorObj;
+        if(DesignatorObj!=null) DesignatorObj.setParent(this);
         this.ActPars=ActPars;
         if(ActPars!=null) ActPars.setParent(this);
     }
 
-    public Designator getDesignator() {
-        return Designator;
+    public DesignatorObj getDesignatorObj() {
+        return DesignatorObj;
     }
 
-    public void setDesignator(Designator Designator) {
-        this.Designator=Designator;
+    public void setDesignatorObj(DesignatorObj DesignatorObj) {
+        this.DesignatorObj=DesignatorObj;
     }
 
     public ActPars getActPars() {
@@ -38,18 +38,18 @@ public class DesignatorActionFactor extends Factor {
     }
 
     public void childrenAccept(Visitor visitor) {
-        if(Designator!=null) Designator.accept(visitor);
+        if(DesignatorObj!=null) DesignatorObj.accept(visitor);
         if(ActPars!=null) ActPars.accept(visitor);
     }
 
     public void traverseTopDown(Visitor visitor) {
         accept(visitor);
-        if(Designator!=null) Designator.traverseTopDown(visitor);
+        if(DesignatorObj!=null) DesignatorObj.traverseTopDown(visitor);
         if(ActPars!=null) ActPars.traverseTopDown(visitor);
     }
 
     public void traverseBottomUp(Visitor visitor) {
-        if(Designator!=null) Designator.traverseBottomUp(visitor);
+        if(DesignatorObj!=null) DesignatorObj.traverseBottomUp(visitor);
         if(ActPars!=null) ActPars.traverseBottomUp(visitor);
         accept(visitor);
     }
@@ -59,8 +59,8 @@ public class DesignatorActionFactor extends Factor {
         buffer.append(tab);
         buffer.append("DesignatorActionFactor(\n");
 
-        if(Designator!=null)
-            buffer.append(Designator.toString("  "+tab));
+        if(DesignatorObj!=null)
+            buffer.append(DesignatorObj.toString("  "+tab));
         else
             buffer.append(tab+"  null");
         buffer.append("\n");

@@ -1,14 +1,13 @@
 program MJ 
 
-int x; int y;
+const int pi = 3;
+
+int x, y[];
 {
-	int k() int c;{
-		c = 2;
-		return c+2;
-	}
-	void main() int p[];{
-		x = 3;
-		print(1);
-		print(x);
+	void main() int a,b,c[]; char carr[];{
+		
+		c = new int[2];
+		read(c[1]);
+		print(c[1], 5);
 	}
 }

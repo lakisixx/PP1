@@ -52,8 +52,8 @@ nonterminal CaseList, MatchedList, CaseListItem, ActPar, TermSign, AsbtractClass
 nonterminal Assignop, Relop, Addop, Mulop, ClassName, EnumName, Unary;
 nonterminal ProgName, Program, FormArgItem, AbstractMethodName, AbstractClassName;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Type,Factor,SimpleExpr, Term, TermList, FactorTerm, RelExpr, Condition, CondTerm;
-nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, DesItem, DesignatorStatement;
-nonterminal rs.etf.pp1.symboltable.concepts.Obj MethodName, Designator, DesignatorObj;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, DesignatorStatement;
+nonterminal rs.etf.pp1.symboltable.concepts.Obj MethodName, Designator, DesignatorObj, DesItem, DesArrayName;
 
 precedence left ELSE;
 precedence left IF;
@@ -205,21 +205,21 @@ PrintNum ::= (PrintNumConst) COMMA NUMBER
 			|
 			(NoNumPrint) /* epsilon */
 			;
-DesignatorStatement ::= (DesignatorItem) DesignatorObj DesignatorType
+DesignatorStatement ::= (DesignatorItem) DesignatorType
 					|
 					(EmptyDesStmt) /* epsilon */
 					;
-DesignatorType ::= (DesignatorAssignment) Assignop Expr
+DesignatorType ::= (DesignatorAssignment) DesignatorObj Assignop Expr
 			|
-			(Action) LPAREN ActPars RPAREN
+			(Action) DesignatorObj LPAREN ActPars RPAREN
 			|
-			(Increment) INC
+			(Increment) DesignatorObj INC
 			|
-			(Decrement) DEC
+			(Decrement) DesignatorObj DEC
 			;
 Factor ::= (DesignatorFactor) DesignatorObj
 			|
-			(DesignatorActionFactor) Designator LPAREN ActPars RPAREN
+			(DesignatorActionFactor) DesignatorObj LPAREN ActPars RPAREN
 			|
 			(NumFactor) NUMBER
 			|
@@ -254,7 +254,7 @@ RelExpr ::= (SimpleExprRelop)SimpleExpr Relop SimpleExpr
 			|
 			(SimpleExpression) SimpleExpr
 			;
-SimpleExpr ::= (SimpleExpr) Unary TermList;
+SimpleExpr ::= (SimpleExpr) TermList;
 Unary ::= (UnaryMinus) MINUS
 		|
 		(UnaryNo) /*epsilon */
@@ -266,20 +266,23 @@ Expr ::= (ExpressionSimple) Condition
 
 TermList ::= (TermListItem) TermList Addop Term
 			|
-			(TermItem) Term
+			(TermItem) Unary Term
 			;
 			
 DesignatorObj ::= (DesignatorObj) Designator;
 Designator ::= (DesList) Designator DesItem
 			|
 			(DesignatorIdent) IDENT
+			|
+			(DesignatorIdentArray) DesArrayName LBRACK Expr RBRACK
 			;
 DesItem ::= (DesIdentItem) POINT IDENT
 			|
-			(DesLengthItem) POINT LENGTH
+			(DesArrayItem) POINT DesArrayName LBRACK Expr RBRACK
 			|
-			(DesExprItem) LBRACK Expr RBRACK
+			(DesLengthItem) POINT LENGTH
 			;
+DesArrayName ::= (DesArrayName) IDENT;
 Term ::= (Terms) FactorTerm;
 FactorTerm ::= (AddFactorTerm) FactorTerm Mulop Factor
 			|

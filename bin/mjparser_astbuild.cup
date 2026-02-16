@@ -97,8 +97,8 @@ nonterminal FormArgItem FormArgItem;
 nonterminal AbstractMethodName AbstractMethodName;
 nonterminal AbstractClassName AbstractClassName;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Type,Factor,SimpleExpr, Term, TermList, FactorTerm, RelExpr, Condition, CondTerm;
-nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, DesItem, DesignatorStatement;
-nonterminal rs.etf.pp1.symboltable.concepts.Obj MethodName, Designator, DesignatorObj;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, DesignatorStatement;
+nonterminal rs.etf.pp1.symboltable.concepts.Obj MethodName, Designator, DesignatorObj, DesItem, DesArrayName;
 
 precedence left ELSE;
 precedence left IF;
@@ -250,21 +250,21 @@ PrintNum ::= (PrintNumConst) COMMA NUMBER:N1 {: RESULT=new PrintNumConst(N1); RE
 			|
 			(NoNumPrint) {: RESULT=new NoNumPrint(); :} /* epsilon */
 			;
-DesignatorStatement ::= (DesignatorItem) DesignatorObj:D1 DesignatorType:D2 {: RESULT=new DesignatorItem(D1, D2); RESULT.setLine(D1left); :}
+DesignatorStatement ::= (DesignatorItem) DesignatorType:D1 {: RESULT=new DesignatorItem(D1); RESULT.setLine(D1left); :}
 					|
 					(EmptyDesStmt) {: RESULT=new EmptyDesStmt(); :} /* epsilon */
 					;
-DesignatorType ::= (DesignatorAssignment) Assignop:A1 Expr:E2 {: RESULT=new DesignatorAssignment(A1, E2); RESULT.setLine(A1left); :}
+DesignatorType ::= (DesignatorAssignment) DesignatorObj:D1 Assignop:A2 Expr:E3 {: RESULT=new DesignatorAssignment(D1, A2, E3); RESULT.setLine(D1left); :}
 			|
-			(Action) LPAREN ActPars:A1 RPAREN {: RESULT=new Action(A1); RESULT.setLine(A1left); :}
+			(Action) DesignatorObj:D1 LPAREN ActPars:A2 RPAREN {: RESULT=new Action(D1, A2); RESULT.setLine(D1left); :}
 			|
-			(Increment) INC {: RESULT=new Increment(); :}
+			(Increment) DesignatorObj:D1 INC {: RESULT=new Increment(D1); RESULT.setLine(D1left); :}
 			|
-			(Decrement) DEC {: RESULT=new Decrement(); :}
+			(Decrement) DesignatorObj:D1 DEC {: RESULT=new Decrement(D1); RESULT.setLine(D1left); :}
 			;
 Factor ::= (DesignatorFactor) DesignatorObj:D1 {: RESULT=new DesignatorFactor(D1); RESULT.setLine(D1left); :}
 			|
-			(DesignatorActionFactor) Designator:D1 LPAREN ActPars:A2 RPAREN {: RESULT=new DesignatorActionFactor(D1, A2); RESULT.setLine(D1left); :}
+			(DesignatorActionFactor) DesignatorObj:D1 LPAREN ActPars:A2 RPAREN {: RESULT=new DesignatorActionFactor(D1, A2); RESULT.setLine(D1left); :}
 			|
 			(NumFactor) NUMBER:N1 {: RESULT=new NumFactor(N1); RESULT.setLine(N1left); :}
 			|
@@ -299,7 +299,7 @@ RelExpr ::= (SimpleExprRelop)SimpleExpr:S1 Relop:R2 SimpleExpr:S3 {: RESULT=new 
 			|
 			(SimpleExpression) SimpleExpr:S1 {: RESULT=new SimpleExpression(S1); RESULT.setLine(S1left); :}
 			;
-SimpleExpr ::= (SimpleExpr) Unary:U1 TermList:T2 {: RESULT=new SimpleExpr(U1, T2); RESULT.setLine(U1left); :};
+SimpleExpr ::= (SimpleExpr) TermList:T1 {: RESULT=new SimpleExpr(T1); RESULT.setLine(T1left); :};
 Unary ::= (UnaryMinus) MINUS {: RESULT=new UnaryMinus(); :}
 		|
 		(UnaryNo) {: RESULT=new UnaryNo(); :} /*epsilon */
@@ -311,20 +311,23 @@ Expr ::= (ExpressionSimple) Condition:C1 {: RESULT=new ExpressionSimple(C1); RES
 
 TermList ::= (TermListItem) TermList:T1 Addop:A2 Term:T3 {: RESULT=new TermListItem(T1, A2, T3); RESULT.setLine(T1left); :}
 			|
-			(TermItem) Term:T1 {: RESULT=new TermItem(T1); RESULT.setLine(T1left); :}
+			(TermItem) Unary:U1 Term:T2 {: RESULT=new TermItem(U1, T2); RESULT.setLine(U1left); :}
 			;
 			
 DesignatorObj ::= (DesignatorObj) Designator:D1 {: RESULT=new DesignatorObj(D1); RESULT.setLine(D1left); :};
 Designator ::= (DesList) Designator:D1 DesItem:D2 {: RESULT=new DesList(D1, D2); RESULT.setLine(D1left); :}
 			|
 			(DesignatorIdent) IDENT:I1 {: RESULT=new DesignatorIdent(I1); RESULT.setLine(I1left); :}
+			|
+			(DesignatorIdentArray) DesArrayName:D1 LBRACK Expr:E2 RBRACK {: RESULT=new DesignatorIdentArray(D1, E2); RESULT.setLine(D1left); :}
 			;
 DesItem ::= (DesIdentItem) POINT IDENT:I1 {: RESULT=new DesIdentItem(I1); RESULT.setLine(I1left); :}
 			|
-			(DesLengthItem) POINT LENGTH {: RESULT=new DesLengthItem(); :}
+			(DesArrayItem) POINT DesArrayName:D1 LBRACK Expr:E2 RBRACK {: RESULT=new DesArrayItem(D1, E2); RESULT.setLine(D1left); :}
 			|
-			(DesExprItem) LBRACK Expr:E1 RBRACK {: RESULT=new DesExprItem(E1); RESULT.setLine(E1left); :}
+			(DesLengthItem) POINT LENGTH {: RESULT=new DesLengthItem(); :}
 			;
+DesArrayName ::= (DesArrayName) IDENT:I1 {: RESULT=new DesArrayName(I1); RESULT.setLine(I1left); :};
 Term ::= (Terms) FactorTerm:F1 {: RESULT=new Terms(F1); RESULT.setLine(F1left); :};
 FactorTerm ::= (AddFactorTerm) FactorTerm:F1 Mulop:M2 Factor:F3 {: RESULT=new AddFactorTerm(F1, M2, F3); RESULT.setLine(F1left); :}
 			|

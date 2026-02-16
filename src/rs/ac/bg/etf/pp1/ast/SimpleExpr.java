@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 11/1/2026 19:19:45
+// 16/1/2026 17:35:36
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -11,22 +11,11 @@ public class SimpleExpr implements SyntaxNode {
     private int line;
     public rs.etf.pp1.symboltable.concepts.Struct struct = null;
 
-    private Unary Unary;
     private TermList TermList;
 
-    public SimpleExpr (Unary Unary, TermList TermList) {
-        this.Unary=Unary;
-        if(Unary!=null) Unary.setParent(this);
+    public SimpleExpr (TermList TermList) {
         this.TermList=TermList;
         if(TermList!=null) TermList.setParent(this);
-    }
-
-    public Unary getUnary() {
-        return Unary;
-    }
-
-    public void setUnary(Unary Unary) {
-        this.Unary=Unary;
     }
 
     public TermList getTermList() {
@@ -58,18 +47,15 @@ public class SimpleExpr implements SyntaxNode {
     }
 
     public void childrenAccept(Visitor visitor) {
-        if(Unary!=null) Unary.accept(visitor);
         if(TermList!=null) TermList.accept(visitor);
     }
 
     public void traverseTopDown(Visitor visitor) {
         accept(visitor);
-        if(Unary!=null) Unary.traverseTopDown(visitor);
         if(TermList!=null) TermList.traverseTopDown(visitor);
     }
 
     public void traverseBottomUp(Visitor visitor) {
-        if(Unary!=null) Unary.traverseBottomUp(visitor);
         if(TermList!=null) TermList.traverseBottomUp(visitor);
         accept(visitor);
     }
@@ -78,12 +64,6 @@ public class SimpleExpr implements SyntaxNode {
         StringBuffer buffer=new StringBuffer();
         buffer.append(tab);
         buffer.append("SimpleExpr(\n");
-
-        if(Unary!=null)
-            buffer.append(Unary.toString("  "+tab));
-        else
-            buffer.append(tab+"  null");
-        buffer.append("\n");
 
         if(TermList!=null)
             buffer.append(TermList.toString("  "+tab));

@@ -83,6 +83,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	@Override
 	public void visit(Program p) {
 		Tab.chainLocalSymbols(currentProg);
+		nVars = Tab.currentScope.getnVars();
 		Tab.closeScope();
 		if(mainMethod == null) {
 			report_error("Nije definisana main metoda!", p);
@@ -127,7 +128,6 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	@Override
 	public void visit(ArrayDecl v) {
 		Obj varObj = null;
-		nVars++;
 		if(currentMethod == null && currentClass == Tab.noType) varObj = Tab.find(v.getVarName());
 		else varObj = Tab.currentScope().findSymbol(v.getVarName());
 		if(currentType.getKind()== Struct.Enum) currentType = Tab.intType;
@@ -146,7 +146,6 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	@Override
 	public void visit(VariableDecl v) {
 		Obj varObj = null;
-		nVars++;
 		if(currentMethod == null && currentClass == Tab.noType) varObj = Tab.find(v.getVarName());
 		else varObj = Tab.currentScope().findSymbol(v.getVarName());
 		if(currentType.getKind()== Struct.Enum) currentType = Tab.intType;
@@ -279,6 +278,27 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	public void visit(ClassItemDecl classItem) {
 		Struct parentClass = currentClass.getElemType();
 		if(!abstractMethods.get(currentClassName).isEmpty()) report_error("Nisu implementirane sve apstraktne metode! Ozanciti klasu apstraktnom ili implementirati!", classItem);
+		if(parentClass !=Tab.noType) {
+			for(Obj o: parentClass.getMembers()) {
+				if(o.getKind() != Obj.Meth) continue;
+				for(Obj o1: currentClass.getMembers()) {
+					if(o1.getKind() != Obj.Meth) continue;
+					if(methodsHaveSameSignature(o1, o))
+						break;
+				}
+				Obj method = Tab.insert(Obj.Meth, o.getName(), o.getType());
+				method.setLevel(o.getLevel());
+				Tab.openScope();
+				for(Obj params: o.getLocalSymbols()) {
+					Struct m = params.getName().equals("this") ? currentClass : params.getType();
+					Obj x = Tab.insert(params.getKind(), params.getName(), m);
+					x.setLevel(params.getLevel());
+					x.setFpPos(params.getFpPos());
+				}
+				Tab.chainLocalSymbols(method);
+				Tab.closeScope();				
+			}
+		}
 		Tab.chainLocalSymbols(currentClass);
 		Tab.closeScope();
 		currentClass = Tab.noType;
@@ -326,6 +346,28 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	
 	@Override
 	public void visit(AbstractItemDecl abstractItem) {
+		Struct parentClass = currentClass.getElemType();
+		if(parentClass !=Tab.noType) {
+			for(Obj o: parentClass.getMembers()) {
+				if(o.getKind() != Obj.Meth) continue;
+				for(Obj o1: currentClass.getMembers()) {
+					if(o1.getKind() != Obj.Meth) continue;
+					if(methodsHaveSameSignature(o1, o))
+						break;
+				}
+				Obj method = Tab.insert(Obj.Meth, o.getName(), o.getType());
+				method.setLevel(o.getLevel());
+				Tab.openScope();
+				for(Obj params: o.getLocalSymbols()) {
+					Struct m = params.getName().equals("this") ? currentClass : params.getType();
+					Obj x = Tab.insert(params.getKind(), params.getName(), m);
+					x.setLevel(params.getLevel());
+					x.setFpPos(params.getFpPos());
+				}
+				Tab.chainLocalSymbols(method);
+				Tab.closeScope();				
+			}
+		}
 		Tab.chainLocalSymbols(currentClass);
 		Tab.closeScope();
 		currentClass = Tab.noType;
@@ -397,6 +439,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 		else {
 			currentType = typeObj.getType();
 			parentClassName = type.getTypeName();
+			type.struct = currentType;
 		}
 	}
 	
@@ -547,105 +590,83 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 		}
 		e.struct = e.getExpr().struct;
 	}
-	@Override
-	public void visit(DesignatorItem d) {
-		//d.getDesignatorObj().obj = currentDesignatorObj;
-	}
 	
 	@Override
 	public void visit(DesignatorIdent d) {
-		Obj o = Tab.noObj;
-		if((o = Tab.currentScope.findSymbol(d.getI1())) != null) {
-			if(o.getKind() == Obj.Meth) designatorMethod = o;
-			currentDesignatorStruct = o.getType();
-			currentDesignatorObj = o;
-			d.obj = o;
-			if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
-			return;
-		}
-		if(currentClass != Tab.noType) {
-			Struct parent = currentClass;
-			while(parent != Tab.noType) {
-				for(Obj obj: parent.getMembers()) {
-					if(obj.getName().equals(d.getI1())) {
-						if(obj.getKind() == Obj.Meth) designatorMethod = obj;
-						if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
-						currentDesignatorStruct = obj.getType();
-						currentDesignatorObj = obj;
-						d.obj = obj;
+		Obj dObj = Tab.find(d.getI1());
+		if(dObj == Tab.noObj) {
+			if(currentClass != Tab.noType) {
+				Struct parent = currentClass.getElemType();
+				for(Obj o: parent.getMembers()) {
+					if(o.getName().equals(d.getI1())) {
+						d.obj = o;
+						currentDesignatorStruct = o.getType();
+						if(o.getKind() == Obj.Meth) designatorMethod = o;
 						return;
 					}
 				}
-				parent = parent.getElemType();
 			}
-			if((o = Tab.find(d.getI1())) != Tab.noObj) {
-				if(o.getKind() == Obj.Meth) designatorMethod = o;
-				if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
-				currentDesignatorStruct = o.getType();
-				currentDesignatorObj = o;
-				d.obj = o;
-				return;
-			}
+			report_error("Promenljiva nije deklarisana pre koriscena!", d);
+			d.obj = Tab.noObj;
 		}
-		else{
-			if((o = Tab.find(d.getI1())) != Tab.noObj) {
-				if(o.getKind() == Obj.Meth) designatorMethod = o;
-				currentDesignatorStruct = o.getType();
-				currentDesignatorObj = o;
-				d.obj = o;
-				if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
-				return;
-			}
+		else {
+			d.obj = dObj;
+			if(dObj.getKind() == Obj.Meth) designatorMethod = dObj;
+			currentDesignatorStruct = dObj.getType();
 		}
-		report_error("Promenljiva nije deklarisana pre koriscena!", d);
-	}
-	@Override
-	public void visit(DesList d) {
-		//d.getDesignator().obj = currentDesignatorObj;
 	}
 	@Override
 	public void visit(DesignatorObj d) {
-		d.obj = currentDesignatorObj;
-		d.getDesignator().obj = currentDesignatorObj;
+		d.obj = d.getDesignator().obj;
+	}
+	@Override
+	public void visit(DesList l) {
+		if(l.getDesItem().obj == Tab.noObj) {
+			l.obj = l.getDesignator().obj;
+		}
+		else l.obj = l.getDesItem().obj;
 	}
 	@Override
 	public void visit(DesIdentItem d) {
-		if(currentDesignatorStruct.getKind() == Struct.Array) {
-			currentDesignatorStruct = currentDesignatorStruct.getElemType();
-		}
 		if(currentDesignatorStruct.getKind() != Struct.Class && currentDesignatorStruct.getKind() != Struct.Enum) {
 			report_error("Pokusavate da pristupite polju identifikatora koji nije tipa klase ili enuma!", d);
 		}
 		if(currentDesignatorStruct.getKind() == Struct.Class) {
-			if(currentClass != Tab.noType) {
-				Obj o;
-				if((o = Tab.currentScope.getOuter().findSymbol(d.getI1())) != null) {
-					if(o.getKind() == Obj.Meth) designatorMethod = o;
-					currentDesignatorStruct = o.getType();
-					currentDesignatorObj = o;
-					if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
-					return;
-				}
-			}
-			Struct parent = currentDesignatorStruct;
-			while(parent != Tab.noType) {
-				for(Obj obj: parent.getMembers()) {
-					if(obj.getName().equals(d.getI1())) {
-						if(obj.getKind() == Obj.Meth) designatorMethod = obj;
-						currentDesignatorObj = obj;
-						currentDesignatorStruct = obj.getType();
-						if(currentDesignatorStruct.getKind() == Struct.Array) helperForArray.push(currentDesignatorStruct);
+			if(currentClass == Tab.noType) {
+				for(Obj o: currentDesignatorStruct.getMembers()) {
+					if(o.getName().equals(d.getI1())) {
+						currentDesignatorStruct = o.getType();
+						if(o.getKind() == Obj.Meth) designatorMethod = o;
+						d.obj = o;
 						return;
 					}
 				}
-				parent = parent.getElemType();
+				report_error("Klase nema identifikator sa datim imenom!", d);
 			}
-			report_error("Klase nema identifikator sa datim imenom!", d);
+			else {
+				Obj sym = Tab.currentScope.getOuter().findSymbol(d.getI1());
+				if(sym == Tab.noObj) {
+					Struct parent = currentClass.getElemType();
+					for(Obj o: parent.getMembers()) {
+						if(o.getName().equals(d.getI1())) {
+							d.obj = o;
+							currentDesignatorStruct = o.getType();
+							if(o.getKind() == Obj.Meth) designatorMethod = o;
+							return;
+						}
+					}
+					report_error("Klase nema identifikator sa datim imenom!", d);
+				}
+				else {
+					currentDesignatorStruct = sym.getType();
+					d.obj = sym;
+				}
+			}
 		}
 		else {
 			for(Obj o: currentDesignatorStruct.getMembers()) {
 				if(o.getName().equals(d.getI1())) {
-					currentDesignatorObj = o;
+					d.obj = o;
 					currentDesignatorStruct = Tab.intType;
 					return;
 				}
@@ -658,22 +679,38 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 		if(currentDesignatorStruct.getKind() != Struct.Array) {
 			report_error("Polje length moguce samo pozvati za nizove!", d);
 		}
+		d.obj = Tab.noObj;
 		currentDesignatorStruct = Tab.intType;
 	}
 	@Override
-	public void visit(DesExprItem d) {
-	    if (helperForArray.isEmpty()) {
-	        report_error("Ocekivano je indeksiranje niza!", d);
-	        currentDesignatorStruct = Tab.noType;
-	        return;
+	public void visit(DesArrayName d) {
+	    Obj arrObj = Tab.find(d.getI1());
+	    if(arrObj == Tab.noObj) {
+	    	report_error("Promenljiva nije definisana!", d);
+	    	d.obj = Tab.noObj;
 	    }
-	    
-	    Struct arrayType = helperForArray.pop();
-	    if (d.getExpr().struct != Tab.intType) {
-	        report_error("Indeks niza mora biti tipa int!", d);
+	    else if(arrObj.getKind() != Obj.Var || arrObj.getType().getKind() != Struct.Array) {
+	    	report_error("Promenljiva nije niz!", d);
+	    	d.obj = Tab.noObj;
 	    }
-	    currentDesignatorStruct = arrayType.getElemType();
+	    else d.obj = arrObj;
 	}
+	@Override
+	public void visit(DesignatorIdentArray d) {
+		Obj arrObj = d.getDesArrayName().obj;
+		if(arrObj == Tab.noObj) {
+			d.obj = Tab.noObj;
+		}
+		else if(!d.getExpr().struct.equals(Tab.intType)) {
+			report_error("Indeksiranje iskljucivo moguce sa int!", d);
+			d.obj = Tab.noObj;
+		}
+		else {
+			currentDesignatorStruct = arrObj.getType().getElemType();
+			d.obj = new Obj(Obj.Elem, arrObj.getName()+"[$]", arrObj.getType().getElemType());
+		}
+	}
+	
 	@Override
 	public void visit(DesignatorAssignment d) {
 	    if(currentDesignatorStruct == null || d.getExpr().struct == null) {
@@ -710,6 +747,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 		if(designatorMethod == null) {
 			report_error("Nije dozvoljeno pozivati nesto sto nije metode ili funckija!", a);
 		}
+		designatorMethod = null;
 	}
 	@Override
 	public void visit(CallWithNoParams n) {
@@ -717,9 +755,16 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 		    report_error("Ovo nije poziv metode!", n);
 		    return;
 		}
-		int counter = 0;
-		for(Obj o: designatorMethod.getLocalSymbols()) counter++;
-		if(counter == designatorMethod.getLevel()) return;
+		if(designatorMethod.getLevel() == 1) {
+			for(Obj o: designatorMethod.getLocalSymbols()) {
+				if(o.getName().equals("this")) return;
+				else {
+					report_error("Poziv metode ne odgovara potpisu!", n);
+					return;
+				}
+			}
+		}
+		else if(designatorMethod.getLevel() == 0) return;
 		report_error("Poziv metode ne odgovara potpisu!", n);
 	}
 	@Override

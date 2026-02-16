@@ -4,22 +4,25 @@ import rs.ac.bg.etf.pp1.ast.*;
 import rs.etf.pp1.mj.runtime.Code;
 import rs.etf.pp1.symboltable.Tab;
 import rs.etf.pp1.symboltable.concepts.Obj;
+import rs.etf.pp1.symboltable.concepts.Struct;
 
 public class CodeGenerator extends VisitorAdaptor {
 	private int mainPc;
+	private boolean length = false;
 	
 	public int getMainPc() {
 		return mainPc;
 	}
 	
+	private Obj desObj = Tab.noObj;
+
+	
 	@Override
 	public void visit(PrintStmt printStmt) {
 		if(printStmt.getExpr().struct == Tab.intType) {
-			Code.loadConst(5);
 			Code.put(Code.print);
 		}
 		else {
-			Code.loadConst(1);
 			Code.put(Code.bprint);
 		}
 	}
@@ -32,20 +35,94 @@ public class CodeGenerator extends VisitorAdaptor {
 	}
 	
 	@Override
+	public void visit(CharFactor charF) {
+		Obj con = Tab.insert(Obj.Con, "$", charF.struct);
+		con.setLevel(0);
+		con.setAdr(charF.getC1());
+		Code.load(con);
+	}
+	@Override
+	public void visit(BoolFactor b) {
+		Obj con = Tab.insert(Obj.Con, "$", b.struct);
+		con.setLevel(0);
+		con.setAdr(b.getB1());
+		Code.load(con);
+	}
+	
+	@Override
 	public void visit(MethodName methodName) {
 		
 		if("main".equalsIgnoreCase(methodName.getI1())) {
 			mainPc = Code.pc;
 		}
 		methodName.obj.setAdr(Code.pc);
-		
-		int argumentCounter = methodName.obj.getLevel();
-		int varCounter = methodName.obj.getLocalSymbols().size()-argumentCounter;
-		
+				
 		Code.put(Code.enter);
-		Code.put(argumentCounter);
-		Code.put(argumentCounter+varCounter);
+		Code.put(methodName.obj.getLevel());
+		Code.put(methodName.obj.getLocalSymbols().size());
 		
+	}
+	
+	@Override
+	public void visit(DesArrayName d) {
+		Code.load(d.obj);
+	}
+	@Override
+	public void visit(DesignatorFactor designatorFactor) {
+		Code.load(designatorFactor.getDesignatorObj().obj);
+		if(length) {
+			length = false;
+			Code.put(Code.arraylength);
+		}
+	}
+	@Override
+	public void visit(DesLengthItem d) {
+		length = true;
+	}
+	@Override
+	public void visit(DesignatorAssignment a) {
+		Code.store(a.getDesignatorObj().obj);
+	}
+	@Override
+	public void visit(TermItem s) {
+		if(s.getUnary() instanceof UnaryMinus) {
+			Code.put(Code.neg);
+		}
+	}
+	@Override
+	public void visit(Action a) {
+		int offset = Code.pc - a.getDesignatorObj().obj.getAdr();
+		if(a.getDesignatorObj().obj.getName().equals("ord") || a.getDesignatorObj().obj.getName().equals("chr")) {
+			return;
+		}
+		Code.put(offset);
+		Code.put(Code.call);
+	}
+	
+	@Override
+	public void visit(DesignatorActionFactor d) {
+		
+	}
+	
+	@Override
+	public void visit(Increment inc) {
+		if(inc.getDesignatorObj().obj.getKind() == Obj.Elem) {
+			Code.put(Code.dup2);
+		}
+		Code.load(inc.getDesignatorObj().obj);
+		Code.loadConst(1);
+		Code.put(Code.add);
+		Code.store(inc.getDesignatorObj().obj);
+	}
+	@Override
+	public void visit(Decrement dec) {
+		if(dec.getDesignatorObj().obj.getKind() == Obj.Elem) {
+			Code.put(Code.dup2);
+		}
+		Code.load(dec.getDesignatorObj().obj);
+		Code.loadConst(1);
+		Code.put(Code.sub);
+		Code.store(dec.getDesignatorObj().obj);
 	}
 	
 	@Override
@@ -53,14 +130,66 @@ public class CodeGenerator extends VisitorAdaptor {
 		Code.put(Code.exit);
 		Code.put(Code.return_);
 	}
+	
 	@Override
-	public void visit(DesignatorObj d) {
-		if(d.getParent() instanceof DesignatorFactor) {
-			Code.load(d.obj);
+	public void visit(RetStmt ret) {
+		Code.put(Code.exit);
+		Code.put(Code.return_);
+	}
+	@Override
+	public void visit(RetVoidStmt ret) {
+		Code.put(Code.exit);
+		Code.put(Code.return_);
+	}
+	@Override
+	public void visit(TermListItem t) {
+		if(t.getAddop() instanceof Plus) {
+			Code.put(Code.add);
 		}
-		else if(d.getParent() instanceof DesignatorActionFactor) {
-			
+		else if(t.getAddop() instanceof Minus) {
+			Code.put(Code.sub);
 		}
-		else Code.store(d.obj);
+	}
+	@Override
+	public void visit(NewFactorArray n) {
+		Code.put(Code.newarray);
+		if(n.getType().struct == Tab.charType) {
+			Code.put(0);
+		}
+		else {
+			Code.put(1);
+		}
+	}
+	
+	@Override
+	public void visit(AddFactorTerm a) {
+		if(a.getMulop() instanceof Mul) {
+			Code.put(Code.mul);
+		}
+		else if(a.getMulop() instanceof Div) {
+			Code.put(Code.div);
+		}
+		else if(a.getMulop() instanceof Mod) {
+			Code.put(Code.rem);
+		}
+	}
+	
+	@Override
+	public void visit(ReadStmt s) {
+		if(s.getDesignator().obj.getType() == Tab.charType) {
+			Code.put(Code.bread);
+		}
+		else {
+			Code.put(Code.read);
+		}
+		Code.store(s.getDesignator().obj);
+	}
+	@Override
+	public void visit(PrintNumConst p) {
+		Code.loadConst(p.getN1());
+	}
+	@Override
+	public void visit(NoNumPrint p) {
+		Code.loadConst(2);
 	}
 }
