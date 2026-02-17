@@ -98,7 +98,7 @@ nonterminal AbstractMethodName AbstractMethodName;
 nonterminal AbstractClassName AbstractClassName;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Type,Factor,SimpleExpr, Term, TermList, FactorTerm, RelExpr, Condition, CondTerm;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, DesignatorStatement;
-nonterminal rs.etf.pp1.symboltable.concepts.Obj MethodName, Designator, DesignatorObj, DesItem, DesArrayName;
+nonterminal rs.etf.pp1.symboltable.concepts.Obj MethodName, Designator, DesignatorObj, DesItem, DesArrayName,DesIdentArrayName;
 
 precedence left ELSE;
 precedence left IF;
@@ -323,11 +323,12 @@ Designator ::= (DesList) Designator:D1 DesItem:D2 {: RESULT=new DesList(D1, D2);
 			;
 DesItem ::= (DesIdentItem) POINT IDENT:I1 {: RESULT=new DesIdentItem(I1); RESULT.setLine(I1left); :}
 			|
-			(DesArrayItem) POINT DesArrayName:D1 LBRACK Expr:E2 RBRACK {: RESULT=new DesArrayItem(D1, E2); RESULT.setLine(D1left); :}
+			(DesArrayItem) POINT DesIdentArrayName:D1 LBRACK Expr:E2 RBRACK {: RESULT=new DesArrayItem(D1, E2); RESULT.setLine(D1left); :}
 			|
 			(DesLengthItem) POINT LENGTH {: RESULT=new DesLengthItem(); :}
 			;
 DesArrayName ::= (DesArrayName) IDENT:I1 {: RESULT=new DesArrayName(I1); RESULT.setLine(I1left); :};
+DesIdentArrayName ::= (DesIdentArrayName) IDENT:I1 {: RESULT=new DesIdentArrayName(I1); RESULT.setLine(I1left); :};
 Term ::= (Terms) FactorTerm:F1 {: RESULT=new Terms(F1); RESULT.setLine(F1left); :};
 FactorTerm ::= (AddFactorTerm) FactorTerm:F1 Mulop:M2 Factor:F3 {: RESULT=new AddFactorTerm(F1, M2, F3); RESULT.setLine(F1left); :}
 			|

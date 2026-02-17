@@ -53,7 +53,7 @@ nonterminal Assignop, Relop, Addop, Mulop, ClassName, EnumName, Unary;
 nonterminal ProgName, Program, FormArgItem, AbstractMethodName, AbstractClassName;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Type,Factor,SimpleExpr, Term, TermList, FactorTerm, RelExpr, Condition, CondTerm;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, DesignatorStatement;
-nonterminal rs.etf.pp1.symboltable.concepts.Obj MethodName, Designator, DesignatorObj, DesItem, DesArrayName;
+nonterminal rs.etf.pp1.symboltable.concepts.Obj MethodName, Designator, DesignatorObj, DesItem, DesArrayName,DesIdentArrayName;
 
 precedence left ELSE;
 precedence left IF;
@@ -278,11 +278,12 @@ Designator ::= (DesList) Designator DesItem
 			;
 DesItem ::= (DesIdentItem) POINT IDENT
 			|
-			(DesArrayItem) POINT DesArrayName LBRACK Expr RBRACK
+			(DesArrayItem) POINT DesIdentArrayName LBRACK Expr RBRACK
 			|
 			(DesLengthItem) POINT LENGTH
 			;
 DesArrayName ::= (DesArrayName) IDENT;
+DesIdentArrayName ::= (DesIdentArrayName) IDENT;
 Term ::= (Terms) FactorTerm;
 FactorTerm ::= (AddFactorTerm) FactorTerm Mulop Factor
 			|

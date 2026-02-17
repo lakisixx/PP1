@@ -689,11 +689,42 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	    	report_error("Promenljiva nije definisana!", d);
 	    	d.obj = Tab.noObj;
 	    }
-	    else if(arrObj.getKind() != Obj.Var || arrObj.getType().getKind() != Struct.Array) {
+	    else if(arrObj.getKind() != Obj.Var && arrObj.getType().getKind() != Struct.Array) {
 	    	report_error("Promenljiva nije niz!", d);
 	    	d.obj = Tab.noObj;
 	    }
 	    else d.obj = arrObj;
+	}
+	@Override
+	public void visit(DesIdentArrayName d) {
+		Obj arrObj = Tab.noObj;
+		for(Obj o: currentDesignatorStruct.getMembers()) {
+			if(o.getName().equals(d.getI1())) arrObj = o;
+		}
+	    if(arrObj == Tab.noObj) {
+	    	report_error("Promenljiva nije definisana!", d);
+	    	d.obj = Tab.noObj;
+	    }
+	    else if(arrObj.getKind() != Obj.Var && arrObj.getType().getKind() != Struct.Array) {
+	    	report_error("Promenljiva nije niz!", d);
+	    	d.obj = Tab.noObj;
+	    }
+	    else d.obj = arrObj;
+	}
+	@Override
+	public void visit(DesArrayItem d) {
+		Obj arrObj = d.getDesIdentArrayName().obj;
+		if(arrObj == Tab.noObj) {
+			d.obj = Tab.noObj;
+		}
+		else if(!d.getExpr().struct.equals(Tab.intType)) {
+			report_error("Indeksiranje iskljucivo moguce sa int!", d);
+			d.obj = Tab.noObj;
+		}
+		else {
+			currentDesignatorStruct = arrObj.getType().getElemType();
+			d.obj = new Obj(Obj.Elem, arrObj.getName()+"[$]", arrObj.getType().getElemType());
+		}
 	}
 	@Override
 	public void visit(DesignatorIdentArray d) {

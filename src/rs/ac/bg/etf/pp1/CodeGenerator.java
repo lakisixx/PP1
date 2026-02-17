@@ -15,6 +15,7 @@ public class CodeGenerator extends VisitorAdaptor {
 	}
 	
 	private Obj desObj = Tab.noObj;
+	private static int fieldSize = 4;
 
 	
 	@Override
@@ -68,11 +69,21 @@ public class CodeGenerator extends VisitorAdaptor {
 		Code.load(d.obj);
 	}
 	@Override
+	public void visit(DesIdentArrayName d) {
+		Code.load(d.obj);
+	}
+	@Override
 	public void visit(DesignatorFactor designatorFactor) {
 		Code.load(designatorFactor.getDesignatorObj().obj);
 		if(length) {
 			length = false;
 			Code.put(Code.arraylength);
+		}
+	}
+	@Override
+	public void visit(DesignatorIdent d) {
+		if(!(d.getParent() instanceof DesignatorObj)) {
+			Code.load(d.obj);
 		}
 	}
 	@Override
@@ -84,30 +95,67 @@ public class CodeGenerator extends VisitorAdaptor {
 		Code.store(a.getDesignatorObj().obj);
 	}
 	@Override
+	public void visit(DesIdentItem d) {
+		DesList parent = (DesList) d.getParent();
+		if(parent.getParent() instanceof DesList) {
+			Code.load(d.obj);
+		}
+	}
+	@Override
+	public void visit(DesignatorIdentArray d) {
+		if(!(d.getParent() instanceof DesignatorObj)) {
+			Code.load(d.obj);
+		}
+	}
+	@Override
+	public void visit(DesArrayItem d) {
+		DesList parent = (DesList) d.getParent();
+		if(parent.getParent() instanceof DesList) {
+			Code.load(d.obj);
+		}
+	}
+	@Override
 	public void visit(TermItem s) {
 		if(s.getUnary() instanceof UnaryMinus) {
 			Code.put(Code.neg);
 		}
 	}
+	
 	@Override
 	public void visit(Action a) {
-		int offset = Code.pc - a.getDesignatorObj().obj.getAdr();
-		if(a.getDesignatorObj().obj.getName().equals("ord") || a.getDesignatorObj().obj.getName().equals("chr")) {
-			return;
+		if(a.getDesignatorObj().obj == Tab.ordObj || a.getDesignatorObj().obj == Tab.chrObj) {
+					
 		}
-		Code.put(offset);
-		Code.put(Code.call);
+		else{
+			int offset = a.getDesignatorObj().obj.getAdr()-Code.pc;
+			Code.put(Code.call);
+			Code.put2(offset);
+		}
+		if(a.getDesignatorObj().obj.getType() != Tab.noType) {
+			Code.put(Code.pop);
+		}
 	}
 	
 	@Override
-	public void visit(DesignatorActionFactor d) {
-		
+	public void visit(DesignatorActionFactor a) {
+		if(a.getDesignatorObj().obj == Tab.ordObj || a.getDesignatorObj().obj == Tab.chrObj) {
+			
+		}
+		else{
+			int offset = a.getDesignatorObj().obj.getAdr()-Code.pc;
+			Code.put(Code.call);
+			Code.put2(offset);
+		}
 	}
+	
 	
 	@Override
 	public void visit(Increment inc) {
 		if(inc.getDesignatorObj().obj.getKind() == Obj.Elem) {
 			Code.put(Code.dup2);
+		}
+		else if(inc.getDesignatorObj().obj.getKind() == Obj.Fld) {
+			Code.put(Code.dup);
 		}
 		Code.load(inc.getDesignatorObj().obj);
 		Code.loadConst(1);
@@ -118,6 +166,9 @@ public class CodeGenerator extends VisitorAdaptor {
 	public void visit(Decrement dec) {
 		if(dec.getDesignatorObj().obj.getKind() == Obj.Elem) {
 			Code.put(Code.dup2);
+		}
+		else if(dec.getDesignatorObj().obj.getKind() == Obj.Fld) {
+			Code.put(Code.dup);
 		}
 		Code.load(dec.getDesignatorObj().obj);
 		Code.loadConst(1);
@@ -159,6 +210,12 @@ public class CodeGenerator extends VisitorAdaptor {
 		else {
 			Code.put(1);
 		}
+	}
+	@Override
+	public void visit(NewFactor n) {
+		Code.put(Code.new_);
+		Struct s = n.getType().struct;
+		Code.put2(s.getNumberOfFields() * fieldSize);
 	}
 	
 	@Override

@@ -1,0 +1,25 @@
+program p
+
+class r1 { int x[]; int y;}
+class r2 { r1 obj[];}
+class r3 {r2 obj1[];}
+
+{
+	void main() r1 o1; r2 o2; r3 o3; r2 o3arr[];r3 om[];int i, j;{
+		om = new r3[1];
+		om[0] = new r3;
+		om[0].obj1 = new r2[1];
+		om[0].obj1[0] = new r2;
+		om[0].obj1[0].obj = new r1[1];
+		om[0].obj1[0].obj[0] = new r1;
+		om[0].obj1[0].obj[0].y = 6;
+		om[0].obj1[0].obj[0].y++;
+		print(eol);
+		om[0].obj1[0].obj[0].x = new int[1];
+		om[0].obj1[0].obj[0].x[0] = 7;
+		om[0].obj1[0].obj[0].x[0]++;
+		print(om[0].obj1[0].obj[0].x[0]);
+		print(eol);
+	}
+	
+}

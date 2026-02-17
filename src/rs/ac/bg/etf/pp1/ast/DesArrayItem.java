@@ -1,28 +1,28 @@
 // generated with ast extension for cup
 // version 0.8
-// 16/1/2026 17:35:36
+// 17/1/2026 10:11:26
 
 
 package rs.ac.bg.etf.pp1.ast;
 
 public class DesArrayItem extends DesItem {
 
-    private DesArrayName DesArrayName;
+    private DesIdentArrayName DesIdentArrayName;
     private Expr Expr;
 
-    public DesArrayItem (DesArrayName DesArrayName, Expr Expr) {
-        this.DesArrayName=DesArrayName;
-        if(DesArrayName!=null) DesArrayName.setParent(this);
+    public DesArrayItem (DesIdentArrayName DesIdentArrayName, Expr Expr) {
+        this.DesIdentArrayName=DesIdentArrayName;
+        if(DesIdentArrayName!=null) DesIdentArrayName.setParent(this);
         this.Expr=Expr;
         if(Expr!=null) Expr.setParent(this);
     }
 
-    public DesArrayName getDesArrayName() {
-        return DesArrayName;
+    public DesIdentArrayName getDesIdentArrayName() {
+        return DesIdentArrayName;
     }
 
-    public void setDesArrayName(DesArrayName DesArrayName) {
-        this.DesArrayName=DesArrayName;
+    public void setDesIdentArrayName(DesIdentArrayName DesIdentArrayName) {
+        this.DesIdentArrayName=DesIdentArrayName;
     }
 
     public Expr getExpr() {
@@ -38,18 +38,18 @@ public class DesArrayItem extends DesItem {
     }
 
     public void childrenAccept(Visitor visitor) {
-        if(DesArrayName!=null) DesArrayName.accept(visitor);
+        if(DesIdentArrayName!=null) DesIdentArrayName.accept(visitor);
         if(Expr!=null) Expr.accept(visitor);
     }
 
     public void traverseTopDown(Visitor visitor) {
         accept(visitor);
-        if(DesArrayName!=null) DesArrayName.traverseTopDown(visitor);
+        if(DesIdentArrayName!=null) DesIdentArrayName.traverseTopDown(visitor);
         if(Expr!=null) Expr.traverseTopDown(visitor);
     }
 
     public void traverseBottomUp(Visitor visitor) {
-        if(DesArrayName!=null) DesArrayName.traverseBottomUp(visitor);
+        if(DesIdentArrayName!=null) DesIdentArrayName.traverseBottomUp(visitor);
         if(Expr!=null) Expr.traverseBottomUp(visitor);
         accept(visitor);
     }
@@ -59,8 +59,8 @@ public class DesArrayItem extends DesItem {
         buffer.append(tab);
         buffer.append("DesArrayItem(\n");
 
-        if(DesArrayName!=null)
-            buffer.append(DesArrayName.toString("  "+tab));
+        if(DesIdentArrayName!=null)
+            buffer.append(DesIdentArrayName.toString("  "+tab));
         else
             buffer.append(tab+"  null");
         buffer.append("\n");

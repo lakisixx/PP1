@@ -1,0 +1,18 @@
+program p
+
+{
+	void ispis() {
+		print(1);
+	}
+	
+	int f(int x){
+		return x;
+	}
+	
+	void main(){
+		ispis();
+		print(2);
+		print(f(3));
+	}
+
+}
