@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 17/1/2026 10:11:26
+// 18/1/2026 14:29:30
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -9,6 +9,7 @@ public abstract class VisitorAdaptor implements Visitor {
 
     public void visit(RelExpr RelExpr) { }
     public void visit(ConstDefinition ConstDefinition) { }
+    public void visit(ElseStmt ElseStmt) { }
     public void visit(Factor Factor) { }
     public void visit(Statement Statement) { }
     public void visit(MatchedList MatchedList) { }
@@ -31,13 +32,13 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(AbstractClassMethodItem AbstractClassMethodItem) { }
     public void visit(FormParsList FormParsList) { }
     public void visit(EnumItem EnumItem) { }
-    public void visit(Condition Condition) { }
     public void visit(Mulop Mulop) { }
     public void visit(DesignatorStatement DesignatorStatement) { }
     public void visit(ActParItem ActParItem) { }
     public void visit(AbstractClassMethodList AbstractClassMethodList) { }
     public void visit(Addop Addop) { }
     public void visit(StatementList StatementList) { }
+    public void visit(ConditionFactors ConditionFactors) { }
     public void visit(CaseListItem CaseListItem) { }
     public void visit(Assignop Assignop) { }
     public void visit(ConstDecl ConstDecl) { }
@@ -48,11 +49,11 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(IdentDeclList IdentDeclList) { }
     public void visit(CondTermList CondTermList) { }
     public void visit(ActPar ActPar) { }
-    public void visit(CondTerm CondTerm) { }
     public void visit(VarList VarList) { }
     public void visit(ClassDecl ClassDecl) { }
-    public void visit(MethodDeclList MethodDeclList) { }
+    public void visit(TernaryStart TernaryStart) { }
     public void visit(FactorTerm FactorTerm) { }
+    public void visit(MethodDeclList MethodDeclList) { }
     public void visit(DesignatorType DesignatorType) { }
     public void visit(MethodType MethodType) { }
     public void visit(TermList TermList) { }
@@ -61,6 +62,7 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(Designator Designator) { }
     public void visit(VarDeclList VarDeclList) { }
     public void visit(Term Term) { }
+    public void visit(CondExp CondExp) { }
     public void visit(AbstractMethodName AbstractMethodName) { }
     public void visit(ClassExtension ClassExtension) { }
     public void visit(TermSign TermSign) { }
@@ -91,6 +93,8 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(DesignatorObj DesignatorObj) { visit(); }
     public void visit(TermItem TermItem) { visit(); }
     public void visit(TermListItem TermListItem) { visit(); }
+    public void visit(TernaryFalse TernaryFalse) { visit(); }
+    public void visit(TernaryTrue TernaryTrue) { visit(); }
     public void visit(RelExpCondition RelExpCondition) { visit(); }
     public void visit(ExpressionSimple ExpressionSimple) { visit(); }
     public void visit(UnaryNo UnaryNo) { visit(); }
@@ -100,8 +104,11 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(SimpleExprRelop SimpleExprRelop) { visit(); }
     public void visit(ConditionFact ConditionFact) { visit(); }
     public void visit(CondFactList CondFactList) { visit(); }
+    public void visit(CondTerm CondTerm) { visit(); }
     public void visit(ConditionTerm ConditionTerm) { visit(); }
     public void visit(CondTermsList CondTermsList) { visit(); }
+    public void visit(Dont Dont) { visit(); }
+    public void visit(Condition Condition) { visit(); }
     public void visit(ActionParExpr ActionParExpr) { visit(); }
     public void visit(AddActionPar AddActionPar) { visit(); }
     public void visit(CallWithNoParams CallWithNoParams) { visit(); }
@@ -127,6 +134,13 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(CaseItem CaseItem) { visit(); }
     public void visit(SwitchStart SwitchStart) { visit(); }
     public void visit(ForStart ForStart) { visit(); }
+    public void visit(IfStart IfStart) { visit(); }
+    public void visit(IfConditionEnd IfConditionEnd) { visit(); }
+    public void visit(Else Else) { visit(); }
+    public void visit(WithoutElse WithoutElse) { visit(); }
+    public void visit(WithElse WithElse) { visit(); }
+    public void visit(ForBody ForBody) { visit(); }
+    public void visit(ForDes ForDes) { visit(); }
     public void visit(BraceStmt BraceStmt) { visit(); }
     public void visit(ForStmt ForStmt) { visit(); }
     public void visit(SwitchStmt SwitchStmt) { visit(); }
@@ -137,7 +151,6 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(ContinueStmt ContinueStmt) { visit(); }
     public void visit(BreakStmt BreakStmt) { visit(); }
     public void visit(IfStmt IfStmt) { visit(); }
-    public void visit(IfElseStmt IfElseStmt) { visit(); }
     public void visit(DesignatorStmt DesignatorStmt) { visit(); }
     public void visit(NoStatement NoStatement) { visit(); }
     public void visit(StatementListItem StatementListItem) { visit(); }

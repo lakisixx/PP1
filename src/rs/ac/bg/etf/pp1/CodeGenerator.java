@@ -1,5 +1,7 @@
 package rs.ac.bg.etf.pp1;
 
+import java.util.Stack;
+
 import rs.ac.bg.etf.pp1.ast.*;
 import rs.etf.pp1.mj.runtime.Code;
 import rs.etf.pp1.symboltable.Tab;
@@ -57,7 +59,6 @@ public class CodeGenerator extends VisitorAdaptor {
 			mainPc = Code.pc;
 		}
 		methodName.obj.setAdr(Code.pc);
-				
 		Code.put(Code.enter);
 		Code.put(methodName.obj.getLevel());
 		Code.put(methodName.obj.getLocalSymbols().size());
@@ -74,10 +75,12 @@ public class CodeGenerator extends VisitorAdaptor {
 	}
 	@Override
 	public void visit(DesignatorFactor designatorFactor) {
-		Code.load(designatorFactor.getDesignatorObj().obj);
 		if(length) {
 			length = false;
 			Code.put(Code.arraylength);
+		}
+		else {
+			Code.load(designatorFactor.getDesignatorObj().obj);
 		}
 	}
 	@Override
@@ -124,7 +127,7 @@ public class CodeGenerator extends VisitorAdaptor {
 	@Override
 	public void visit(Action a) {
 		if(a.getDesignatorObj().obj == Tab.ordObj || a.getDesignatorObj().obj == Tab.chrObj) {
-					
+			
 		}
 		else{
 			int offset = a.getDesignatorObj().obj.getAdr()-Code.pc;
@@ -240,6 +243,7 @@ public class CodeGenerator extends VisitorAdaptor {
 			Code.put(Code.read);
 		}
 		Code.store(s.getDesignator().obj);
+		Code.put(Code.pop);
 	}
 	@Override
 	public void visit(PrintNumConst p) {
@@ -247,6 +251,119 @@ public class CodeGenerator extends VisitorAdaptor {
 	}
 	@Override
 	public void visit(NoNumPrint p) {
-		Code.loadConst(2);
+		Code.loadConst(3);
 	}
+	//Jumps If, else
+	
+	private Stack<Integer> skipAnd = new Stack<>();
+	private Stack<Integer> skipCondition = new Stack<>();
+	private Stack<Integer> skipThen = new Stack<>();
+	private Stack<Integer> skipElse = new Stack<>();
+	private boolean checkingCondition = false;
+	
+	private int returnRelop(Relop rop) {
+		if(rop instanceof Equals) return Code.eq;
+		if(rop instanceof NotEqual) return Code.ne;
+		if(rop instanceof Bigger) return Code.gt;
+		if(rop instanceof Less) return Code.lt;
+		if(rop instanceof BiggerOrEqual) return Code.ge;
+		if(rop instanceof LessOrEqual) return Code.le;
+		return 0;
+	}
+	@Override
+	public void visit(IfConditionEnd i) {
+		checkingCondition = false;
+	}
+	@Override
+	public void visit(WithoutElse e) {
+		Code.fixup(skipThen.pop());
+	}
+	@Override
+	public void visit(Else e) {
+		Code.putJump(0);
+		skipElse.push( Code.pc -2);
+		Code.fixup(skipThen.pop());
+	}
+	@Override
+	public void visit(WithElse e) {
+		Code.fixup(skipElse.pop());		
+	}
+	
+	@Override
+	public void visit(SimpleExpression s) {
+		if(!checkingCondition) return;
+		Code.loadConst(0);
+		Code.putFalseJump(Code.ne, 0);
+		skipAnd.push(Code.pc-2);
+	}
+	@Override
+	public void visit(SimpleExprRelop s) {
+		if(!checkingCondition) return;
+		int code = returnRelop(s.getRelop());
+		Code.putFalseJump(code, 0);
+		skipAnd.push(Code.pc-2);
+	}
+	@Override
+	public void visit(CondTerm ct) {
+		if(!checkingCondition) return;
+		Code.putJump(0);
+		skipCondition.push(Code.pc-2);
+		while(!skipAnd.empty()) {
+			Code.fixup(skipAnd.pop());
+		}
+	}
+	@Override
+	public void visit(Condition c) {
+		if(!checkingCondition) return;
+		Code.putJump(0);
+		skipThen.push(Code.pc-2);
+		while(!skipCondition.empty()) {
+			Code.fixup(skipCondition.pop());
+		}
+	}
+	@Override
+	public void visit(Dont d) {
+		Condition c = (Condition) d.getParent();
+		if(checkingCondition) return;
+		if(c.getParent() instanceof ExpressionSimple) {
+			checkingCondition = false;
+		}
+		else checkingCondition = true;
+		if(c.getParent() instanceof ForStmt) {
+			forConditionStack.push(Code.pc-2);
+		}
+		
+	}
+	@Override
+	public void visit(TernaryTrue t) {
+		checkingCondition = false;
+	}
+	@Override
+	public void visit(TernaryFalse t) {
+		Code.putJump(0);
+		skipElse.push( Code.pc -2);
+		Code.fixup(skipThen.pop());
+	}
+	@Override
+	public void visit(RelExpCondition r) {
+		Code.fixup(skipElse.pop());
+	}
+	
+	// For
+	private Stack<Integer> forConditionStack = new Stack<>();
+	private Stack<Integer> forLoopEndStack = new Stack<>();
+	private Stack<Integer> forDesignatorStack = new Stack<>();
+	
+	@Override
+	public void visit(ForDes f) {
+		checkingCondition = false;
+	}
+	
+	@Override
+	public void visit(ForStmt f) {
+		Code.putJump(forConditionStack.pop());
+		Code.fixup(skipThen.pop());
+	}
+
+	
 }

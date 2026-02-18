@@ -1,0 +1,19 @@
+INFO  17:10:52,403 - Compiling source fileC:\Users\Lazar\Desktop\MJCompiler\test\conditon_test.mj
+INFO  17:10:52,577 - #2 program
+INFO  17:10:52,577 - #49 p
+INFO  17:10:52,579 - #28 {
+INFO  17:10:52,585 - #9 void
+INFO  17:10:52,587 - #49 main
+INFO  17:10:52,589 - #26 (
+INFO  17:10:52,591 - #27 )
+INFO  17:10:52,594 - #49 bool
+INFO  17:10:52,596 - #49 b
+INFO  17:10:52,598 - #25 ,
+INFO  17:10:52,600 - #49 i
+INFO  17:10:52,601 - #24 ;
+INFO  17:10:52,601 - #49 int
+INFO  17:10:52,602 - #49 r
+INFO  17:10:52,603 - #28 {
+ERROR 17:10:52,603 - 
+Sintaksna greska na linij 4
+ERROR 17:10:52,604 - Fatalna greska, parsiranje se ne moze nastaviti na linij 4

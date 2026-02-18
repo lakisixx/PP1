@@ -1,17 +1,30 @@
 // generated with ast extension for cup
 // version 0.8
-// 17/1/2026 10:11:26
+// 18/1/2026 14:29:30
 
 
 package rs.ac.bg.etf.pp1.ast;
 
-public abstract class CondTerm implements SyntaxNode {
+public class CondTerm implements SyntaxNode {
 
     private SyntaxNode parent;
-
     private int line;
-
     public rs.etf.pp1.symboltable.concepts.Struct struct = null;
+
+    private ConditionFactors ConditionFactors;
+
+    public CondTerm (ConditionFactors ConditionFactors) {
+        this.ConditionFactors=ConditionFactors;
+        if(ConditionFactors!=null) ConditionFactors.setParent(this);
+    }
+
+    public ConditionFactors getConditionFactors() {
+        return ConditionFactors;
+    }
+
+    public void setConditionFactors(ConditionFactors ConditionFactors) {
+        this.ConditionFactors=ConditionFactors;
+    }
 
     public SyntaxNode getParent() {
         return parent;
@@ -29,11 +42,37 @@ public abstract class CondTerm implements SyntaxNode {
         this.line=line;
     }
 
-    public abstract void accept(Visitor visitor);
-    public abstract void childrenAccept(Visitor visitor);
-    public abstract void traverseTopDown(Visitor visitor);
-    public abstract void traverseBottomUp(Visitor visitor);
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
+    }
 
-    public String toString() { return toString(""); }
-    public abstract String toString(String tab);
+    public void childrenAccept(Visitor visitor) {
+        if(ConditionFactors!=null) ConditionFactors.accept(visitor);
+    }
+
+    public void traverseTopDown(Visitor visitor) {
+        accept(visitor);
+        if(ConditionFactors!=null) ConditionFactors.traverseTopDown(visitor);
+    }
+
+    public void traverseBottomUp(Visitor visitor) {
+        if(ConditionFactors!=null) ConditionFactors.traverseBottomUp(visitor);
+        accept(visitor);
+    }
+
+    public String toString(String tab) {
+        StringBuffer buffer=new StringBuffer();
+        buffer.append(tab);
+        buffer.append("CondTerm(\n");
+
+        if(ConditionFactors!=null)
+            buffer.append(ConditionFactors.toString("  "+tab));
+        else
+            buffer.append(tab+"  null");
+        buffer.append("\n");
+
+        buffer.append(tab);
+        buffer.append(") [CondTerm]");
+        return buffer.toString();
+    }
 }

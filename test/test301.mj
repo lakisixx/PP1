@@ -28,7 +28,7 @@ int a;
 		bodovi = bodovi * pet;
 		bodovi--;
 		print(bodovi); //9
-		ord('A');
+		print(eol);
 		
 		niz = new int[3];
 		niz[nula] = 2;
@@ -58,6 +58,12 @@ int a;
 		bodovi = -bodovi + (pet * a / 2 - nula) * bodovi - (3 % 2 + 3 * 2 - 7); 
 		print(bodovi); //bodovi
 		
+		read(bodovi);
+		bt = true;
+		
+		print(bt ? bodovi : bodovi + 10);
+		print(false ? bodovi + 20 : bodovi + 30);
+		print(bodovi > 10 ? '+' : '-');
 		
 	}
 }

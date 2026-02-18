@@ -1,28 +1,28 @@
 // generated with ast extension for cup
 // version 0.8
-// 17/1/2026 10:11:26
+// 18/1/2026 14:29:30
 
 
 package rs.ac.bg.etf.pp1.ast;
 
-public class CondFactList extends CondTerm {
+public class CondFactList extends ConditionFactors {
 
-    private CondTerm CondTerm;
+    private ConditionFactors ConditionFactors;
     private RelExpr RelExpr;
 
-    public CondFactList (CondTerm CondTerm, RelExpr RelExpr) {
-        this.CondTerm=CondTerm;
-        if(CondTerm!=null) CondTerm.setParent(this);
+    public CondFactList (ConditionFactors ConditionFactors, RelExpr RelExpr) {
+        this.ConditionFactors=ConditionFactors;
+        if(ConditionFactors!=null) ConditionFactors.setParent(this);
         this.RelExpr=RelExpr;
         if(RelExpr!=null) RelExpr.setParent(this);
     }
 
-    public CondTerm getCondTerm() {
-        return CondTerm;
+    public ConditionFactors getConditionFactors() {
+        return ConditionFactors;
     }
 
-    public void setCondTerm(CondTerm CondTerm) {
-        this.CondTerm=CondTerm;
+    public void setConditionFactors(ConditionFactors ConditionFactors) {
+        this.ConditionFactors=ConditionFactors;
     }
 
     public RelExpr getRelExpr() {
@@ -38,18 +38,18 @@ public class CondFactList extends CondTerm {
     }
 
     public void childrenAccept(Visitor visitor) {
-        if(CondTerm!=null) CondTerm.accept(visitor);
+        if(ConditionFactors!=null) ConditionFactors.accept(visitor);
         if(RelExpr!=null) RelExpr.accept(visitor);
     }
 
     public void traverseTopDown(Visitor visitor) {
         accept(visitor);
-        if(CondTerm!=null) CondTerm.traverseTopDown(visitor);
+        if(ConditionFactors!=null) ConditionFactors.traverseTopDown(visitor);
         if(RelExpr!=null) RelExpr.traverseTopDown(visitor);
     }
 
     public void traverseBottomUp(Visitor visitor) {
-        if(CondTerm!=null) CondTerm.traverseBottomUp(visitor);
+        if(ConditionFactors!=null) ConditionFactors.traverseBottomUp(visitor);
         if(RelExpr!=null) RelExpr.traverseBottomUp(visitor);
         accept(visitor);
     }
@@ -59,8 +59,8 @@ public class CondFactList extends CondTerm {
         buffer.append(tab);
         buffer.append("CondFactList(\n");
 
-        if(CondTerm!=null)
-            buffer.append(CondTerm.toString("  "+tab));
+        if(ConditionFactors!=null)
+            buffer.append(ConditionFactors.toString("  "+tab));
         else
             buffer.append(tab+"  null");
         buffer.append("\n");

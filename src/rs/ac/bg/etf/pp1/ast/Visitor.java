@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 17/1/2026 10:11:26
+// 18/1/2026 14:29:30
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -9,6 +9,7 @@ public interface Visitor {
 
     public void visit(RelExpr RelExpr);
     public void visit(ConstDefinition ConstDefinition);
+    public void visit(ElseStmt ElseStmt);
     public void visit(Factor Factor);
     public void visit(Statement Statement);
     public void visit(MatchedList MatchedList);
@@ -31,13 +32,13 @@ public interface Visitor {
     public void visit(AbstractClassMethodItem AbstractClassMethodItem);
     public void visit(FormParsList FormParsList);
     public void visit(EnumItem EnumItem);
-    public void visit(Condition Condition);
     public void visit(Mulop Mulop);
     public void visit(DesignatorStatement DesignatorStatement);
     public void visit(ActParItem ActParItem);
     public void visit(AbstractClassMethodList AbstractClassMethodList);
     public void visit(Addop Addop);
     public void visit(StatementList StatementList);
+    public void visit(ConditionFactors ConditionFactors);
     public void visit(CaseListItem CaseListItem);
     public void visit(Assignop Assignop);
     public void visit(ConstDecl ConstDecl);
@@ -48,11 +49,11 @@ public interface Visitor {
     public void visit(IdentDeclList IdentDeclList);
     public void visit(CondTermList CondTermList);
     public void visit(ActPar ActPar);
-    public void visit(CondTerm CondTerm);
     public void visit(VarList VarList);
     public void visit(ClassDecl ClassDecl);
-    public void visit(MethodDeclList MethodDeclList);
+    public void visit(TernaryStart TernaryStart);
     public void visit(FactorTerm FactorTerm);
+    public void visit(MethodDeclList MethodDeclList);
     public void visit(DesignatorType DesignatorType);
     public void visit(MethodType MethodType);
     public void visit(TermList TermList);
@@ -61,6 +62,7 @@ public interface Visitor {
     public void visit(Designator Designator);
     public void visit(VarDeclList VarDeclList);
     public void visit(Term Term);
+    public void visit(CondExp CondExp);
     public void visit(AbstractMethodName AbstractMethodName);
     public void visit(ClassExtension ClassExtension);
     public void visit(TermSign TermSign);
@@ -91,6 +93,8 @@ public interface Visitor {
     public void visit(DesignatorObj DesignatorObj);
     public void visit(TermItem TermItem);
     public void visit(TermListItem TermListItem);
+    public void visit(TernaryFalse TernaryFalse);
+    public void visit(TernaryTrue TernaryTrue);
     public void visit(RelExpCondition RelExpCondition);
     public void visit(ExpressionSimple ExpressionSimple);
     public void visit(UnaryNo UnaryNo);
@@ -100,8 +104,11 @@ public interface Visitor {
     public void visit(SimpleExprRelop SimpleExprRelop);
     public void visit(ConditionFact ConditionFact);
     public void visit(CondFactList CondFactList);
+    public void visit(CondTerm CondTerm);
     public void visit(ConditionTerm ConditionTerm);
     public void visit(CondTermsList CondTermsList);
+    public void visit(Dont Dont);
+    public void visit(Condition Condition);
     public void visit(ActionParExpr ActionParExpr);
     public void visit(AddActionPar AddActionPar);
     public void visit(CallWithNoParams CallWithNoParams);
@@ -127,6 +134,13 @@ public interface Visitor {
     public void visit(CaseItem CaseItem);
     public void visit(SwitchStart SwitchStart);
     public void visit(ForStart ForStart);
+    public void visit(IfStart IfStart);
+    public void visit(IfConditionEnd IfConditionEnd);
+    public void visit(Else Else);
+    public void visit(WithoutElse WithoutElse);
+    public void visit(WithElse WithElse);
+    public void visit(ForBody ForBody);
+    public void visit(ForDes ForDes);
     public void visit(BraceStmt BraceStmt);
     public void visit(ForStmt ForStmt);
     public void visit(SwitchStmt SwitchStmt);
@@ -137,7 +151,6 @@ public interface Visitor {
     public void visit(ContinueStmt ContinueStmt);
     public void visit(BreakStmt BreakStmt);
     public void visit(IfStmt IfStmt);
-    public void visit(IfElseStmt IfElseStmt);
     public void visit(DesignatorStmt DesignatorStmt);
     public void visit(NoStatement NoStatement);
     public void visit(StatementListItem StatementListItem);

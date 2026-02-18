@@ -45,14 +45,14 @@ nonterminal IdentDeclList, MethodDeclList, IdentDecl, VarDecl, ConstDecl, EnumDe
 nonterminal ClassDecl, AbstractClassDecl, ConstType, ConstDeclList, EnumDeclList, EnumItem;
 nonterminal ClassExtension, VarList, MethodDecl, MethodType, ClassMethod, AbstractClassMethodList;
 nonterminal AbstractClassMethodItem, AbstractMethodDeclList, AbstractMethodDecl, FormParsList, FormArg;
-nonterminal StatementList, Statement, SwitchStart, ForStart;
-nonterminal DesignatorType, ActPars, ActParItem, PrintNum;
-nonterminal VarDeclList, VarItem, ConditionList, CondTermList, CondFactRel;
+nonterminal StatementList, Statement, SwitchStart, ForStart, IfStart, IfConditionEnd;
+nonterminal DesignatorType, ActPars, ActParItem, PrintNum, ElseStmt, Else, TernaryStart, TernaryTrue, TernaryFalse;
+nonterminal VarDeclList, VarItem, ConditionList, CondTermList, CondFactRel, Dont;
 nonterminal CaseList, MatchedList, CaseListItem, ActPar, TermSign, AsbtractClassMethodDecl;
-nonterminal Assignop, Relop, Addop, Mulop, ClassName, EnumName, Unary;
+nonterminal Assignop, Relop, Addop, Mulop, ClassName, EnumName, Unary, ForDes, ForBody;
 nonterminal ProgName, Program, FormArgItem, AbstractMethodName, AbstractClassName;
-nonterminal rs.etf.pp1.symboltable.concepts.Struct Type,Factor,SimpleExpr, Term, TermList, FactorTerm, RelExpr, Condition, CondTerm;
-nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, DesignatorStatement;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Type,Factor,SimpleExpr, Term, TermList, FactorTerm, RelExpr, Condition, CondTerm, CondExp;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, DesignatorStatement, ConditionFactors;
 nonterminal rs.etf.pp1.symboltable.concepts.Obj MethodName, Designator, DesignatorObj, DesItem, DesArrayName,DesIdentArrayName;
 
 precedence left ELSE;
@@ -171,9 +171,7 @@ StatementList ::= (StatementListItem) StatementList Statement
 				;
 Statement ::=(DesignatorStmt) DesignatorStatement SEMI
 			|
-			(IfElseStmt) IF LPAREN Condition RPAREN Statement ELSE Statement
-			|
-			(IfStmt) IF LPAREN Condition RPAREN Statement
+			(IfStmt) IfStart LPAREN Condition IfConditionEnd Statement ElseStmt
 			|
 			(BreakStmt)	BREAK SEMI
 			|
@@ -189,10 +187,20 @@ Statement ::=(DesignatorStmt) DesignatorStatement SEMI
 			|
 			(SwitchStmt) SwitchStart LPAREN Expr RPAREN LBRACE CaseList RBRACE
 			|
-			(ForStmt) ForStart LPAREN DesignatorStatement SEMI Condition SEMI DesignatorStatement RPAREN Statement
+			(ForStmt) ForStart LPAREN DesignatorStatement SEMI Condition ForDes DesignatorStatement ForBody Statement
 			|
 			(BraceStmt) LBRACE StatementList RBRACE
 			;
+ForDes ::= (ForDes) SEMI;
+ForBody ::= (ForBody) RPAREN;
+ElseStmt ::= (WithElse) Else Statement
+			|
+			(WithoutElse) /*epsilon*/
+			;
+			
+Else ::= (Else) ELSE;
+IfConditionEnd ::= (IfConditionEnd) RPAREN;			
+IfStart ::= (IfStart) IF;
 ForStart ::= (ForStart) FOR;
 SwitchStart ::= (SwitchStart) SWITCH;		
 CaseList ::= (CaseItem) CaseList CaseListItem
@@ -242,11 +250,14 @@ ActParItem ::= (AddActionPar) ActParItem COMMA Expr
 			|
 			(ActionParExpr) Expr
 			;
-Condition ::= (CondTermsList) Condition OR CondTerm
+Condition ::= (Condition) Dont CondExp;
+Dont ::= (Dont) /*epsilon*/;
+CondExp ::= (CondTermsList) CondExp OR CondTerm
 			|
 			(ConditionTerm) CondTerm
 			;
-CondTerm ::= (CondFactList) CondTerm AND RelExpr
+CondTerm ::= (CondTerm) ConditionFactors;
+ConditionFactors ::= (CondFactList) ConditionFactors AND RelExpr
 			|
 			(ConditionFact) RelExpr
 			;
@@ -262,7 +273,10 @@ Unary ::= (UnaryMinus) MINUS
 
 Expr ::= (ExpressionSimple) Condition
 		|
-		(RelExpCondition) Condition QMARK Expr COLON Expr;
+		(RelExpCondition) Condition TernaryTrue Expr TernaryFalse Expr
+		;
+TernaryTrue ::= (TernaryTrue) QMARK;
+TernaryFalse ::= (TernaryFalse) COLON;
 
 TermList ::= (TermListItem) TermList Addop Term
 			|

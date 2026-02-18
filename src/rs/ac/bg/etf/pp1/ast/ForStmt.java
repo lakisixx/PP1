@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 17/1/2026 10:11:26
+// 18/1/2026 14:29:30
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -10,18 +10,24 @@ public class ForStmt extends Statement {
     private ForStart ForStart;
     private DesignatorStatement DesignatorStatement;
     private Condition Condition;
+    private ForDes ForDes;
     private DesignatorStatement DesignatorStatement1;
+    private ForBody ForBody;
     private Statement Statement;
 
-    public ForStmt (ForStart ForStart, DesignatorStatement DesignatorStatement, Condition Condition, DesignatorStatement DesignatorStatement1, Statement Statement) {
+    public ForStmt (ForStart ForStart, DesignatorStatement DesignatorStatement, Condition Condition, ForDes ForDes, DesignatorStatement DesignatorStatement1, ForBody ForBody, Statement Statement) {
         this.ForStart=ForStart;
         if(ForStart!=null) ForStart.setParent(this);
         this.DesignatorStatement=DesignatorStatement;
         if(DesignatorStatement!=null) DesignatorStatement.setParent(this);
         this.Condition=Condition;
         if(Condition!=null) Condition.setParent(this);
+        this.ForDes=ForDes;
+        if(ForDes!=null) ForDes.setParent(this);
         this.DesignatorStatement1=DesignatorStatement1;
         if(DesignatorStatement1!=null) DesignatorStatement1.setParent(this);
+        this.ForBody=ForBody;
+        if(ForBody!=null) ForBody.setParent(this);
         this.Statement=Statement;
         if(Statement!=null) Statement.setParent(this);
     }
@@ -50,12 +56,28 @@ public class ForStmt extends Statement {
         this.Condition=Condition;
     }
 
+    public ForDes getForDes() {
+        return ForDes;
+    }
+
+    public void setForDes(ForDes ForDes) {
+        this.ForDes=ForDes;
+    }
+
     public DesignatorStatement getDesignatorStatement1() {
         return DesignatorStatement1;
     }
 
     public void setDesignatorStatement1(DesignatorStatement DesignatorStatement1) {
         this.DesignatorStatement1=DesignatorStatement1;
+    }
+
+    public ForBody getForBody() {
+        return ForBody;
+    }
+
+    public void setForBody(ForBody ForBody) {
+        this.ForBody=ForBody;
     }
 
     public Statement getStatement() {
@@ -74,7 +96,9 @@ public class ForStmt extends Statement {
         if(ForStart!=null) ForStart.accept(visitor);
         if(DesignatorStatement!=null) DesignatorStatement.accept(visitor);
         if(Condition!=null) Condition.accept(visitor);
+        if(ForDes!=null) ForDes.accept(visitor);
         if(DesignatorStatement1!=null) DesignatorStatement1.accept(visitor);
+        if(ForBody!=null) ForBody.accept(visitor);
         if(Statement!=null) Statement.accept(visitor);
     }
 
@@ -83,7 +107,9 @@ public class ForStmt extends Statement {
         if(ForStart!=null) ForStart.traverseTopDown(visitor);
         if(DesignatorStatement!=null) DesignatorStatement.traverseTopDown(visitor);
         if(Condition!=null) Condition.traverseTopDown(visitor);
+        if(ForDes!=null) ForDes.traverseTopDown(visitor);
         if(DesignatorStatement1!=null) DesignatorStatement1.traverseTopDown(visitor);
+        if(ForBody!=null) ForBody.traverseTopDown(visitor);
         if(Statement!=null) Statement.traverseTopDown(visitor);
     }
 
@@ -91,7 +117,9 @@ public class ForStmt extends Statement {
         if(ForStart!=null) ForStart.traverseBottomUp(visitor);
         if(DesignatorStatement!=null) DesignatorStatement.traverseBottomUp(visitor);
         if(Condition!=null) Condition.traverseBottomUp(visitor);
+        if(ForDes!=null) ForDes.traverseBottomUp(visitor);
         if(DesignatorStatement1!=null) DesignatorStatement1.traverseBottomUp(visitor);
+        if(ForBody!=null) ForBody.traverseBottomUp(visitor);
         if(Statement!=null) Statement.traverseBottomUp(visitor);
         accept(visitor);
     }
@@ -119,8 +147,20 @@ public class ForStmt extends Statement {
             buffer.append(tab+"  null");
         buffer.append("\n");
 
+        if(ForDes!=null)
+            buffer.append(ForDes.toString("  "+tab));
+        else
+            buffer.append(tab+"  null");
+        buffer.append("\n");
+
         if(DesignatorStatement1!=null)
             buffer.append(DesignatorStatement1.toString("  "+tab));
+        else
+            buffer.append(tab+"  null");
+        buffer.append("\n");
+
+        if(ForBody!=null)
+            buffer.append(ForBody.toString("  "+tab));
         else
             buffer.append(tab+"  null");
         buffer.append("\n");

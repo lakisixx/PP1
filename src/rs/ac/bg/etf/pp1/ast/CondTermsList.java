@@ -1,28 +1,28 @@
 // generated with ast extension for cup
 // version 0.8
-// 17/1/2026 10:11:26
+// 18/1/2026 14:29:30
 
 
 package rs.ac.bg.etf.pp1.ast;
 
-public class CondTermsList extends Condition {
+public class CondTermsList extends CondExp {
 
-    private Condition Condition;
+    private CondExp CondExp;
     private CondTerm CondTerm;
 
-    public CondTermsList (Condition Condition, CondTerm CondTerm) {
-        this.Condition=Condition;
-        if(Condition!=null) Condition.setParent(this);
+    public CondTermsList (CondExp CondExp, CondTerm CondTerm) {
+        this.CondExp=CondExp;
+        if(CondExp!=null) CondExp.setParent(this);
         this.CondTerm=CondTerm;
         if(CondTerm!=null) CondTerm.setParent(this);
     }
 
-    public Condition getCondition() {
-        return Condition;
+    public CondExp getCondExp() {
+        return CondExp;
     }
 
-    public void setCondition(Condition Condition) {
-        this.Condition=Condition;
+    public void setCondExp(CondExp CondExp) {
+        this.CondExp=CondExp;
     }
 
     public CondTerm getCondTerm() {
@@ -38,18 +38,18 @@ public class CondTermsList extends Condition {
     }
 
     public void childrenAccept(Visitor visitor) {
-        if(Condition!=null) Condition.accept(visitor);
+        if(CondExp!=null) CondExp.accept(visitor);
         if(CondTerm!=null) CondTerm.accept(visitor);
     }
 
     public void traverseTopDown(Visitor visitor) {
         accept(visitor);
-        if(Condition!=null) Condition.traverseTopDown(visitor);
+        if(CondExp!=null) CondExp.traverseTopDown(visitor);
         if(CondTerm!=null) CondTerm.traverseTopDown(visitor);
     }
 
     public void traverseBottomUp(Visitor visitor) {
-        if(Condition!=null) Condition.traverseBottomUp(visitor);
+        if(CondExp!=null) CondExp.traverseBottomUp(visitor);
         if(CondTerm!=null) CondTerm.traverseBottomUp(visitor);
         accept(visitor);
     }
@@ -59,8 +59,8 @@ public class CondTermsList extends Condition {
         buffer.append(tab);
         buffer.append("CondTermsList(\n");
 
-        if(Condition!=null)
-            buffer.append(Condition.toString("  "+tab));
+        if(CondExp!=null)
+            buffer.append(CondExp.toString("  "+tab));
         else
             buffer.append(tab+"  null");
         buffer.append("\n");

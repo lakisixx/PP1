@@ -464,7 +464,11 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	}
 	@Override
 	public void visit(DesignatorActionFactor d) {
-		d.struct = currentDesignatorStruct;
+		d.struct = d.getDesignatorObj().obj.getType();
+	}
+	@Override
+	public void visit(CondTerm f) {
+		f.struct = f.getConditionFactors().struct;
 	}
 	@Override
 	public void visit(ExprFactor e) {
@@ -492,13 +496,6 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	public void visit(AddFactorTerm term) {
 	    Struct left = term.getFactorTerm().struct;
 	    Struct right = term.getFactor().struct;
-	    if(left.getKind() == Struct.Enum) {
-	        left = Tab.intType;
-	    }
-	    if(right.getKind() == Struct.Enum) {
-	        right = Tab.intType;
-	    }
-	    
 	    if(left == right) {
 	        term.struct = left;
 	    } else {
@@ -546,11 +543,14 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	}
 	@Override
 	public void visit(SimpleExprRelop e) {
+		if(!e.getSimpleExpr().struct.compatibleWith(e.getSimpleExpr1().struct)) {
+			report_error("Nije moguce porediti tipove!", e);
+		}
 		e.struct = boolType;
 	}
 	@Override
 	public void visit(CondFactList c) {
-		if(c.getCondTerm().struct.equals(c.getRelExpr().struct)) {
+		if(c.getConditionFactors().struct.equals(c.getRelExpr().struct)) {
 			c.struct = boolType;
 		}
 		else {
@@ -564,13 +564,17 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	}
 	@Override
 	public void visit(CondTermsList c) {
-		if(c.getCondTerm().struct.equals(c.getCondition().struct)) {
+		if(c.getCondTerm().struct.equals(c.getCondExp().struct)) {
 			c.struct = boolType;
 		}
 		else {
 			c.struct = Tab.noType;
 			report_error("Greska! Tipovi se ne podudaraju!", c);
 		}
+	}
+	@Override
+	public void visit(Condition c) {
+		c.struct = c.getCondExp().struct;;
 	}
 	@Override
 	public void visit(ConditionTerm c) {
@@ -829,12 +833,6 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	}
 	
 	//Statement
-	@Override
-	public void visit(IfElseStmt s) {
-		if(!s.getCondition().struct.equals(boolType)) {
-			report_error("Uslov mora biti tipa bool!", s);
-		}
-	}
 	@Override
 	public void visit(IfStmt s) {
 		if(!s.getCondition().struct.equals(boolType)) {
