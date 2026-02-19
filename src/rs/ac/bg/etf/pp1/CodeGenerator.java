@@ -1,11 +1,18 @@
 package rs.ac.bg.etf.pp1;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Stack;
 
+import rs.ac.bg.etf.pp1.SemanticAnalyzer.VFTClassInfo;
+import rs.ac.bg.etf.pp1.SemanticAnalyzer.VFTMethodEntry;
 import rs.ac.bg.etf.pp1.ast.*;
 import rs.etf.pp1.mj.runtime.Code;
 import rs.etf.pp1.symboltable.Tab;
 import rs.etf.pp1.symboltable.concepts.Obj;
+import rs.etf.pp1.symboltable.concepts.Scope;
 import rs.etf.pp1.symboltable.concepts.Struct;
 
 public class CodeGenerator extends VisitorAdaptor {
@@ -18,6 +25,12 @@ public class CodeGenerator extends VisitorAdaptor {
 	
 	private Obj desObj = Tab.noObj;
 	private static int fieldSize = 4;
+	
+	private List<VFTClassInfo> vftMetadata;
+
+    public CodeGenerator(List<VFTClassInfo> vftMetadata) {
+    	this.vftMetadata = vftMetadata;
+    }
 
 	
 	@Override
@@ -57,6 +70,30 @@ public class CodeGenerator extends VisitorAdaptor {
 		
 		if("main".equalsIgnoreCase(methodName.getI1())) {
 			mainPc = Code.pc;
+			for (VFTClassInfo cls : vftMetadata) {
+			    for (VFTMethodEntry meth : cls.methods) {
+
+			        String nameStr = meth.method.getName();
+
+			        for (int i = 0; i < nameStr.length(); i++) {
+			            Code.loadConst(nameStr.charAt(i));
+			            Code.put(Code.putstatic);
+			            Code.put2(meth.nameChars.get(i).getAdr());
+			        }
+
+			        Code.loadConst(-1);
+			        Code.put(Code.putstatic);
+			        Code.put2(meth.terminator.getAdr());
+
+			        Code.loadConst(meth.method.getAdr());
+			        Code.put(Code.putstatic);
+			        Code.put2(meth.address.getAdr());
+			    }
+			    Code.loadConst(-2);
+			    Code.put(Code.putstatic);
+			    Code.put2(cls.vftTerminator.getAdr());
+			}
+
 		}
 		methodName.obj.setAdr(Code.pc);
 		Code.put(Code.enter);
@@ -68,10 +105,14 @@ public class CodeGenerator extends VisitorAdaptor {
 	@Override
 	public void visit(DesArrayName d) {
 		Code.load(d.obj);
+		if(!checkingCondition) return;
+		expDepth++;
 	}
 	@Override
 	public void visit(DesIdentArrayName d) {
 		Code.load(d.obj);
+		if(!checkingCondition) return;
+		expDepth++;
 	}
 	@Override
 	public void visit(DesignatorFactor designatorFactor) {
@@ -85,9 +126,10 @@ public class CodeGenerator extends VisitorAdaptor {
 	}
 	@Override
 	public void visit(DesignatorIdent d) {
-		if(!(d.getParent() instanceof DesignatorObj)) {
+		if(!(d.getParent() instanceof DesignatorObj)&& !(d.getParent() instanceof ReadStmt)) {
 			Code.load(d.obj);
 		}
+		if(d.obj.getType().getKind() == Struct.Class) desObj = d.obj;
 	}
 	@Override
 	public void visit(DesLengthItem d) {
@@ -103,12 +145,15 @@ public class CodeGenerator extends VisitorAdaptor {
 		if(parent.getParent() instanceof DesList) {
 			Code.load(d.obj);
 		}
+		if(d.obj.getType().getKind() == Struct.Class) desObj = d.obj;
 	}
 	@Override
 	public void visit(DesignatorIdentArray d) {
-		if(!(d.getParent() instanceof DesignatorObj)) {
+		if(!(d.getParent() instanceof DesignatorObj) && !(d.getParent() instanceof ReadStmt)) {
 			Code.load(d.obj);
 		}
+		if(!checkingCondition) return;
+		expDepth--;
 	}
 	@Override
 	public void visit(DesArrayItem d) {
@@ -116,39 +161,102 @@ public class CodeGenerator extends VisitorAdaptor {
 		if(parent.getParent() instanceof DesList) {
 			Code.load(d.obj);
 		}
+		if(!checkingCondition) return;
+		expDepth--;
 	}
 	@Override
 	public void visit(TermItem s) {
 		if(s.getUnary() instanceof UnaryMinus) {
 			Code.put(Code.neg);
 		}
+	}	
+	
+	@Override
+	public void visit(VirtualCall v) {
+		Action a = (Action) v.getParent();
+		if(desObj != Tab.noObj) return;
+		for(Obj o: a.getDesignatorObj().obj.getLocalSymbols()) {
+			if ("this".equals(o.getName())){
+				Code.put(Code.load_n+0);
+				return;
+			}
+			return;
+		}
 	}
 	
 	@Override
 	public void visit(Action a) {
-		if(a.getDesignatorObj().obj == Tab.ordObj || a.getDesignatorObj().obj == Tab.chrObj) {
-			
-		}
-		else{
-			int offset = a.getDesignatorObj().obj.getAdr()-Code.pc;
-			Code.put(Code.call);
-			Code.put2(offset);
-		}
-		if(a.getDesignatorObj().obj.getType() != Tab.noType) {
-			Code.put(Code.pop);
-		}
+	    Obj methObj = a.getDesignatorObj().obj;
+
+	    if (methObj == Tab.ordObj || methObj == Tab.chrObj) {
+	        Code.put(Code.pop);
+	        return;
+	    }
+
+	    boolean isVirtual = false;
+	    for (Obj sym : methObj.getLocalSymbols()) {
+	        if ("this".equals(sym.getName())) {
+	            isVirtual = true;
+	            if(desObj != Tab.noObj) Code.load(desObj);
+	            else Code.put(Code.load_n+0);
+	            Code.put(Code.getfield);
+	            Code.put2(0);
+	            desObj = Tab.noObj;
+	            break;
+	        }
+	    }
+
+	    if (isVirtual) {
+	        Code.put(Code.invokevirtual);
+	        String name = methObj.getName();
+	        for (int i = 0; i < name.length(); i++) {
+	            Code.put4(name.charAt(i));
+	        }
+	        Code.put4(-1);
+	    } else {
+	        int offset = methObj.getAdr() - (Code.pc - 1);
+	        Code.put(Code.call);
+	        Code.put2(offset);
+	    }
+
+	    if (methObj.getType() != Tab.noType) {
+	        Code.put(Code.pop);
+	    }
 	}
 	
 	@Override
 	public void visit(DesignatorActionFactor a) {
-		if(a.getDesignatorObj().obj == Tab.ordObj || a.getDesignatorObj().obj == Tab.chrObj) {
-			
-		}
-		else{
-			int offset = a.getDesignatorObj().obj.getAdr()-Code.pc;
-			Code.put(Code.call);
-			Code.put2(offset);
-		}
+		Obj methObj = a.getDesignatorObj().obj;
+	    
+	    if (methObj == Tab.ordObj || methObj == Tab.chrObj) {
+	        return;
+	    }
+
+	    boolean isVirtual = false;
+	    for (Obj sym : methObj.getLocalSymbols()) {
+	        if ("this".equals(sym.getName())) {
+	        	isVirtual = true;
+	            Code.load(desObj);
+	            Code.put(Code.getfield);
+	            Code.put2(0);
+	            desObj = Tab.noObj;
+	            break;
+	        }
+	    }
+	    
+	    if (isVirtual) {
+	    	Code.put(Code.invokevirtual);
+	        String name = methObj.getName();
+	        for (int i = 0; i < name.length(); i++) {
+	            Code.put4(name.charAt(i));
+	        }
+	        Code.put4(-1);
+	        
+	    } else {
+	        int offset = methObj.getAdr() - Code.pc;
+	        Code.put(Code.call);
+	        Code.put2(offset);
+	    }
 	}
 	
 	
@@ -219,6 +327,18 @@ public class CodeGenerator extends VisitorAdaptor {
 		Code.put(Code.new_);
 		Struct s = n.getType().struct;
 		Code.put2(s.getNumberOfFields() * fieldSize);
+		Code.put(Code.dup);
+		int vftStaticAddr = -1;
+	    for (VFTClassInfo info : vftMetadata) {
+	        if (info.classObj.getType() == s) {
+	            vftStaticAddr = info.classObj.getAdr();
+	            break;
+	        }
+	    }
+	    
+	    Code.loadConst(vftStaticAddr);
+	    Code.put(Code.putfield);
+	    Code.put2(0);
 	}
 	
 	@Override
@@ -243,7 +363,6 @@ public class CodeGenerator extends VisitorAdaptor {
 			Code.put(Code.read);
 		}
 		Code.store(s.getDesignator().obj);
-		Code.put(Code.pop);
 	}
 	@Override
 	public void visit(PrintNumConst p) {
@@ -260,6 +379,7 @@ public class CodeGenerator extends VisitorAdaptor {
 	private Stack<Integer> skipThen = new Stack<>();
 	private Stack<Integer> skipElse = new Stack<>();
 	private boolean checkingCondition = false;
+	private int expDepth = 0;
 	
 	private int returnRelop(Relop rop) {
 		if(rop instanceof Equals) return Code.eq;
@@ -292,6 +412,7 @@ public class CodeGenerator extends VisitorAdaptor {
 	@Override
 	public void visit(SimpleExpression s) {
 		if(!checkingCondition) return;
+		if(expDepth != 0) return;
 		Code.loadConst(0);
 		Code.putFalseJump(Code.ne, 0);
 		skipAnd.push(Code.pc-2);
@@ -299,6 +420,7 @@ public class CodeGenerator extends VisitorAdaptor {
 	@Override
 	public void visit(SimpleExprRelop s) {
 		if(!checkingCondition) return;
+		if(expDepth != 0) return;
 		int code = returnRelop(s.getRelop());
 		Code.putFalseJump(code, 0);
 		skipAnd.push(Code.pc-2);
@@ -330,7 +452,7 @@ public class CodeGenerator extends VisitorAdaptor {
 		}
 		else checkingCondition = true;
 		if(c.getParent() instanceof ForStmt) {
-			forConditionStack.push(Code.pc-2);
+			forConditionStack.push(Code.pc);
 		}
 		
 	}
@@ -351,19 +473,93 @@ public class CodeGenerator extends VisitorAdaptor {
 	
 	// For
 	private Stack<Integer> forConditionStack = new Stack<>();
-	private Stack<Integer> forLoopEndStack = new Stack<>();
 	private Stack<Integer> forDesignatorStack = new Stack<>();
+	private Stack<Integer> forStmtStack = new Stack<>();
+	private Stack<Stack<Integer>> breakStack = new Stack<>();
+	
+	@Override
+	public void visit(ForStart f) {
+		breakStack.push(new Stack<>());
+	}
 	
 	@Override
 	public void visit(ForDes f) {
 		checkingCondition = false;
+		Code.putJump(0);
+		forStmtStack.push(Code.pc-2);
+		forDesignatorStack.push(Code.pc);
+	}
+	@Override
+	public void visit(ForBody f) {
+		Code.putJump(forConditionStack.pop());
+		Code.fixup(forStmtStack.pop());
 	}
 	
 	@Override
 	public void visit(ForStmt f) {
-		Code.putJump(forConditionStack.pop());
+		Code.putJump(forDesignatorStack.pop());
 		Code.fixup(skipThen.pop());
+		while (!breakStack.peek().isEmpty()) {
+		    Code.fixup(breakStack.peek().pop());
+		}
+		breakStack.pop();
+	}
+	@Override
+	public void visit(BreakStmt b) {
+		Code.putJump(0);
+		breakStack.peek().push(Code.pc-2);
+	}
+	@Override
+	public void visit(ContinueStmt s) {
+		Code.putJump(forDesignatorStack.peek());
+	}
+	
+	// Switch
+	private Stack<Integer> nextCaseCheckStack = new Stack<>();
+	private Stack<Integer> fallthroughJumpStack = new Stack<>();
+
+	@Override
+	public void visit(SwitchStart s) {
+	    breakStack.push(new Stack<>());
+	    nextCaseCheckStack.push(0); 
+	    fallthroughJumpStack.push(0);
 	}
 
+	@Override
+	public void visit(CaseLabel c) {
+	    int prevCheck = nextCaseCheckStack.pop();
+	    if (prevCheck != 0) {
+	        Code.fixup(prevCheck);
+	    }
+	    Code.put(Code.dup);
+	    Code.loadConst(c.getN1());
+	    Code.putFalseJump(Code.eq, 0);
+	    nextCaseCheckStack.push(Code.pc - 2);
+	    int prevFallthrough = fallthroughJumpStack.pop();
+	    if (prevFallthrough != 0) {
+	        Code.fixup(prevFallthrough);
+	    }
+	    fallthroughJumpStack.push(0); 
+	}
+
+	@Override
+	public void visit(CaseStmt c) {
+	    Code.putJump(0);
+	    fallthroughJumpStack.pop();
+	    fallthroughJumpStack.push(Code.pc - 2);
+	}
+
+	@Override
+	public void visit(SwitchStmt s) {
+	    int lastCheck = nextCaseCheckStack.pop();
+	    if (lastCheck != 0) Code.fixup(lastCheck);
+	    int lastFallthrough = fallthroughJumpStack.pop();
+	    if (lastFallthrough != 0) Code.fixup(lastFallthrough);
+	    while (!breakStack.peek().isEmpty()) {
+	        Code.fixup(breakStack.peek().pop());
+	    }
+	    breakStack.pop();
+	    Code.put(Code.pop);
+	}
 	
 }

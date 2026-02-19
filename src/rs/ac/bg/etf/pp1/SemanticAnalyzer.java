@@ -26,6 +26,23 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	}
 	
 	int nVars = 0;
+	List<Obj> concreteClasses = new ArrayList<>();
+	
+	public class VFTMethodEntry {
+	    public Obj method;
+	    public List<Obj> nameChars = new ArrayList<>();
+	    public Obj terminator;
+	    public Obj address;
+	}
+
+	public class VFTClassInfo {
+	    public Obj classObj;
+	    public List<VFTMethodEntry> methods = new ArrayList<>();
+	    public Obj vftTerminator;
+	}
+
+	public List<VFTClassInfo> vftTableData = new ArrayList<>();
+	
 	private Struct currentType = null;
 	private boolean errorDetected = false;
 	Logger log = Logger.getLogger(getClass());
@@ -51,6 +68,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	private List<Integer> uniqueNumberInSwitch = new ArrayList<>();
 	private boolean negativeTerm = false;
 	private Obj currentDesignatorObj = Tab.noObj;
+	private Obj classObjVT;
 	
 	public void report_error(String message, SyntaxNode info) {
 		errorDetected = true;
@@ -82,12 +100,40 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	
 	@Override
 	public void visit(Program p) {
-		Tab.chainLocalSymbols(currentProg);
-		nVars = Tab.currentScope.getnVars();
-		Tab.closeScope();
-		if(mainMethod == null) {
-			report_error("Nije definisana main metoda!", p);
-		}
+	    for (Obj cls : concreteClasses) {
+	        VFTClassInfo classInfo = new VFTClassInfo();
+	        classInfo.classObj = cls;
+	        
+	        Obj firstEntry = Tab.noObj;
+	        for (Obj method : cls.getType().getMembers()) {
+	            if (method.getKind() != Obj.Meth) continue;
+
+	            VFTMethodEntry methodEntry = new VFTMethodEntry();
+	            methodEntry.method = method;
+	            for (int i = 0; i < method.getName().length(); i++) {
+	                Obj charObj = Tab.insert(Obj.Var, cls.getName() + "_" + method.getName() + "_c" + i, Tab.charType);
+	                methodEntry.nameChars.add(charObj);
+	                if (firstEntry == Tab.noObj) firstEntry = charObj;
+	            }
+	            methodEntry.terminator = Tab.insert(Obj.Var, cls.getName() + "_" + method.getName() + "_term", Tab.intType);
+	            methodEntry.address = Tab.insert(Obj.Var, cls.getName() + "_" + method.getName() + "_adr", Tab.intType);	            
+	            classInfo.methods.add(methodEntry);
+	        }
+
+	        if (firstEntry != Tab.noObj) {
+	            classInfo.vftTerminator = Tab.insert(Obj.Var, cls.getName() + "_VFT_end", Tab.intType);
+	            cls.setAdr(firstEntry.getAdr());
+	            vftTableData.add(classInfo);
+	        }
+	    }
+
+	    Tab.chainLocalSymbols(currentProg);
+	    nVars = Tab.currentScope.getnVars();
+	    Tab.closeScope();
+
+	    if (mainMethod == null) {
+	        report_error("Nije definisana main metoda!", p);
+	    }
 	}
 	
 	//Constant declarations
@@ -271,7 +317,10 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 			currentClassName = className.getI1();
 			abstractMethods.put(currentClassName, new ArrayList<>());
 			classObj = Tab.insert(Obj.Type, className.getI1(), currentClass);
+			classObjVT = classObj;
 			Tab.openScope();
+			Obj vftFld = Tab.insert(Obj.Fld, "vft", Tab.intType);
+			vftFld.setLevel(2);
 		}
 	}
 	@Override
@@ -300,6 +349,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 			}
 		}
 		Tab.chainLocalSymbols(currentClass);
+		concreteClasses.add(classObjVT);
 		Tab.closeScope();
 		currentClass = Tab.noType;
 		currentClassName = "";
@@ -904,7 +954,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 		}		
 	}
 	@Override
-	public void visit(CaseStmt c) {
+	public void visit(CaseLabel c) {
 		if(uniqueNumberInSwitch.contains(c.getN1())) {
 			report_error("Ne sme postojati vise case grana sa istom celobrojnom konstantom!", c);
 		}

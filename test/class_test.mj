@@ -1,29 +1,26 @@
 program p
- class TCalc{ // TaxCalculator 
-  int tax; // [0,1] interval
-  { 
-   int calcPrice(bool cost) { return cost*(1+tax); } 
-   int check(bool v) { return d; } 
-  }
- } 
 
- class ATCalc extends TCalc {  
-  // Tax with amortization 
-  char a;  
-	{
-   // @Overriden  
-   int calcPrice(int c) { return (cost*a)*(1*tax); } 
-  }
- }
-{ 
- void main()  
-  TCalc c1, c2; 
-  bool cost;
- { 
-  cost = 1000; 
-  c1 = new  Tcalc; c1.tax = (9); 
-  c2 = new ATCalc; c2.tax = 3; c2.a = 2; 
-  print(c1.calcPrice(cost)); 
-  print(c2.calcPrice(cost)); 
- } 
-} 
+class C { 
+    int x, y, z;
+    {
+	    int mag() { 
+	    	print('c');
+	        return 3; 
+	    } 
+	    void met(int q) { 
+	        q = q + 1;
+	        print(q); 
+	    } 
+    }
+}  
+
+{
+    void main() 
+    C c; // Declaration
+    int a;
+    {
+        c = new C; // Allocation (if your grammar allows no parens)
+        a = 5;     // Initialize a
+        c.mag();  // Virtual call
+    }
+}

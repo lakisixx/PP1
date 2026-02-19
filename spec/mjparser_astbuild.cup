@@ -101,11 +101,13 @@ nonterminal EnumName EnumName;
 nonterminal Unary Unary;
 nonterminal ForDes ForDes;
 nonterminal ForBody ForBody;
+nonterminal VirtualCall VirtualCall;
 nonterminal ProgName ProgName;
 nonterminal Program Program;
 nonterminal FormArgItem FormArgItem;
 nonterminal AbstractMethodName AbstractMethodName;
 nonterminal AbstractClassName AbstractClassName;
+nonterminal CaseLabel CaseLabel;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Type,Factor,SimpleExpr, Term, TermList, FactorTerm, RelExpr, Condition, CondTerm, CondExp;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, DesignatorStatement, ConditionFactors;
 nonterminal rs.etf.pp1.symboltable.concepts.Obj MethodName, Designator, DesignatorObj, DesItem, DesArrayName,DesIdentArrayName;
@@ -262,7 +264,8 @@ CaseList ::= (CaseItem) CaseList:C1 CaseListItem:C2 {: RESULT=new CaseItem(C1, C
 			|
 			(NoCaseItem) {: RESULT=new NoCaseItem(); :} /* epsilon */
 			;
-CaseListItem ::= (CaseStmt) CASE NUMBER:N1 COLON StatementList:S2 {: RESULT=new CaseStmt(N1, S2); RESULT.setLine(N1left); :};
+CaseListItem ::= (CaseStmt) CaseLabel:C1 StatementList:S2 {: RESULT=new CaseStmt(C1, S2); RESULT.setLine(C1left); :};
+CaseLabel ::= (CaseLabel) CASE NUMBER:N1 COLON {: RESULT=new CaseLabel(N1); RESULT.setLine(N1left); :};
 
 PrintNum ::= (PrintNumConst) COMMA NUMBER:N1 {: RESULT=new PrintNumConst(N1); RESULT.setLine(N1left); :}
 			|
@@ -274,12 +277,13 @@ DesignatorStatement ::= (DesignatorItem) DesignatorType:D1 {: RESULT=new Designa
 					;
 DesignatorType ::= (DesignatorAssignment) DesignatorObj:D1 Assignop:A2 Expr:E3 {: RESULT=new DesignatorAssignment(D1, A2, E3); RESULT.setLine(D1left); :}
 			|
-			(Action) DesignatorObj:D1 LPAREN ActPars:A2 RPAREN {: RESULT=new Action(D1, A2); RESULT.setLine(D1left); :}
+			(Action) DesignatorObj:D1 VirtualCall:V2 ActPars:A3 RPAREN {: RESULT=new Action(D1, V2, A3); RESULT.setLine(D1left); :}
 			|
 			(Increment) DesignatorObj:D1 INC {: RESULT=new Increment(D1); RESULT.setLine(D1left); :}
 			|
 			(Decrement) DesignatorObj:D1 DEC {: RESULT=new Decrement(D1); RESULT.setLine(D1left); :}
 			;
+VirtualCall ::= (VirtualCall) LPAREN {: RESULT=new VirtualCall(); :};
 Factor ::= (DesignatorFactor) DesignatorObj:D1 {: RESULT=new DesignatorFactor(D1); RESULT.setLine(D1left); :}
 			|
 			(DesignatorActionFactor) DesignatorObj:D1 LPAREN ActPars:A2 RPAREN {: RESULT=new DesignatorActionFactor(D1, A2); RESULT.setLine(D1left); :}
@@ -295,7 +299,7 @@ Factor ::= (DesignatorFactor) DesignatorObj:D1 {: RESULT=new DesignatorFactor(D1
 			(NewFactor) NEW Type:T1 {: RESULT=new NewFactor(T1); RESULT.setLine(T1left); :}
 			|
 			(ExprFactor) LPAREN Expr:E1 RPAREN {: RESULT=new ExprFactor(E1); RESULT.setLine(E1left); :}
-			; 	
+			;	
 
 ActPars ::= (ActionParameters) ActParItem:A1 {: RESULT=new ActionParameters(A1); RESULT.setLine(A1left); :}
 			|

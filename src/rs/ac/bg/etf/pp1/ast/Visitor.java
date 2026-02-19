@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 18/1/2026 14:29:30
+// 19/1/2026 21:56:55
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -121,6 +121,7 @@ public interface Visitor {
     public void visit(NumFactor NumFactor);
     public void visit(DesignatorActionFactor DesignatorActionFactor);
     public void visit(DesignatorFactor DesignatorFactor);
+    public void visit(VirtualCall VirtualCall);
     public void visit(Decrement Decrement);
     public void visit(Increment Increment);
     public void visit(Action Action);
@@ -129,6 +130,7 @@ public interface Visitor {
     public void visit(DesignatorItem DesignatorItem);
     public void visit(NoNumPrint NoNumPrint);
     public void visit(PrintNumConst PrintNumConst);
+    public void visit(CaseLabel CaseLabel);
     public void visit(CaseStmt CaseStmt);
     public void visit(NoCaseItem NoCaseItem);
     public void visit(CaseItem CaseItem);

@@ -1,27 +1,28 @@
 // generated with ast extension for cup
 // version 0.8
-// 18/1/2026 14:29:30
+// 19/1/2026 21:56:54
 
 
 package rs.ac.bg.etf.pp1.ast;
 
 public class CaseStmt extends CaseListItem {
 
-    private Integer N1;
+    private CaseLabel CaseLabel;
     private StatementList StatementList;
 
-    public CaseStmt (Integer N1, StatementList StatementList) {
-        this.N1=N1;
+    public CaseStmt (CaseLabel CaseLabel, StatementList StatementList) {
+        this.CaseLabel=CaseLabel;
+        if(CaseLabel!=null) CaseLabel.setParent(this);
         this.StatementList=StatementList;
         if(StatementList!=null) StatementList.setParent(this);
     }
 
-    public Integer getN1() {
-        return N1;
+    public CaseLabel getCaseLabel() {
+        return CaseLabel;
     }
 
-    public void setN1(Integer N1) {
-        this.N1=N1;
+    public void setCaseLabel(CaseLabel CaseLabel) {
+        this.CaseLabel=CaseLabel;
     }
 
     public StatementList getStatementList() {
@@ -37,15 +38,18 @@ public class CaseStmt extends CaseListItem {
     }
 
     public void childrenAccept(Visitor visitor) {
+        if(CaseLabel!=null) CaseLabel.accept(visitor);
         if(StatementList!=null) StatementList.accept(visitor);
     }
 
     public void traverseTopDown(Visitor visitor) {
         accept(visitor);
+        if(CaseLabel!=null) CaseLabel.traverseTopDown(visitor);
         if(StatementList!=null) StatementList.traverseTopDown(visitor);
     }
 
     public void traverseBottomUp(Visitor visitor) {
+        if(CaseLabel!=null) CaseLabel.traverseBottomUp(visitor);
         if(StatementList!=null) StatementList.traverseBottomUp(visitor);
         accept(visitor);
     }
@@ -55,7 +59,10 @@ public class CaseStmt extends CaseListItem {
         buffer.append(tab);
         buffer.append("CaseStmt(\n");
 
-        buffer.append(" "+tab+N1);
+        if(CaseLabel!=null)
+            buffer.append(CaseLabel.toString("  "+tab));
+        else
+            buffer.append(tab+"  null");
         buffer.append("\n");
 
         if(StatementList!=null)

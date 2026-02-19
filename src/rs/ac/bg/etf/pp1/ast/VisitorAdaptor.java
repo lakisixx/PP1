@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 18/1/2026 14:29:30
+// 19/1/2026 21:56:55
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -121,6 +121,7 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(NumFactor NumFactor) { visit(); }
     public void visit(DesignatorActionFactor DesignatorActionFactor) { visit(); }
     public void visit(DesignatorFactor DesignatorFactor) { visit(); }
+    public void visit(VirtualCall VirtualCall) { visit(); }
     public void visit(Decrement Decrement) { visit(); }
     public void visit(Increment Increment) { visit(); }
     public void visit(Action Action) { visit(); }
@@ -129,6 +130,7 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(DesignatorItem DesignatorItem) { visit(); }
     public void visit(NoNumPrint NoNumPrint) { visit(); }
     public void visit(PrintNumConst PrintNumConst) { visit(); }
+    public void visit(CaseLabel CaseLabel) { visit(); }
     public void visit(CaseStmt CaseStmt) { visit(); }
     public void visit(NoCaseItem NoCaseItem) { visit(); }
     public void visit(CaseItem CaseItem) { visit(); }

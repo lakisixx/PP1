@@ -49,8 +49,8 @@ nonterminal StatementList, Statement, SwitchStart, ForStart, IfStart, IfConditio
 nonterminal DesignatorType, ActPars, ActParItem, PrintNum, ElseStmt, Else, TernaryStart, TernaryTrue, TernaryFalse;
 nonterminal VarDeclList, VarItem, ConditionList, CondTermList, CondFactRel, Dont;
 nonterminal CaseList, MatchedList, CaseListItem, ActPar, TermSign, AsbtractClassMethodDecl;
-nonterminal Assignop, Relop, Addop, Mulop, ClassName, EnumName, Unary, ForDes, ForBody;
-nonterminal ProgName, Program, FormArgItem, AbstractMethodName, AbstractClassName;
+nonterminal Assignop, Relop, Addop, Mulop, ClassName, EnumName, Unary, ForDes, ForBody, VirtualCall;
+nonterminal ProgName, Program, FormArgItem, AbstractMethodName, AbstractClassName, CaseLabel;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Type,Factor,SimpleExpr, Term, TermList, FactorTerm, RelExpr, Condition, CondTerm, CondExp;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, DesignatorStatement, ConditionFactors;
 nonterminal rs.etf.pp1.symboltable.concepts.Obj MethodName, Designator, DesignatorObj, DesItem, DesArrayName,DesIdentArrayName;
@@ -207,7 +207,8 @@ CaseList ::= (CaseItem) CaseList CaseListItem
 			|
 			(NoCaseItem) /* epsilon */
 			;
-CaseListItem ::= (CaseStmt) CASE NUMBER COLON StatementList;
+CaseListItem ::= (CaseStmt) CaseLabel StatementList;
+CaseLabel ::= (CaseLabel) CASE NUMBER COLON;
 
 PrintNum ::= (PrintNumConst) COMMA NUMBER
 			|
@@ -219,12 +220,13 @@ DesignatorStatement ::= (DesignatorItem) DesignatorType
 					;
 DesignatorType ::= (DesignatorAssignment) DesignatorObj Assignop Expr
 			|
-			(Action) DesignatorObj LPAREN ActPars RPAREN
+			(Action) DesignatorObj VirtualCall ActPars RPAREN
 			|
 			(Increment) DesignatorObj INC
 			|
 			(Decrement) DesignatorObj DEC
 			;
+VirtualCall ::= (VirtualCall) LPAREN;
 Factor ::= (DesignatorFactor) DesignatorObj
 			|
 			(DesignatorActionFactor) DesignatorObj LPAREN ActPars RPAREN
@@ -240,7 +242,7 @@ Factor ::= (DesignatorFactor) DesignatorObj
 			(NewFactor) NEW Type
 			|
 			(ExprFactor) LPAREN Expr RPAREN
-			; 	
+			;	
 
 ActPars ::= (ActionParameters) ActParItem
 			|

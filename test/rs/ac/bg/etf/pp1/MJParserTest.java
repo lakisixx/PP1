@@ -27,7 +27,7 @@ public class MJParserTest {
 		Logger log = Logger.getLogger(MJParserTest.class);
 		Reader br = null;
 		try {
-			File sourceCode = new File("test/conditon_test.mj");
+			File sourceCode = new File("test/test303.mj");
 			log.info("Compiling source file" + sourceCode.getAbsolutePath());
 			br = new BufferedReader(new FileReader(sourceCode));
 			Yylex lexer = new Yylex(br);
@@ -44,7 +44,7 @@ public class MJParserTest {
 			if(v.passed()) {
 				File objFile = new File("test/program.obj");
 				if(objFile.exists()) objFile.delete();
-				CodeGenerator codeGenerator = new CodeGenerator();
+				CodeGenerator codeGenerator = new CodeGenerator(v.vftTableData);
 				prog.traverseBottomUp(codeGenerator);
 				Code.dataSize = v.nVars;
 				Code.mainPc = codeGenerator.getMainPc();

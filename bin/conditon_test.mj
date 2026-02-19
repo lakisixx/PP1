@@ -2,7 +2,11 @@ program p
 {
 	void main() int i;{
 	
-		for(i=0; i < 0; i++){
+		for(i=0; i < 3; i++){
+			if(i == 2){
+				print('l');
+				break;
+			}
 			print('c');
 		}
 	}
