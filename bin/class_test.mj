@@ -3,13 +3,16 @@ program p
 class C { 
     int x, y, z;
     {
-	    int mag() { 
-	    	print('c');
-	        return 3; 
-	    } 
-	    void met(int q) { 
+    
+    	void met(int q) { 
 	        q = q + 1;
 	        print(q); 
+	    } 
+    
+	    int mag(int a, int b) { 
+	    	print('c');
+	    	met(a);
+	        return 3; 
 	    } 
     }
 }  
@@ -17,10 +20,13 @@ class C {
 {
     void main() 
     C c; // Declaration
-    int a;
+    int a, i;
+    C arr[];
     {
-        c = new C; // Allocation (if your grammar allows no parens)
-        a = 5;     // Initialize a
-        c.mag();  // Virtual call
+    	a = 1;
+    	arr = new C[3];
+        c = new C;
+        arr[0] = c;
+        arr[1-a].mag(1,2);
     }
 }

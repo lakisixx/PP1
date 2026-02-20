@@ -47,8 +47,8 @@ nonterminal ClassExtension, VarList, MethodDecl, MethodType, ClassMethod, Abstra
 nonterminal AbstractClassMethodItem, AbstractMethodDeclList, AbstractMethodDecl, FormParsList, FormArg;
 nonterminal StatementList, Statement, SwitchStart, ForStart, IfStart, IfConditionEnd;
 nonterminal DesignatorType, ActPars, ActParItem, PrintNum, ElseStmt, Else, TernaryStart, TernaryTrue, TernaryFalse;
-nonterminal VarDeclList, VarItem, ConditionList, CondTermList, CondFactRel, Dont;
-nonterminal CaseList, MatchedList, CaseListItem, ActPar, TermSign, AsbtractClassMethodDecl;
+nonterminal VarDeclList, VarItem, ConditionList, CondTermList, CondFactRel, Dont, Comma;
+nonterminal CaseList, MatchedList, CaseListItem, ActPar, TermSign, AsbtractClassMethodDecl, EndVirtualCall;
 nonterminal Assignop, Relop, Addop, Mulop, ClassName, EnumName, Unary, ForDes, ForBody, VirtualCall;
 nonterminal ProgName, Program, FormArgItem, AbstractMethodName, AbstractClassName, CaseLabel;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Type,Factor,SimpleExpr, Term, TermList, FactorTerm, RelExpr, Condition, CondTerm, CondExp;
@@ -220,7 +220,7 @@ DesignatorStatement ::= (DesignatorItem) DesignatorType
 					;
 DesignatorType ::= (DesignatorAssignment) DesignatorObj Assignop Expr
 			|
-			(Action) DesignatorObj VirtualCall ActPars RPAREN
+			(Action) DesignatorObj VirtualCall ActPars EndVirtualCall
 			|
 			(Increment) DesignatorObj INC
 			|
@@ -229,7 +229,7 @@ DesignatorType ::= (DesignatorAssignment) DesignatorObj Assignop Expr
 VirtualCall ::= (VirtualCall) LPAREN;
 Factor ::= (DesignatorFactor) DesignatorObj
 			|
-			(DesignatorActionFactor) DesignatorObj LPAREN ActPars RPAREN
+			(DesignatorActionFactor) DesignatorObj VirtualCall ActPars EndVirtualCall
 			|
 			(NumFactor) NUMBER
 			|
@@ -243,15 +243,17 @@ Factor ::= (DesignatorFactor) DesignatorObj
 			|
 			(ExprFactor) LPAREN Expr RPAREN
 			;	
+EndVirtualCall ::= (EndVirtualCall) RPAREN;
 
 ActPars ::= (ActionParameters) ActParItem
 			|
 			(CallWithNoParams) /* epsilon */
 			;
-ActParItem ::= (AddActionPar) ActParItem COMMA Expr
+ActParItem ::= (AddActionPar) ActParItem Comma Expr
 			|
 			(ActionParExpr) Expr
 			;
+Comma ::= (Comma) COMMA;
 Condition ::= (Condition) Dont CondExp;
 Dont ::= (Dont) /*epsilon*/;
 CondExp ::= (CondTermsList) CondExp OR CondTerm

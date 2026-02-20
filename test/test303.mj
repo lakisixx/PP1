@@ -106,12 +106,11 @@ int tezinaK, tezinaS;
 		tezinaS = 0;
 		for(i=1;i<=absPredmeti.length;i++)
 		{
-			if(i % 2 == 0) continue; 
+			if(i % 2 == 0) continue;
 			zapreminaS = zapreminaS + absPredmeti[i - 1].zapremina();
 			tezinaS = tezinaS + absPredmeti[i - 1].Q();
 			ispis(predmeti[i - 1]);
 		}
-		
 		zapreminaK = 0; 
 		tezinaK = 0;
 		for(i=1;i<=absPredmeti.length;i++)

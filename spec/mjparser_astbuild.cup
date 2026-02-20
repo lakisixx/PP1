@@ -86,12 +86,14 @@ nonterminal ConditionList ConditionList;
 nonterminal CondTermList CondTermList;
 nonterminal CondFactRel CondFactRel;
 nonterminal Dont Dont;
+nonterminal Comma Comma;
 nonterminal CaseList CaseList;
 nonterminal MatchedList MatchedList;
 nonterminal CaseListItem CaseListItem;
 nonterminal ActPar ActPar;
 nonterminal TermSign TermSign;
 nonterminal AsbtractClassMethodDecl AsbtractClassMethodDecl;
+nonterminal EndVirtualCall EndVirtualCall;
 nonterminal Assignop Assignop;
 nonterminal Relop Relop;
 nonterminal Addop Addop;
@@ -277,7 +279,7 @@ DesignatorStatement ::= (DesignatorItem) DesignatorType:D1 {: RESULT=new Designa
 					;
 DesignatorType ::= (DesignatorAssignment) DesignatorObj:D1 Assignop:A2 Expr:E3 {: RESULT=new DesignatorAssignment(D1, A2, E3); RESULT.setLine(D1left); :}
 			|
-			(Action) DesignatorObj:D1 VirtualCall:V2 ActPars:A3 RPAREN {: RESULT=new Action(D1, V2, A3); RESULT.setLine(D1left); :}
+			(Action) DesignatorObj:D1 VirtualCall:V2 ActPars:A3 EndVirtualCall:E4 {: RESULT=new Action(D1, V2, A3, E4); RESULT.setLine(D1left); :}
 			|
 			(Increment) DesignatorObj:D1 INC {: RESULT=new Increment(D1); RESULT.setLine(D1left); :}
 			|
@@ -286,7 +288,7 @@ DesignatorType ::= (DesignatorAssignment) DesignatorObj:D1 Assignop:A2 Expr:E3 {
 VirtualCall ::= (VirtualCall) LPAREN {: RESULT=new VirtualCall(); :};
 Factor ::= (DesignatorFactor) DesignatorObj:D1 {: RESULT=new DesignatorFactor(D1); RESULT.setLine(D1left); :}
 			|
-			(DesignatorActionFactor) DesignatorObj:D1 LPAREN ActPars:A2 RPAREN {: RESULT=new DesignatorActionFactor(D1, A2); RESULT.setLine(D1left); :}
+			(DesignatorActionFactor) DesignatorObj:D1 VirtualCall:V2 ActPars:A3 EndVirtualCall:E4 {: RESULT=new DesignatorActionFactor(D1, V2, A3, E4); RESULT.setLine(D1left); :}
 			|
 			(NumFactor) NUMBER:N1 {: RESULT=new NumFactor(N1); RESULT.setLine(N1left); :}
 			|
@@ -300,15 +302,17 @@ Factor ::= (DesignatorFactor) DesignatorObj:D1 {: RESULT=new DesignatorFactor(D1
 			|
 			(ExprFactor) LPAREN Expr:E1 RPAREN {: RESULT=new ExprFactor(E1); RESULT.setLine(E1left); :}
 			;	
+EndVirtualCall ::= (EndVirtualCall) RPAREN {: RESULT=new EndVirtualCall(); :};
 
 ActPars ::= (ActionParameters) ActParItem:A1 {: RESULT=new ActionParameters(A1); RESULT.setLine(A1left); :}
 			|
 			(CallWithNoParams) {: RESULT=new CallWithNoParams(); :} /* epsilon */
 			;
-ActParItem ::= (AddActionPar) ActParItem:A1 COMMA Expr:E2 {: RESULT=new AddActionPar(A1, E2); RESULT.setLine(A1left); :}
+ActParItem ::= (AddActionPar) ActParItem:A1 Comma:C2 Expr:E3 {: RESULT=new AddActionPar(A1, C2, E3); RESULT.setLine(A1left); :}
 			|
 			(ActionParExpr) Expr:E1 {: RESULT=new ActionParExpr(E1); RESULT.setLine(E1left); :}
 			;
+Comma ::= (Comma) COMMA {: RESULT=new Comma(); :};
 Condition ::= (Condition) Dont:D1 CondExp:C2 {: RESULT=new Condition(D1, C2); RESULT.setLine(D1left); :};
 Dont ::= (Dont) {: RESULT=new Dont(); :} /*epsilon*/;
 CondExp ::= (CondTermsList) CondExp:C1 OR CondTerm:C2 {: RESULT=new CondTermsList(C1, C2); RESULT.setLine(C1left); :}

@@ -23,10 +23,10 @@ public class CodeGenerator extends VisitorAdaptor {
 		return mainPc;
 	}
 	
-	private Obj desObj = Tab.noObj;
 	private static int fieldSize = 4;
 	
 	private List<VFTClassInfo> vftMetadata;
+	private boolean isVirtual;
 
     public CodeGenerator(List<VFTClassInfo> vftMetadata) {
     	this.vftMetadata = vftMetadata;
@@ -85,7 +85,7 @@ public class CodeGenerator extends VisitorAdaptor {
 			        Code.put(Code.putstatic);
 			        Code.put2(meth.terminator.getAdr());
 
-			        Code.loadConst(meth.method.getAdr());
+			        Code.loadConst(findEffectiveAddress(cls.classObj.getType(), meth.method.getName()));
 			        Code.put(Code.putstatic);
 			        Code.put2(meth.address.getAdr());
 			    }
@@ -100,6 +100,16 @@ public class CodeGenerator extends VisitorAdaptor {
 		Code.put(methodName.obj.getLevel());
 		Code.put(methodName.obj.getLocalSymbols().size());
 		
+	}
+	public int findEffectiveAddress(Struct cls, String name) {
+	    Obj meth = cls.getMembersTable().searchKey(name);
+	    if (meth != null && meth.getKind() == Obj.Meth && meth.getAdr() != 0) {
+	        return meth.getAdr();
+	    }
+	    if (cls.getElemType() != null) {
+	        return findEffectiveAddress(cls.getElemType(), name);
+	    }
+	    return 0;
 	}
 	
 	@Override
@@ -129,7 +139,15 @@ public class CodeGenerator extends VisitorAdaptor {
 		if(!(d.getParent() instanceof DesignatorObj)&& !(d.getParent() instanceof ReadStmt)) {
 			Code.load(d.obj);
 		}
-		if(d.obj.getType().getKind() == Struct.Class) desObj = d.obj;
+		if(d.getParent() instanceof DesignatorObj) {
+			for(Obj o: d.obj.getLocalSymbols()) {
+				if(o.getName().equals("this")) Code.put(Code.load_n+0);
+				return;
+			}
+		}
+		if(d.getParent() instanceof DesignatorObj) {
+			if(d.obj.getKind() == Obj.Fld) Code.put(Code.load_n+0);
+		}
 	}
 	@Override
 	public void visit(DesLengthItem d) {
@@ -145,7 +163,6 @@ public class CodeGenerator extends VisitorAdaptor {
 		if(parent.getParent() instanceof DesList) {
 			Code.load(d.obj);
 		}
-		if(d.obj.getType().getKind() == Struct.Class) desObj = d.obj;
 	}
 	@Override
 	public void visit(DesignatorIdentArray d) {
@@ -173,15 +190,36 @@ public class CodeGenerator extends VisitorAdaptor {
 	
 	@Override
 	public void visit(VirtualCall v) {
-		Action a = (Action) v.getParent();
-		if(desObj != Tab.noObj) return;
-		for(Obj o: a.getDesignatorObj().obj.getLocalSymbols()) {
-			if ("this".equals(o.getName())){
-				Code.put(Code.load_n+0);
+		if(v.getParent() instanceof Action) {
+			Action a = (Action) v.getParent();
+			for(Obj o: a.getDesignatorObj().obj.getLocalSymbols()) {
+				if(!o.getName().equals("this")) return;
+				Code.put(Code.dup);
+				isVirtual = true;
 				return;
 			}
-			return;
 		}
+		else {
+			DesignatorActionFactor a = (DesignatorActionFactor) v.getParent();
+			for(Obj o: a.getDesignatorObj().obj.getLocalSymbols()) {
+				if(!o.getName().equals("this")) return;
+				Code.put(Code.dup);
+				isVirtual = true;
+				return;
+			}
+		}
+	}
+	@Override
+	public void visit(Comma c) {
+		if(!isVirtual) return;
+		Code.put(Code.dup_x1);
+		Code.put(Code.pop);
+	}
+	@Override
+	public void visit(ActionParameters a) {
+		if(!isVirtual) return;
+		Code.put(Code.dup_x1);
+		Code.put(Code.pop);
 	}
 	
 	@Override
@@ -192,29 +230,18 @@ public class CodeGenerator extends VisitorAdaptor {
 	        Code.put(Code.pop);
 	        return;
 	    }
-
-	    boolean isVirtual = false;
-	    for (Obj sym : methObj.getLocalSymbols()) {
-	        if ("this".equals(sym.getName())) {
-	            isVirtual = true;
-	            if(desObj != Tab.noObj) Code.load(desObj);
-	            else Code.put(Code.load_n+0);
-	            Code.put(Code.getfield);
-	            Code.put2(0);
-	            desObj = Tab.noObj;
-	            break;
-	        }
-	    }
-
 	    if (isVirtual) {
+	    	Code.put(Code.getfield);
+            Code.put2(0);
 	        Code.put(Code.invokevirtual);
 	        String name = methObj.getName();
 	        for (int i = 0; i < name.length(); i++) {
 	            Code.put4(name.charAt(i));
 	        }
 	        Code.put4(-1);
+	        isVirtual = false;
 	    } else {
-	        int offset = methObj.getAdr() - (Code.pc - 1);
+	        int offset = methObj.getAdr() - Code.pc;
 	        Code.put(Code.call);
 	        Code.put2(offset);
 	    }
@@ -231,15 +258,10 @@ public class CodeGenerator extends VisitorAdaptor {
 	    if (methObj == Tab.ordObj || methObj == Tab.chrObj) {
 	        return;
 	    }
-
-	    boolean isVirtual = false;
 	    for (Obj sym : methObj.getLocalSymbols()) {
 	        if ("this".equals(sym.getName())) {
-	        	isVirtual = true;
-	            Code.load(desObj);
 	            Code.put(Code.getfield);
 	            Code.put2(0);
-	            desObj = Tab.noObj;
 	            break;
 	        }
 	    }
@@ -251,6 +273,7 @@ public class CodeGenerator extends VisitorAdaptor {
 	            Code.put4(name.charAt(i));
 	        }
 	        Code.put4(-1);
+	        isVirtual = false;
 	        
 	    } else {
 	        int offset = methObj.getAdr() - Code.pc;

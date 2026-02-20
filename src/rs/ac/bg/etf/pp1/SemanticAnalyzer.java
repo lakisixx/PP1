@@ -27,6 +27,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	
 	int nVars = 0;
 	List<Obj> concreteClasses = new ArrayList<>();
+	List<String> abstractClasses = new ArrayList<>();
 	
 	public class VFTMethodEntry {
 	    public Obj method;
@@ -57,7 +58,6 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	private int currentEnumValue = 0;
 	private HashMap<String,ArrayList<Obj>> abstractMethods = new HashMap<>();
 	private String currentClassName = "";
-	private List<String> abstractClasses = new ArrayList<>();
 	private String parentClassName = "";
 	private Struct currentDesignatorStruct = Tab.noType;
 	private Stack<Struct> helperForArray = new Stack<>();

@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 19/1/2026 21:56:55
+// 20/1/2026 13:55:20
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -109,10 +109,12 @@ public interface Visitor {
     public void visit(CondTermsList CondTermsList);
     public void visit(Dont Dont);
     public void visit(Condition Condition);
+    public void visit(Comma Comma);
     public void visit(ActionParExpr ActionParExpr);
     public void visit(AddActionPar AddActionPar);
     public void visit(CallWithNoParams CallWithNoParams);
     public void visit(ActionParameters ActionParameters);
+    public void visit(EndVirtualCall EndVirtualCall);
     public void visit(ExprFactor ExprFactor);
     public void visit(NewFactor NewFactor);
     public void visit(NewFactorArray NewFactorArray);
