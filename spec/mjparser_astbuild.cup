@@ -110,6 +110,7 @@ nonterminal FormArgItem FormArgItem;
 nonterminal AbstractMethodName AbstractMethodName;
 nonterminal AbstractClassName AbstractClassName;
 nonterminal CaseLabel CaseLabel;
+
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Type,Factor,SimpleExpr, Term, TermList, FactorTerm, RelExpr, Condition, CondTerm, CondExp;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, DesignatorStatement, ConditionFactors;
 nonterminal rs.etf.pp1.symboltable.concepts.Obj MethodName, Designator, DesignatorObj, DesItem, DesArrayName,DesIdentArrayName;
@@ -161,9 +162,14 @@ EnumItem ::= (EnumNonAssignedItem) IDENT:I1 {: RESULT=new EnumNonAssignedItem(I1
 			;
 VarList ::= (VarDeclarations) VarList:V1 VarDeclList:V2 {: RESULT=new VarDeclarations(V1, V2); RESULT.setLine(V1left); :}
 			|
+			(VarListError) VarList:V1 error {: parser.report_error("Izvrsen oporavak polja klase do { u liniji ", null); :} {: RESULT=new VarListError(V1); RESULT.setLine(V1left); :}
+			|
 			(NoClassVar) {: RESULT=new NoClassVar(); :} /*epsilon*/
 			;			
-VarDeclList ::= (VarDecList) Type:varType VarItem:V1 VarDecl:V2 SEMI {: RESULT=new VarDecList(varType, V1, V2); RESULT.setLine(varTypeleft); :};
+VarDeclList ::= (VarDecList) Type:varType VarItem:V1 VarDecl:V2 SEMI {: RESULT=new VarDecList(varType, V1, V2); RESULT.setLine(varTypeleft); :}
+			|
+			(VarDeclError) error SEMI {: parser.report_error("Izvrsen oporavak do ; u liniji ", null); :} {: RESULT=new VarDeclError(); :}
+			;
 VarDecl ::= (VarItemDecl) VarDecl:V1 COMMA VarItem:V2 {: RESULT=new VarItemDecl(V1, V2); RESULT.setLine(V1left); :}
 			|
 			(NoVarDecl) {: RESULT=new NoVarDecl(); :} /* epsilon */
@@ -179,6 +185,8 @@ ClassMethod ::= (ClassWithMethod) LBRACE MethodDeclList:M1 RBRACE {: RESULT=new 
 				(NoClassMethod) {: RESULT=new NoClassMethod(); :} /* epsilon */
 				;
 ClassExtension ::= (Extends) EXTENDS Type:T1 {: RESULT=new Extends(T1); RESULT.setLine(T1left); :}
+				|
+				(ExtendsError) EXTENDS error {: parser.report_error("Izvrsen oporavak prosirenja natklase do { u liniji ", null); :} {: RESULT=new ExtendsError(); :}
 				|
 				(NoExtend) {: RESULT=new NoExtend(); :} /* epsilon */
 				;
@@ -214,9 +222,13 @@ AbstractMethodDeclList ::= (AbstractMethodDeclarations) AbstractMethodDeclList:A
 AbstractMethodDecl ::= (AbsMethodDec) ABSTRACT MethodType:M1 MethodName:M2 LPAREN FormParsList:F3 RPAREN SEMI {: RESULT=new AbsMethodDec(M1, M2, F3); RESULT.setLine(M1left); :};
 FormParsList ::= (FormParItem) FormArgItem:F1 FormArg:F2 {: RESULT=new FormParItem(F1, F2); RESULT.setLine(F1left); :}
 				|
+				(FormParsError) error {: parser.report_error("Izvrsen oporavak formalnih parametara do ) u liniji ", null); :} {: RESULT=new FormParsError(); :}
+				|
 				(NoFormPars) {: RESULT=new NoFormPars(); :} /* epsilon */
 				;
 FormArg ::= (AddArg) FormArg:F1 COMMA FormArgItem:F2 {: RESULT=new AddArg(F1, F2); RESULT.setLine(F1left); :}
+			|
+			(FormArgError) FormArg:F1 COMMA error {: parser.report_error("Izvrsen oporavak parametra do , u liniji ", null); :} {: RESULT=new FormArgError(F1); RESULT.setLine(F1left); :}
 			|
 			(NoArg) {: RESULT=new NoArg(); :} /* epsilon */
 			;
@@ -230,7 +242,11 @@ StatementList ::= (StatementListItem) StatementList:S1 Statement:S2 {: RESULT=ne
 				;
 Statement ::=(DesignatorStmt) DesignatorStatement:D1 SEMI {: RESULT=new DesignatorStmt(D1); RESULT.setLine(D1left); :}
 			|
+			(AssignmentError) error SEMI {: parser.report_error("Izvrsen oporavak iskaz dodele do ; u liniji ", null); :} {: RESULT=new AssignmentError(); :}
+			|
 			(IfStmt) IfStart:I1 LPAREN Condition:C2 IfConditionEnd:I3 Statement:S4 ElseStmt:E5 {: RESULT=new IfStmt(I1, C2, I3, S4, E5); RESULT.setLine(I1left); :}
+			|
+			(IfConditionError) IfStart:I1 LPAREN error RPAREN {: parser.report_error("Izvrsen oporavak logickog izraza IF konstrukcije do ) u liniji ", null); :} Statement:S2 ElseStmt:E3 {: RESULT=new IfConditionError(I1, S2, E3); RESULT.setLine(I1left); :}
 			|
 			(BreakStmt)	BREAK SEMI {: RESULT=new BreakStmt(); :}
 			|

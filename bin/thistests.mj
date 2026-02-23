@@ -1,0 +1,36 @@
+program p
+
+class C { 
+    int x, y, z;
+    {
+    
+    	void met(int q) { 
+	        q = q + 1;
+	        print(q); 
+	    } 
+	    int pip(){
+	    	print('l');
+	    	return 1;
+	    }
+    
+	    int mag(int a, int b) { 
+	    	print('c');
+	    	this.met(this.pip());
+	        return 3; 
+	    } 
+    }
+}  
+
+{
+    void main() 
+    C c; // Declaration
+    int a, i;
+    C arr[];
+    {
+    	a = 1;
+    	arr = new C[3];
+        c = new C;
+        arr[0] = c;
+        arr[1-a].mag(1,2);
+    }
+}

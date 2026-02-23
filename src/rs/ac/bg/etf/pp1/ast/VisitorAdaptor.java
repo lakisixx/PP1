@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 20/1/2026 13:55:20
+// 23/1/2026 10:39:44
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -154,15 +154,19 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(RetVoidStmt RetVoidStmt) { visit(); }
     public void visit(ContinueStmt ContinueStmt) { visit(); }
     public void visit(BreakStmt BreakStmt) { visit(); }
+    public void visit(IfConditionError IfConditionError) { visit(); }
     public void visit(IfStmt IfStmt) { visit(); }
+    public void visit(AssignmentError AssignmentError) { visit(); }
     public void visit(DesignatorStmt DesignatorStmt) { visit(); }
     public void visit(NoStatement NoStatement) { visit(); }
     public void visit(StatementListItem StatementListItem) { visit(); }
     public void visit(FormArgItemArray FormArgItemArray) { visit(); }
     public void visit(FormArgItemVar FormArgItemVar) { visit(); }
     public void visit(NoArg NoArg) { visit(); }
+    public void visit(FormArgError FormArgError) { visit(); }
     public void visit(AddArg AddArg) { visit(); }
     public void visit(NoFormPars NoFormPars) { visit(); }
+    public void visit(FormParsError FormParsError) { visit(); }
     public void visit(FormParItem FormParItem) { visit(); }
     public void visit(AbsMethodDec AbsMethodDec) { visit(); }
     public void visit(NoAbstractMethodDecl NoAbstractMethodDecl) { visit(); }
@@ -182,6 +186,7 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(AbstractClassName AbstractClassName) { visit(); }
     public void visit(AbstractItemDecl AbstractItemDecl) { visit(); }
     public void visit(NoExtend NoExtend) { visit(); }
+    public void visit(ExtendsError ExtendsError) { visit(); }
     public void visit(Extends Extends) { visit(); }
     public void visit(NoClassMethod NoClassMethod) { visit(); }
     public void visit(ClassWithMethod ClassWithMethod) { visit(); }
@@ -191,8 +196,10 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(ArrayDecl ArrayDecl) { visit(); }
     public void visit(NoVarDecl NoVarDecl) { visit(); }
     public void visit(VarItemDecl VarItemDecl) { visit(); }
+    public void visit(VarDeclError VarDeclError) { visit(); }
     public void visit(VarDecList VarDecList) { visit(); }
     public void visit(NoClassVar NoClassVar) { visit(); }
+    public void visit(VarListError VarListError) { visit(); }
     public void visit(VarDeclarations VarDeclarations) { visit(); }
     public void visit(EnumAssignedItem EnumAssignedItem) { visit(); }
     public void visit(EnumNonAssignedItem EnumNonAssignedItem) { visit(); }

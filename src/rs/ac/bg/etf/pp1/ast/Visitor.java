@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 20/1/2026 13:55:20
+// 23/1/2026 10:39:44
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -154,15 +154,19 @@ public interface Visitor {
     public void visit(RetVoidStmt RetVoidStmt);
     public void visit(ContinueStmt ContinueStmt);
     public void visit(BreakStmt BreakStmt);
+    public void visit(IfConditionError IfConditionError);
     public void visit(IfStmt IfStmt);
+    public void visit(AssignmentError AssignmentError);
     public void visit(DesignatorStmt DesignatorStmt);
     public void visit(NoStatement NoStatement);
     public void visit(StatementListItem StatementListItem);
     public void visit(FormArgItemArray FormArgItemArray);
     public void visit(FormArgItemVar FormArgItemVar);
     public void visit(NoArg NoArg);
+    public void visit(FormArgError FormArgError);
     public void visit(AddArg AddArg);
     public void visit(NoFormPars NoFormPars);
+    public void visit(FormParsError FormParsError);
     public void visit(FormParItem FormParItem);
     public void visit(AbsMethodDec AbsMethodDec);
     public void visit(NoAbstractMethodDecl NoAbstractMethodDecl);
@@ -182,6 +186,7 @@ public interface Visitor {
     public void visit(AbstractClassName AbstractClassName);
     public void visit(AbstractItemDecl AbstractItemDecl);
     public void visit(NoExtend NoExtend);
+    public void visit(ExtendsError ExtendsError);
     public void visit(Extends Extends);
     public void visit(NoClassMethod NoClassMethod);
     public void visit(ClassWithMethod ClassWithMethod);
@@ -191,8 +196,10 @@ public interface Visitor {
     public void visit(ArrayDecl ArrayDecl);
     public void visit(NoVarDecl NoVarDecl);
     public void visit(VarItemDecl VarItemDecl);
+    public void visit(VarDeclError VarDeclError);
     public void visit(VarDecList VarDecList);
     public void visit(NoClassVar NoClassVar);
+    public void visit(VarListError VarListError);
     public void visit(VarDeclarations VarDeclarations);
     public void visit(EnumAssignedItem EnumAssignedItem);
     public void visit(EnumNonAssignedItem EnumNonAssignedItem);

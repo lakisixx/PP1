@@ -51,6 +51,7 @@ nonterminal VarDeclList, VarItem, ConditionList, CondTermList, CondFactRel, Dont
 nonterminal CaseList, MatchedList, CaseListItem, ActPar, TermSign, AsbtractClassMethodDecl, EndVirtualCall;
 nonterminal Assignop, Relop, Addop, Mulop, ClassName, EnumName, Unary, ForDes, ForBody, VirtualCall;
 nonterminal ProgName, Program, FormArgItem, AbstractMethodName, AbstractClassName, CaseLabel;
+
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Type,Factor,SimpleExpr, Term, TermList, FactorTerm, RelExpr, Condition, CondTerm, CondExp;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Expr, DesignatorStatement, ConditionFactors;
 nonterminal rs.etf.pp1.symboltable.concepts.Obj MethodName, Designator, DesignatorObj, DesItem, DesArrayName,DesIdentArrayName;
@@ -102,9 +103,14 @@ EnumItem ::= (EnumNonAssignedItem) IDENT
 			;
 VarList ::= (VarDeclarations) VarList VarDeclList
 			|
+			(VarListError) VarList error {: parser.report_error("Izvrsen oporavak polja klase do { u liniji ", null); :}
+			|
 			(NoClassVar) /*epsilon*/
 			;			
-VarDeclList ::= (VarDecList) Type:varType VarItem VarDecl SEMI;
+VarDeclList ::= (VarDecList) Type:varType VarItem VarDecl SEMI
+			|
+			(VarDeclError) error SEMI {: parser.report_error("Izvrsen oporavak do ; u liniji ", null); :}
+			;
 VarDecl ::= (VarItemDecl) VarDecl COMMA VarItem
 			|
 			(NoVarDecl) /* epsilon */
@@ -120,6 +126,8 @@ ClassMethod ::= (ClassWithMethod) LBRACE MethodDeclList RBRACE
 				(NoClassMethod) /* epsilon */
 				;
 ClassExtension ::= (Extends) EXTENDS Type
+				|
+				(ExtendsError) EXTENDS error {: parser.report_error("Izvrsen oporavak prosirenja natklase do { u liniji ", null); :}
 				|
 				(NoExtend) /* epsilon */
 				;
@@ -155,9 +163,13 @@ AbstractMethodDeclList ::= (AbstractMethodDeclarations) AbstractMethodDeclList A
 AbstractMethodDecl ::= (AbsMethodDec) ABSTRACT MethodType MethodName LPAREN FormParsList RPAREN SEMI;
 FormParsList ::= (FormParItem) FormArgItem FormArg
 				|
+				(FormParsError) error {: parser.report_error("Izvrsen oporavak formalnih parametara do ) u liniji ", null); :}
+				|
 				(NoFormPars) /* epsilon */
 				;
 FormArg ::= (AddArg) FormArg COMMA FormArgItem
+			|
+			(FormArgError) FormArg COMMA error {: parser.report_error("Izvrsen oporavak parametra do , u liniji ", null); :}
 			|
 			(NoArg) /* epsilon */
 			;
@@ -171,7 +183,11 @@ StatementList ::= (StatementListItem) StatementList Statement
 				;
 Statement ::=(DesignatorStmt) DesignatorStatement SEMI
 			|
+			(AssignmentError) error SEMI {: parser.report_error("Izvrsen oporavak iskaz dodele do ; u liniji ", null); :}
+			|
 			(IfStmt) IfStart LPAREN Condition IfConditionEnd Statement ElseStmt
+			|
+			(IfConditionError) IfStart LPAREN error RPAREN {: parser.report_error("Izvrsen oporavak logickog izraza IF konstrukcije do ) u liniji ", null); :} Statement ElseStmt
 			|
 			(BreakStmt)	BREAK SEMI
 			|

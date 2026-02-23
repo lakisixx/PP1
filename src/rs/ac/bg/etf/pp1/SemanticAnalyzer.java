@@ -65,7 +65,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	private List<Struct> paramList = new ArrayList<>();
 	private Stack<Integer> breakStack = new Stack<>();
 	private Stack<Integer> continueStack = new Stack<>(); 
-	private List<Integer> uniqueNumberInSwitch = new ArrayList<>();
+	private Stack<List<Integer>> uniqueNumberInSwitch = new Stack<>();
 	private boolean negativeTerm = false;
 	private Obj currentDesignatorObj = Tab.noObj;
 	private Obj classObjVT;
@@ -387,10 +387,13 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 		else {
 			currentClass = new Struct(Struct.Class);
 			classObj = Tab.insert(Obj.Type, name.getI1(), currentClass);
+			concreteClasses.add(classObj);
 			currentClassName = name.getI1();
 			abstractMethods.put(currentClassName, new ArrayList<>());
 			abstractClasses.add(currentClassName);
 			Tab.openScope();
+			Obj vftFld = Tab.insert(Obj.Fld, "vft", Tab.intType);
+			vftFld.setLevel(2);
 		}
 	}
 	
@@ -699,7 +702,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 			}
 			else {
 				Obj sym = Tab.currentScope.getOuter().findSymbol(d.getI1());
-				if(sym == Tab.noObj) {
+				if(sym == null) {
 					Struct parent = currentClass.getElemType();
 					for(Obj o: parent.getMembers()) {
 						if(o.getName().equals(d.getI1())) {
@@ -712,6 +715,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 					report_error("Klase nema identifikator sa datim imenom!", d);
 				}
 				else {
+					if(sym.getKind()==Obj.Meth) designatorMethod = sym;
 					currentDesignatorStruct = sym.getType();
 					d.obj = sym;
 				}
@@ -916,7 +920,7 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	}
 	@Override
 	public void visit(SwitchStart fS) {
-		uniqueNumberInSwitch.clear();
+		uniqueNumberInSwitch.push(new ArrayList<>());
 		breakStack.push(fS.getLine());
 	}
 	@Override
@@ -924,14 +928,12 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 		if(breakStack.isEmpty()) {
 			report_error("Break naredba napisana izvan for petlje ili switch-a!", b);
 		}
-		else breakStack.pop();
 	}
 	@Override
 	public void visit(ContinueStmt c) {
 		if(continueStack.isEmpty()) {
 			report_error("Continue naredba napisana izvan for petlje!", c);
 		}
-		else continueStack.pop();
 	}
 	@Override
 	public void visit(ReadStmt read) {
@@ -951,19 +953,24 @@ public class SemanticAnalyzer extends VisitorAdaptor {
 	public void visit(SwitchStmt s) {
 		if(!s.getExpr().struct.equals(Tab.intType)) {
 			report_error("Izraz u switch naredbi mora biti tipa int!", s);
-		}		
+		}
+		uniqueNumberInSwitch.pop();
+		breakStack.pop();
 	}
 	@Override
 	public void visit(CaseLabel c) {
-		if(uniqueNumberInSwitch.contains(c.getN1())) {
+		if(uniqueNumberInSwitch.peek().contains(c.getN1())) {
 			report_error("Ne sme postojati vise case grana sa istom celobrojnom konstantom!", c);
 		}
+		uniqueNumberInSwitch.peek().add(c.getN1());
 	}
 	@Override
 	public void visit(ForStmt f) {
 		if(!f.getCondition().struct.equals(boolType)) {
 			report_error("Uslov mora biti tipa bool!", f);
 		}
+		breakStack.pop();
+		continueStack.pop();
 	}
 	
 }

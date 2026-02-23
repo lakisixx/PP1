@@ -1,0 +1,59 @@
+program AnimalShelter
+
+abstract class Animal {
+    int id;
+    {
+        abstract void speak();
+    }
+}
+
+class Dog extends Animal {
+    {
+        void speak() { print('W'); print('o'); print('o'); print('f'); print(eol); }
+    }
+}
+
+class Cat extends Animal {
+    {
+        void speak() { print('M'); print('e'); print('o'); print('w'); print(eol); }
+    }
+}
+
+class Bird extends Animal {
+    {
+        void speak() { print('C'); print('h'); print('i'); print('r'); print('p'); print(eol); }
+    }
+}
+
+{
+    void main() 
+    Animal pets[];
+    int i;
+    Dog d; Cat c; Bird b;
+    {
+        pets = new Animal[3];
+        d = new Dog; pets[0] = d;
+        c = new Cat; pets[1] = c;
+        b = new Bird; pets[2] = b;
+
+        for (i = 0; i < 5; i++) {
+            print(i); print(':'); print(' ');
+            
+            // Note: i goes from 0 to 4, but we only have cases 0, 1, 2.
+            // i=3 and i=4 will test the "no match" path.
+            switch (i) {
+                case 0:
+                    pets[0].speak();
+                    break;
+                case 1:
+                    pets[1].speak();
+                    break;
+                case 2:
+                    pets[2].speak();
+                    break;
+            }
+            // If i=3 and your switch doesn't pop 'i' at the end, 
+            // the next iteration (i=4) will have TWO i's on the stack.
+        }
+    }
+}

@@ -26,7 +26,7 @@ public class CodeGenerator extends VisitorAdaptor {
 	private static int fieldSize = 4;
 	
 	private List<VFTClassInfo> vftMetadata;
-	private boolean isVirtual;
+	private Stack<Integer> isVirtual = new Stack<>();
 
     public CodeGenerator(List<VFTClassInfo> vftMetadata) {
     	this.vftMetadata = vftMetadata;
@@ -195,7 +195,7 @@ public class CodeGenerator extends VisitorAdaptor {
 			for(Obj o: a.getDesignatorObj().obj.getLocalSymbols()) {
 				if(!o.getName().equals("this")) return;
 				Code.put(Code.dup);
-				isVirtual = true;
+				isVirtual.push(1);
 				return;
 			}
 		}
@@ -204,20 +204,20 @@ public class CodeGenerator extends VisitorAdaptor {
 			for(Obj o: a.getDesignatorObj().obj.getLocalSymbols()) {
 				if(!o.getName().equals("this")) return;
 				Code.put(Code.dup);
-				isVirtual = true;
+				isVirtual.push(1);
 				return;
 			}
 		}
 	}
 	@Override
 	public void visit(Comma c) {
-		if(!isVirtual) return;
+		if(isVirtual.empty()) return;
 		Code.put(Code.dup_x1);
 		Code.put(Code.pop);
 	}
 	@Override
 	public void visit(ActionParameters a) {
-		if(!isVirtual) return;
+		if(isVirtual.empty()) return;
 		Code.put(Code.dup_x1);
 		Code.put(Code.pop);
 	}
@@ -230,7 +230,7 @@ public class CodeGenerator extends VisitorAdaptor {
 	        Code.put(Code.pop);
 	        return;
 	    }
-	    if (isVirtual) {
+	    if (!isVirtual.isEmpty()) {
 	    	Code.put(Code.getfield);
             Code.put2(0);
 	        Code.put(Code.invokevirtual);
@@ -239,7 +239,7 @@ public class CodeGenerator extends VisitorAdaptor {
 	            Code.put4(name.charAt(i));
 	        }
 	        Code.put4(-1);
-	        isVirtual = false;
+	        isVirtual.pop();
 	    } else {
 	        int offset = methObj.getAdr() - Code.pc;
 	        Code.put(Code.call);
@@ -266,14 +266,14 @@ public class CodeGenerator extends VisitorAdaptor {
 	        }
 	    }
 	    
-	    if (isVirtual) {
+	    if (!isVirtual.isEmpty()) {
 	    	Code.put(Code.invokevirtual);
 	        String name = methObj.getName();
 	        for (int i = 0; i < name.length(); i++) {
 	            Code.put4(name.charAt(i));
 	        }
 	        Code.put4(-1);
-	        isVirtual = false;
+	        isVirtual.pop();
 	        
 	    } else {
 	        int offset = methObj.getAdr() - Code.pc;
@@ -534,18 +534,21 @@ public class CodeGenerator extends VisitorAdaptor {
 	}
 	@Override
 	public void visit(ContinueStmt s) {
+		if(!switchContinue.isEmpty()) Code.put(Code.pop);
 		Code.putJump(forDesignatorStack.peek());
 	}
 	
 	// Switch
 	private Stack<Integer> nextCaseCheckStack = new Stack<>();
 	private Stack<Integer> fallthroughJumpStack = new Stack<>();
+	private Stack<Integer> switchContinue = new Stack<>();
 
 	@Override
 	public void visit(SwitchStart s) {
 	    breakStack.push(new Stack<>());
 	    nextCaseCheckStack.push(0); 
 	    fallthroughJumpStack.push(0);
+	    switchContinue.push(0);
 	}
 
 	@Override
@@ -569,7 +572,7 @@ public class CodeGenerator extends VisitorAdaptor {
 	public void visit(CaseStmt c) {
 	    Code.putJump(0);
 	    fallthroughJumpStack.pop();
-	    fallthroughJumpStack.push(Code.pc - 2);
+	    fallthroughJumpStack.push(Code.pc-2);
 	}
 
 	@Override
@@ -581,8 +584,8 @@ public class CodeGenerator extends VisitorAdaptor {
 	    while (!breakStack.peek().isEmpty()) {
 	        Code.fixup(breakStack.peek().pop());
 	    }
-	    breakStack.pop();
 	    Code.put(Code.pop);
+	    breakStack.pop();
 	}
 	
 }

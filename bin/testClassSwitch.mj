@@ -1,0 +1,79 @@
+program WarehouseTest
+
+abstract class Item {
+    int id;
+    int weight;
+    {
+        abstract int getPrice();
+        void setWeight(int w) { weight = w; }
+        int getWeight() { return weight; }
+    }
+}
+
+class Electronic extends Item {
+    int voltage;
+    {
+        int getPrice() { return weight * 10; }
+        void setVoltage(int v) { voltage = v; }
+    }
+}
+
+class Food extends Item {
+    int daysToExpiry;
+    {
+        int getPrice() { return weight * 2; }
+        void setExpiry(int d) { daysToExpiry = d; }
+    }
+}
+
+{
+    void main() 
+    Item inventory[];
+    int i, totalValue, category;
+    Electronic e;
+    Food f;
+    {
+        inventory = new Item[4];
+        
+        e = new Electronic; e.setWeight(2); e.setVoltage(220);
+        inventory[0] = e;
+        
+        f = new Food; f.setWeight(10); f.setExpiry(5);
+        inventory[1] = f;
+        
+        e = new Electronic; e.setWeight(5); e.setVoltage(110);
+        inventory[2] = e;
+        
+        f = new Food; f.setWeight(20); f.setExpiry(1);
+        inventory[3] = f;
+
+        totalValue = 0;
+        
+        for (i = 0; i < 4; i++) {
+            // We use 'i' as the switch expression to simulate different handling
+            // This is where your 'leftover 5' would accumulate in the stack!
+            switch (i) {
+                case 0:
+                case 2:
+                    // Electronics handling
+                    print('E');
+                    totalValue = totalValue + inventory[i].getPrice();
+                    break;
+                case 1:
+                    // Food handling
+                    print('F');
+                    totalValue = totalValue + inventory[i].getPrice();
+                    break;
+                case 3:
+                    // Special handling for the last item
+                    print('L');
+                    totalValue = totalValue + (inventory[i].getPrice() / 2);
+                    break;
+            }
+            print(eol);
+        }
+
+        print('T'); print('o'); print('t'); print('a'); print('l'); print(':');
+        print(totalValue);
+    }
+}
